@@ -86,6 +86,7 @@ Because chat transcripts stay local to each device:
 - `CONTEXT.md` — Living state, decisions, open risks, and PC ↔ Laptop handoff log
 - `.agents/rules/cad-workflow.md` — Auto-loaded Antigravity CAD plugin & Solid Edge `.step` handoff rules
 - `.agents/rules/auto-sync-docs.md` — Auto-loaded rule enforcing automatic per-reply file updates, commit, and push
+- [`docs/ENGINEERING_PLAN.md`](./docs/ENGINEERING_PLAN.md) — Verified Phase 1 optical, thermal, electrical, mechanical, and DFM engineering review & risk mitigations
 - `docs/MEASUREMENTS.md` — Caliper readings, optical bench tests, and test-slice fit deltas
 - `docs/COM_API_VERIFIED.md` — *(Archived / optional reference)* Legacy Solid Edge COM protocol notes
 - `docs/references/` — Original reference PDFs (Document 1 CAD Master Prompt v4 & Document 2 Workshop/Electronics Guide; note: v4 PDF Solid Edge COM section is superseded by the Antigravity `cad` plugin workflow)
