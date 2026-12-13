@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.local
+
+# Solid Edge temporary & backup files
+*.bak
+*.tmp
+~$*
+*.log
+
+# OS / Editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Optional local scratch / large transient renders
+scratch/
+*.png.tmp
