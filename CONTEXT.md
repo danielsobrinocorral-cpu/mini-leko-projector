@@ -1,14 +1,14 @@
 # CONTEXT.md — Project State & Cross-Device Handoff
 
-> **Last updated:** 2026-12-13 (CAD tooling switched to Antigravity `cad` plugin + manual Solid Edge fixes)
-> **Current phase:** Phase 0 — Repository initialized & CAD workflow aligned. Ready for **Phase 1 (`/plan` Engineering Verification)**.
+> **Last updated:** 2026-12-13 (Added automatic per-reply doc update & Git sync rule)
+> **Current phase:** Phase 0 — Repository initialized & CAD/sync workflows aligned. Ready for **Phase 1 (`/plan` Engineering Verification)**.
 > **CAD geometry status:** None generated yet (per directive: verify engineering plan → align on trade-offs → collect bench measurements → test slices → final CAD).
 
 ---
 
 ## Progress Checklist
 
-- [x] **Phase 0 — Setup & Context Sync:** Private GitHub repo created with reference PDFs, `AGENTS.md`, `CONTEXT.md`, `docs/MEASUREMENTS.md`, and `.agents/rules/cad-workflow.md`; CAD pipeline updated to Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d`/`CadQuery` → `.step`/`.stl`/`.3mf`) with optional manual fixes in Solid Edge.
+- [x] **Phase 0 — Setup & Context Sync:** Private GitHub repo created with reference PDFs, `AGENTS.md`, `CONTEXT.md`, `docs/MEASUREMENTS.md`, `.agents/rules/cad-workflow.md`, and `.agents/rules/auto-sync-docs.md`; CAD pipeline set to Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d`/`CadQuery` → `.step`/`.stl`/`.3mf`) with optional manual fixes in Solid Edge, and automatic per-reply doc/Git sync enabled.
 - [ ] **Phase 1 — Engineering Plan Review (`/plan`):** Review optical, thermal, mechanical, and DFM/printability risks; verify Antigravity `cad` plugin environment readiness (`os_cad_capabilities_audit`) before generating geometry.
 - [ ] **Phase 2 — Design Alignment:** Decide on aperture mechanism (high-blade STEP iris vs. precision circular aperture disks vs. both), rear flange interface (`4 × M3` vs. quarter-turn bayonet), tripod mount (`1/4"-20` nut pocket vs. Arca), and filament (`PETG` vs. `ASA`).
 - [ ] **Phase 3 — Bench Measurements & Optical Tests ("Grill Me"):** Collect caliper measurements and empirical optical tests in small batches and log them in [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md).
@@ -30,6 +30,7 @@
 | Decision | Options | Chosen | Date / Notes |
 |---|---|---|---|
 | CAD generation pipeline | Antigravity `cad` plugin (`Build123d`/`CadQuery` → `.step`/`.stl`/`.3mf`) + manual Solid Edge fixes vs. Solid Edge Python COM automation | **Antigravity `cad` plugin + manual Solid Edge fixes if needed** | 2026-12-13 — Better B-Rep solid quality, real-kernel B-Rep/DFM/interference checks, clean `.step` handoff to Solid Edge; supersedes v4 PDF COM requirement |
+| Repo state & Git sync | Manual end-of-session sync vs. automatic per-reply update/commit/push | **Automatic per-reply update, commit & push** | 2026-12-13 — Enforced via `.agents/rules/auto-sync-docs.md` and `AGENTS.md` so PC ↔ Laptop stays synced even if user forgets |
 | Aperture mechanism | Commercial/STEP iris vs. circular aperture disks vs. both | *Pending alignment* | Sharp, perfectly round circles are top priority; no gobo/shutter slot |
 | Universal rear flange | `4 × M3` bolt flange vs. quarter-turn bayonet (`0.25 mm` clearance) | *Pending alignment* | Must be fast, repeatable, rigid for COB → iT32 swap on tripod |
 | Tripod mount | `1/4"-20` nut pocket vs. integrated Arca rail | *Pending alignment* | Placed near assembled center of mass |
@@ -43,4 +44,5 @@
 | Date | Machine | Summary of Work | Next Step |
 |---|---|---|---|
 | 2026-12-13 | PC | Initialized repo structure, imported both reference PDFs and `COM_API_VERIFIED.md`, wrote `AGENTS.md`, `CONTEXT.md`, `docs/MEASUREMENTS.md`, and `.agents/rules/`. | Switch CAD workflow or start Phase 1 (`/plan` engineering review). |
-| 2026-12-13 | Cloud / Sync | Updated all project docs and rules (`AGENTS.md`, `CONTEXT.md`, `README.md`, `docs/MEASUREMENTS.md`, `.agents/rules/cad-workflow.md`, archived `docs/COM_API_VERIFIED.md`) to use Google's Antigravity `cad` plugin (`Build123d`/`CadQuery` → `.step`/`.stl`/`.3mf`) for solid generation with manual Solid Edge fixes if needed. | Ensure the Antigravity `cad` ("CAD and Simulation") plugin is connected, then start Phase 1 (`/plan` engineering review of the Mini Leko spec). |
+| 2026-12-13 | Cloud / Sync | Updated all project docs and rules (`AGENTS.md`, `CONTEXT.md`, `README.md`, `docs/MEASUREMENTS.md`, `.agents/rules/cad-workflow.md`, archived `docs/COM_API_VERIFIED.md`) to use Google's Antigravity `cad` plugin (`Build123d`/`CadQuery` → `.step`/`.stl`/`.3mf`) for solid generation with manual Solid Edge fixes if needed. | Add automatic per-reply sync rule or start Phase 1 (`/plan`). |
+| 2026-12-13 | Cloud / Sync | Added auto-loaded [`.agents/rules/auto-sync-docs.md`](./.agents/rules/auto-sync-docs.md) and updated `AGENTS.md`, `README.md`, and `CONTEXT.md` so Antigravity automatically updates affected repo files, commits, and pushes after every substantive reply. | Ensure the Antigravity `cad` ("CAD and Simulation") plugin is connected, then start Phase 1 (`/plan` engineering review of the Mini Leko spec). |

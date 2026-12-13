@@ -18,6 +18,7 @@ Chat histories in Antigravity are stored locally per device, so **all persistent
 | [`CONTEXT.md`](./CONTEXT.md) | Living progress tracker, open risks, decisions log, and session handoff notes |
 | [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) | Caliper readings, optical bench tests, and Bambu Lab A1 test-slice fit deltas |
 | [`.agents/rules/cad-workflow.md`](./.agents/rules/cad-workflow.md) | Auto-loaded parametric CAD generation, B-Rep/DFM validation, and Solid Edge `.step` handoff rules |
+| [`.agents/rules/auto-sync-docs.md`](./.agents/rules/auto-sync-docs.md) | Auto-loaded rule requiring Antigravity to update repo state files, commit, and push automatically after every substantive reply |
 | [`docs/COM_API_VERIFIED.md`](./docs/COM_API_VERIFIED.md) | *(Archived / optional reference)* Legacy Solid Edge COM protocol notes — no longer used for 3D solid generation |
 | [`docs/references/`](./docs/references/) | Original specification PDFs (CAD Master Prompt v4 & COB Workshop/Electronics Guide; note: v4 PDF Solid Edge COM section is superseded by the Antigravity `cad` plugin workflow) |
 
@@ -29,6 +30,6 @@ Chat histories in Antigravity are stored locally per device, so **all persistent
    ```
 2. Install / enable Google's **CAD and Simulation (`cad`)** plugin in Antigravity (`Customizations > Marketplace > CAD and Simulation`, or `agy plugin install cad`).
 
-### Quick handoff habit when switching machines
-1. Before leaving one machine, ask Antigravity: *"Update `CONTEXT.md` (and `docs/MEASUREMENTS.md` if needed), commit, and push."*
-2. On the other machine: `git pull`, open a chat, and say *"Read `CONTEXT.md` and let's continue."*
+### Switching machines (Auto-Sync Enabled)
+- **Automatic after every reply:** Antigravity automatically updates `CONTEXT.md` (and `docs/MEASUREMENTS.md` / specs when applicable), commits, and pushes after every substantive reply so you don't have to remember.
+- **On the other machine:** Just run `git pull`, open a chat, and say *"Read `CONTEXT.md` and let's continue."*

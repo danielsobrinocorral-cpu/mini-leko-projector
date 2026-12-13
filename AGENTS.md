@@ -72,11 +72,11 @@ Design a 3D-printable (Bambu Lab A1), theatrical-style optical spot projector (M
 
 ---
 
-## 5. Cross-Device Continuity Protocol (PC ↔ Laptop)
+## 5. Cross-Device Continuity Protocol (PC ↔ Laptop — Auto-Sync)
 
 Because chat transcripts stay local to each device:
 1. At the **start** of a session on either machine, read [`CONTEXT.md`](./CONTEXT.md) and [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md).
-2. At the **end** of a session (or before switching devices), update [`CONTEXT.md`](./CONTEXT.md) with decisions made, current status, and next steps, then commit and push to GitHub.
+2. **Automatically after every substantive reply (do not wait for the user to ask):** Whenever a turn produces new decisions, progress, risks, bench measurements, test-slice fit deltas, or spec/workflow changes, automatically update the affected files (`CONTEXT.md`, `docs/MEASUREMENTS.md`, `AGENTS.md`, `README.md`, and/or `.agents/rules/*`), commit, and push to GitHub before finishing the reply (see [`.agents/rules/auto-sync-docs.md`](./.agents/rules/auto-sync-docs.md)). Skip empty commits on pure Q&A turns with no state change.
 
 ---
 
@@ -85,6 +85,7 @@ Because chat transcripts stay local to each device:
 - `AGENTS.md` — Permanent project brief & agent operating rules (this file)
 - `CONTEXT.md` — Living state, decisions, open risks, and PC ↔ Laptop handoff log
 - `.agents/rules/cad-workflow.md` — Auto-loaded Antigravity CAD plugin & Solid Edge `.step` handoff rules
+- `.agents/rules/auto-sync-docs.md` — Auto-loaded rule enforcing automatic per-reply file updates, commit, and push
 - `docs/MEASUREMENTS.md` — Caliper readings, optical bench tests, and test-slice fit deltas
 - `docs/COM_API_VERIFIED.md` — *(Archived / optional reference)* Legacy Solid Edge COM protocol notes
 - `docs/references/` — Original reference PDFs (Document 1 CAD Master Prompt v4 & Document 2 Workshop/Electronics Guide; note: v4 PDF Solid Edge COM section is superseded by the Antigravity `cad` plugin workflow)
