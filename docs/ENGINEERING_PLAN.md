@@ -1,7 +1,7 @@
-# Engineering Plan & Phase 1 Verification (`/plan`)
+# Engineering Plan & Phase 1/2 Architecture Verification
 
 > **Date:** 2026-12-13  
-> **Phase:** Phase 1 Complete — Ready for Phase 2 Design Alignment  
+> **Phase:** Phase 1 & Phase 2 Complete — Aligned Architecture Locked (Milestone 1: Modules 1 + 2 + 3A; Module 3B Deferred)  
 > **CAD Status:** No CAD geometry generated yet (per `AGENTS.md` Strict Execution Sequence)
 
 ---
@@ -41,11 +41,12 @@ Applying the thin-lens equation $s_i = \frac{f \cdot s_o}{s_o - f}$ with nominal
   A `1.0–1.25 mm` radial retaining lip on the `Ø 37.5 mm` condenser leaves **`Ø 35.0–35.5 mm` clear optical diameter**, which limits the maximum unvignetted focal-plane aperture to **`~Ø 26–32 mm`** (exact usable limit to be confirmed on the bench). Placing the flatter condenser face toward the shorter source conjugate (COB / iT32) and the more curved face toward the aperture / projection lens minimizes spherical aberration when $d_{\text{source}} < d_{\text{pupil}}$.  
   *Mitigation:* Seat the condenser permanently in Module 2 with the flatter face rearward by default, and flip-check both orientations during Phase 3 bench testing to confirm minimal edge chromatic fringing and uniform illumination.
 
-- **Risk O4 — Aperture Mechanism (Polygonal Artifacts vs. Axial Stackup Trap):**  
+- **Risk O4 — Aperture Mechanism (Polygonal Artifacts vs. Axial Stackup Trap & 3D-Printed Iris Feasibility):**  
   - Standard 12–18 blade COTS mechanical irises exhibit visible polygonal chord facets when stopped down (`< Ø 8–10 mm`) under razor-sharp focus and introduce `~0.8–1.5 mm` of blade-stack axial thickness (plus `~5–8 mm` housing depth).  
   - Precision circular **Waterhouse stop disks** with a `45°` knife-edge bevel leaving a `0.2–0.3 mm` land on the focal-datum side produce 100% geometrically round spots down to `Ø 1–2 mm` while allowing a `< 2 mm` condenser-to-aperture axial gap.  
   - **Axial Stackup Trap to Avoid:** Permanently stacking a mechanical iris (`5–8 mm`) *and* a disk slot (`3–4 mm`) *in series* pushes the condenser `10–14 mm` behind the focal plane, causing severe light loss and edge vignetting.  
-  *Mitigation (Phase 2 Decision):* Choose either **(A)** pure knife-edge circular Waterhouse stop disks (`< 2 mm` behind condenser), **(B)** a **swappable same-datum cartridge pocket** accepting *either* a COTS iris cartridge *or* a Waterhouse disk carrier at the exact same focal plane, or **(C)** COTS metal iris only.
+  - **3D-Printed Focal-Plane Iris Feasibility Verdict (Rejected):** Unlike out-of-focus camera lenses, an FFF plastic iris at the Leko focal plane fails on three counts: (1) thin `~0.6 mm` black PETG blades stopped down intercept `~3–4 W` of concentrated beam with no metallic heat sink, reaching `75–95 °C` and warping/binding; (2) overlapping printable blades stack `~2.5–5 mm` deep along `Z`, blurring one side of the projected circle while Z-gaps leak starburst slits; and (3) `~2 mm` printable pivot pins restrict a `Ø 35 mm` iris to `~6–12` blades with noticeable polygon edges.  
+  - **Chosen `SK23` All-Metal Iris Verification (`Ø 1.5–23.0 mm`, `~Ø 37 mm` OD, 12–14 steel blades):** Zero surface lux / `f/` loss (it acts as a focal-plane field stop, not a pupil stop), reduced condenser-edge chromatic fringing inside `Ø 23 mm`, easier bare `iT32` vertical fill in future Milestone 2, and projected spot diameters of **`6.6 cm @ 35 cm`**, **`10.5 cm @ 50 cm`**, **`23.3 cm @ 1.0 m`**, and **`48.8 cm @ 2.0 m`** with the `90 mm` lens. Mounted permanently in Module 2.
 
 ### 2.3 Front-Tube Stray Light & Godox iT32 Optical Parity
 
@@ -112,10 +113,15 @@ Applying the thin-lens equation $s_i = \frac{f \cdot s_o}{s_o - f}$ with nominal
 
 ---
 
-## 5. Phase 2 Alignment Decisions Required Before Phase 3 Measurements
+## 5. Locked-In Phase 2 Design Specifications (`/grill-me` 2026-12-13)
 
-1. **Aperture Mechanism:** *(A)* Knife-edge circular Waterhouse stop disks (`< 2 mm` from condenser), *(B)* Swappable same-datum cartridge pocket (COTS metal iris cartridge or Waterhouse disk carrier at the exact same focal plane), or *(C)* COTS metal iris only.
-2. **Universal Rear Flange:** *(A)* Hybrid concentric spigot + keyed quarter-turn wedge bayonet + single captive M3 thumb-screw lock, *(B)* `4 × M3` bolts, or *(C)* pure printed bayonet.
-3. **Tripod Mount:** *(A)* Integrated `38 mm` Arca-Swiss dovetail (`55–65 mm` long) + central `1/4"-20` nut/insert pocket, *(B)* `1/4"-20` only, or *(C)* Arca only.
-4. **Filament Choice:** *(A)* Matte Black PETG (or PETG-CF) with air-gapped heatsink ribs + `KSD9700 80 °C` cutoff, or *(B)* Matte Black ASA (full build or Module 3A only).
-5. **Module 3A Electronics Packaging:** *(A)* Lightweight head on projector + tethered tripod-leg driver/battery box, or *(B)* all-in-one mounted on Module 3A.
+1. **Milestone Phasing:** Build **Milestone 1 (`Module 1 + Module 2 + Module 3A` COB projector)** first. **Defer all `Module 3B` / Godox iT32 measurements, test slices, and CAD to Milestone 2** once the COB setup works, while keeping Module 2's standardized universal rear flange ready for expansion modules.
+2. **Aperture Mechanism (`Module 2`):** Buy and **permanently mount an all-metal `SK23` mechanical iris (`Ø 1.5–23.0 mm` aperture, nominal `~Ø 37.0 mm` OD, 12–14 steel blades, side lever)** directly in front of the permanent `Ø 37.5 mm` condenser (no removable cartridge bay; zero surface lux / `f/` loss; max spot sizes: `6.6 cm @ 35 cm`, `10.5 cm @ 50 cm`, `23.3 cm @ 1.0 m`, `48.8 cm @ 2.0 m`). Exact `SK23` caliper dimensions & lever slot arc remain `TBD` until arrival.
+3. **Universal Rear Flange (`Module 2 ↔ Module 3A` & Future Modules):** **Hybrid concentric light-trap spigot (`3–4 mm` pilot) + keyed quarter-turn wedge-ramp bayonet + 1 captive M3 thumb-screw lock** (into a brass M3 heat-set insert), sized robustly (`≥ 2.4–3.0 mm` walls, wide lugs) for the self-contained Module 3A mass.
+4. **Tripod Mount (`Module 2`):** **`1/4"-20` tripod screw pocket only (no Arca-Swiss rail)** in a wide flat anti-twist base pad positioned near the assembled CoM. Keep the pocket hardware type (`3/8"-16 to 1/4"-20` camera reducer bushing vs. `1/4"-20` steel hex nut) **parametric / `TBD`** until the spare photo hardware box is checked.
+5. **Fasteners & Threads:** **Brass `M3` heat-set inserts** for all M3 lock/clamp/retainer threads (exact `OD × length` `TBD` pending caliper check) + 3D-printed knurled thumb knobs pressed onto M3 socket-head screws, plus the parametric `1/4"-20` bushing or hex nut.
+6. **Filament & Thermal Strategy (`Bambu Lab A1`):** **Normal (standard, non-matte) Black PETG** for all parts (zero extra filament purchase). **Skip the optional `KSD9700 80 °C` bimetal cutoff switch**; rely on the active **`10 kΩ` NTC + `3296Y 10k` + `IRLZ24N` + `LM2577` (`12.0 V`) fan controller** set to a **continuous quiet idle spin**, paired with **air-gapped corner heatsink locator ribs (`1.5–2.0 mm` air gap)** and **angled chevron light-trap louvers** on the COB chamber.
+7. **Module 1 Anti-Glare, Focus Action & Lens Clamping:**
+   - Compensate for normal Black PETG's surface sheen at €0 extra cost by modeling **`4–5` macro `45°` knife-edge circular baffles + camera-lens `45°` V-groove micro-ribs directly in CAD** (leaving inner clearance safe for an optional Bambu Studio `Fuzzy Skin` cylinder modifier on the inner optical cavity while keeping all sliding/lens/insert bores 100% smooth).
+   - **Push-pull keyed sliding focus tube** (`~40–45 mm` stroke, `≥ 25–30 mm` telescopic overlap) + **non-marring split-collar M3 thumb-screw locks** (using brass M3 inserts) for both focus locking and clamping the Reflecta 90 mm barrel.
+8. **Module 3A Electronics & Battery Packaging:** **Self-contained all-in-one on Module 3A** (no umbilical cable): mounts `ZK-5KX`, `LM2577`, NTC fan protoboard, **main power switch cutout**, and an **integrated 3D-printed slide-in Sony `NP-FZ100` battery slot (using DIY metal spade/wire contacts)** — **skip** any `12 V USB-C PD` / DC jack port. All electronics sit on an offset saddle/frame along the closed heatsink sides so **both fin-channel air exits and the rear 50 mm fan intake stay 100% unobstructed**.

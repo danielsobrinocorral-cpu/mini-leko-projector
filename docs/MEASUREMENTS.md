@@ -6,62 +6,83 @@
 
 ---
 
-## 1. Reflecta Agomar 90 mm f/2.8 MC (Module 1)
+## 1. Reflecta Agomar 90 mm f/2.8 MC (Module 1) *(Unblocked Now — Batch 1)*
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
 | Barrel outer diameter (OD) | `TBD` | Caliper at front, middle, rear (check for taper/ribs) |
 | Barrel total length | `TBD` | End-to-end barrel length |
 | Barrel retaining/guide features | `TBD` | Grooves, helicoid ribs, flange lip if any |
-| Empirical flange-to-focal-plane distance at ∞ | `TBD` | Focus distant object (~∞) on white card; measure rear barrel face to card |
-| Empirical distance at ~2.0 m throw | `TBD` | Rear barrel face to aperture plane at 2.0 m focus |
-| Empirical distance at ~0.35–0.50 m throw | `TBD` | Rear barrel face to aperture plane at min working distance |
-| Derived sliding focus travel required | `TBD` | Add margin for soft-halo defocus |
+| Empirical flange-to-focal-plane distance at ∞ | `TBD` | Focus distant window/object (~∞) on white card; measure rear barrel face to card |
+| Empirical distance at ~2.0 m throw | `TBD` | Focus lamp/target at ~2.0 m onto white card; measure rear barrel face to card |
+| Empirical distance at ~0.35–0.50 m throw | `TBD` | Focus lamp/target at ~35–50 cm onto white card; measure rear barrel face to card |
+| Derived sliding focus travel required | `TBD` | Computed from real readings + `±5–10 mm` soft-halo defocus margin |
 
 ---
 
-## 2. Shared Condenser Lens — Ø 37.5 mm Asymmetric Biconvex (Module 2)
+## 2. Shared Condenser Lens — Ø 37.5 mm Asymmetric Biconvex (Module 2) *(Unblocked Now — Batch 1)*
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
 | Exact outer diameter (OD) | `TBD` | Caliper across 2–3 axes |
 | Edge thickness | `TBD` | Caliper at rim |
 | Center thickness | `TBD` | Caliper / depth gauge at apex |
-| Empirical focal length (`f`) | `TBD` | Focus distant window/lamp onto white wall; measure lens center to wall |
-| Orientation verified | `TBD` | Flatter side toward light source, more curved side toward aperture (verify on bench) |
-| Condenser-to-aperture axial offset | `TBD` | Empirical spacing behind aperture plane |
+| Empirical focal length (`f`) | `TBD` | Focus distant window/lamp onto white wall/card; measure lens center to card |
+| Orientation verified | `TBD` | Flatter side toward light source, more curved side toward aperture/iris (verify on bench) |
+| Condenser-to-iris axial offset | `TBD` | Empirical spacing behind `SK23` blade plane (keep minimal, target `< 2–3 mm`) |
 
 ---
 
-## 3. Aperture / Iris Mechanism (Module 2)
-
-| Parameter | Value (mm) | Notes |
-|---|---|---|
-| Selected mechanism | `TBD` | Commercial/STEP iris vs. circular aperture disks vs. both |
-| Max clear aperture diameter | `TBD` | Target max spot size without vignetting |
-| Iris outer diameter & thickness (if iris) | `TBD` | Include actuation lever geometry & travel arc |
-
----
-
-## 4. DIY 12.4 W LED COB + Cut Pentium III Heatsink (Module 3A)
+## 3. All-Metal `SK23` Mechanical Iris — Ø 1.5–23 mm (Module 2) *(On Arrival)*
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Cut heatsink aluminum block (`W × L × H`) | `TBD` | Measure after cutting wings flush to ~50×50 mm |
-| Total height with 50 mm fan mounted | `TBD` | Including fan screw heads / wire exit |
-| Fin orientation & air exit channel clearance | `TBD` | Both fin-channel exits + rear fan intake must be 100% unobstructed |
-| COB emission surface height above heatsink base | `TBD` | COB is `13.5 × 13.5 × 1.7 mm` + thermal adhesive |
-| Optimal COB → condenser distance | `TBD` | Bench test with COB powered behind condenser (flatter face toward COB) until iris fills uniformly without hotspots |
-| Wire routing & NTC cable exit side | `TBD` | Note side/clearance for COB + NTC + fan leads |
-| Electronics housing plan (ZK-5KX, LM2577, fan PCB, battery) | `TBD` | Mounted on projector vs. tethered battery/driver pack |
+| Selected mechanism | `All-metal SK23 iris (1.5–23 mm, permanent mount in Module 2)` | 12–14 steel blades; max spot `6.6 cm @ 35 cm` to `48.8 cm @ 2.0 m`, zero lux/`f/` loss |
+| Exact outer diameter (OD) | `TBD` | Nominal `~37.0 mm` — caliper across 2–3 axes |
+| Body axial thickness | `TBD` | Nominal `~5.5–7.0 mm` — caliper body thickness (excluding handle protrusion if stepped) |
+| Actuation lever geometry & travel arc | `TBD` | Pin diameter/thread (removable?), radial overhang past OD, axial offset, and full open-to-closed sweep angle (`deg`) |
+| Blade plane axial offset | `TBD` | Distance from front/rear iris housing face to actual blade plane (focal datum) |
 
 ---
 
-## 5. Godox iT32 Flash (Module 3B)
+## 4. Self-Contained Module 3A — Cut Heatsink, 12.4 W COB, On-Board Electronics & Slide-In `NP-FZ100` Slot
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Optical bench test result (bare vs. diffuser) | `TBD` | Test bare first at ~20–40 mm behind condenser with iris wide open; check vertical clipping (~21 mm Fresnel window) & ring hotspots |
+| Electronics housing plan | `Self-contained on Module 3A (ZK-5KX + LM2577 + NTC fan PCB + switch + 3D-printed NP-FZ100 slot; no 12V PD port; fin exits & fan intake 100% clear)` | Offset side saddle/frame around closed heatsink sides; air-gapped corner heatsink ribs (`1.5–2.0 mm` gap) + chevron light-trap vents |
+| Sony `NP-FZ100` battery body (`W × Thickness × L`) & guide-rail step | `TBD` | *(Unblocked Now — Batch 1)* Caliper outer width, thickness, length, and any side rail/lip |
+| Sony `NP-FZ100` `(+)` and `(−)` terminal slot offsets, width & depth | `TBD` | *(Unblocked Now — Batch 1)* Measure slot centerline offset from battery edge, slot width, and depth to metal contacts |
+| DIY metal spade / contact blade (`W × Thickness`) | `TBD` | *(Unblocked Now — Batch 1)* Measure terminal spades/brass strips used inside printed slot |
+| Main power switch (`≥ 3 A`) panel cutout (`W × H` or thread `Ø`) & rear depth | `TBD` | *(Unblocked Now — Batch 1)* Rocker/toggle body cutout + terminal clearance behind panel |
+| Cut heatsink aluminum block (`W × L × H`) | `TBD` | *(On arrival)* Measure after cutting wings flush to `~50 × 50 mm` |
+| Total heatsink height with 50 mm fan mounted | `TBD` | *(On arrival)* Including fan screw heads / wire exit |
+| Fin orientation & air exit channel clearance | `TBD` | *(On arrival)* Both fin-channel exits + rear fan intake must remain 100% unobstructed |
+| COB emission surface height above heatsink base | `TBD` | *(On arrival)* COB is `13.5 × 13.5 × 1.7 mm` + thermal adhesive |
+| Optimal COB → condenser distance | `TBD` | *(On arrival)* Bench test with COB powered behind condenser (flatter face toward COB) until `SK23` fills uniformly without hotspots |
+| Wire routing & NTC cable exit side | `TBD` | *(On arrival)* Note side/clearance for COB + NTC + fan leads |
+| Hosyond `ZK-5KX` bezel OD, snap-in panel cutout (`W × H`) & rear depth | `TBD` | *(On arrival)* Include rear screw-terminal block & wire bend radius |
+| `LM2577` step-up PCB (`L × W × H`) & mounting holes | `TBD` | *(On arrival)* Measure PCB footprint, trimpot access height, and corner hole spacing |
+| Trimmed NTC + `IRLZ24N` fan controller protoboard (`L × W × H`) | `TBD` | *(After soldering)* Measure finished trimmed perfboard including `100 µF` cap & TO-220 height |
+
+---
+
+## 5. Fasteners & Thread Hardware — Modules 1, 2, 3A *(Unblocked Now — Batch 1)*
+
+| Parameter | Value (mm) | Notes / Measurement Method |
+|---|---|---|
+| `M3` brass heat-set insert (`knurl OD × length`, pilot step `OD` if any) | `TBD` | Caliper outer knurl diameter, unknurled pilot nose diameter, and total length |
+| `M3` socket-head cap screw (`head OD × head height`, threaded length) | `TBD` | Needed for press-fit 3D-printed thumb knobs (focus lock, lens clamp, rear bayonet lock) and `SK23` / condenser retainer screws |
+| `1/4"-20` tripod mount hardware (`3/8"-to-1/4"` camera bushing vs. `1/4"-20` hex nut) | `TBD` | Specify which part you found + caliper OD / across-flats × height/length |
+
+---
+
+## 6. Godox iT32 Flash (Module 3B) *[DEFERRED TO MILESTONE 2]*
+
+> **Status (2026-12-13):** All Module 3B / Godox iT32 measurements, bench tests, and CAD are skipped until Milestone 1 (`Modules 1 + 2 + 3A` COB projector) is printed and working. Module 2 keeps the standardized hybrid rear bayonet flange ready for Milestone 2.
+
+| Parameter | Value (mm) | Notes / Measurement Method |
+|---|---|---|
+| Optical bench test result (bare vs. diffuser) | `TBD` | Test bare first at ~20–40 mm behind condenser with `SK23` wide open (`23 mm`); check vertical clipping (~21 mm Fresnel window) & ring hotspots |
 | Optimal iT32 → condenser distance | `TBD` | Distance giving uniform aperture fill |
 | Head dimensions in chosen config (`W × H × D`) | `TBD` | Bare or with magnetic diffuser installed |
 | Fresnel bezel recess & lip | `TBD` | Adapter must grip outer housing only, never touching Fresnel glass |
@@ -70,12 +91,13 @@
 
 ---
 
-## 6. Test-Slice Fit Deltas (Bambu Lab A1 — PETG/ASA)
+## 7. Test-Slice Fit Deltas (Bambu Lab A1 — Normal Black PETG)
 
 | Test Slice (3–4 mm thick) | Nominal CAD (mm) | Material / Nozzle | Fit Result & Delta (`±0.1 mm`) | Approved? |
 |---|---|---|---|---|
-| 1. Reflecta 90 mm barrel collar | `TBD` | `TBD` | `TBD` | [ ] |
-| 2. Ø 37.5 mm condenser seat ring | `TBD` | `TBD` | `TBD` | [ ] |
-| 3. Post-cut heatsink pocket slice | `TBD` | `TBD` | `TBD` | [ ] |
-| 4. Godox iT32 head collar | `TBD` | `TBD` | `TBD` | [ ] |
-| 5. Sliding focus tube interface | `TBD` | `TBD` | `TBD` | [ ] |
+| 1. Reflecta 90 mm split-collar barrel clamp | `TBD` | `Black PETG / 0.4 mm` | `TBD` | [ ] |
+| 2. `Ø 37.5 mm` condenser + `SK23` (`~Ø 37 mm`) dual-seat ring | `TBD` | `Black PETG / 0.4 mm` | `TBD` | [ ] |
+| 3. Post-cut heatsink air-gapped corner-rib pocket slice | `TBD` | `Black PETG / 0.4 mm` | `TBD` | [ ] |
+| 4. Sliding focus tube + split-collar lock interface | `TBD` | `Black PETG / 0.4 mm` | `TBD` | [ ] |
+| 5. Sony `NP-FZ100` slide-in battery profile + `ZK-5KX` cutout frame | `TBD` | `Black PETG / 0.4 mm` | `TBD` | [ ] |
+| 6. *[Deferred — Milestone 2]* Godox iT32 head collar | `TBD` | `Black PETG / 0.4 mm` | `TBD` | [ ] |

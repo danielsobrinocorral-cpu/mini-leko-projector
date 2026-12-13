@@ -22,44 +22,43 @@ You are the **Lead Mechanical & Optical CAD Designer**. The user is your hands, 
 Design a 3D-printable (Bambu Lab A1), theatrical-style optical spot projector (Mini Leko) built around an existing **Reflecta Agomar 90 mm f/2.8 MC** projector lens (32.14 mm entrance pupil, 8.1 cm²), with two standardized, interchangeable rear light-source modules sharing one permanently mounted **Ø 37.5 mm asymmetric biconvex condenser lens** in Module 2.
 
 ### Light Sources (Interchangeable Rear Modules)
-- **Module 3A — DIY 12.4 W LED COB (Continuous Video, Modeling & Spot Projection, 35 cm – 2.0 m):**
+- **Module 3A — DIY 12.4 W LED COB (Milestone 1 — Active Build, Continuous Video, Modeling & Spot Projection, 35 cm – 2.0 m):**
   - 12.4 W flat COB LED (`13.5 × 13.5 × 1.7 mm`, 6500 K, 1610 lm, 120°, `32.2–37.4 V DC`).
   - User-modified **Pentium III Slot 1** black aluminum heatsink (wings cut flush to `~50 × 50 × 25 mm`) + 50 mm 12 V ball-bearing axial fan.
   - Power & thermal regulation (built separately by user; see [`docs/references/Guía de Montaje Físico, Cableado y Mediciones — Módulo COB 12,4 W.pdf`](./docs/references/Gu%C3%ADa%20de%20Montaje%20F%C3%ADsico%2C%20Cableado%20y%20Mediciones%20%E2%80%94%20M%C3%B3dulo%20COB%2012%2C4%20W.pdf)):
     - **Hosyond ZK-5KX** buck-boost CC/CV (`35.5–36.0 V`, `0.34–0.36 A` CC) for the COB.
-    - **LM2577** step-up fixed at `12.0 V` feeding a **10 kΩ NTC + 3296Y 10k trimmer + IRLZ24N MOSFET + 1N4007 + 100 µF/50 V** fan controller (optional `KSD9700 80 °C NC` thermal cutoff on ZK-5KX `IN+`).
-    - Powered by **Sony NP-FZ100** battery (`7.2–8.4 V`, ~58–62 min runtime at 100%) or 12 V USB-C PD power bank.
-- **Module 3B — Godox iT32 Flash (Macro & Tabletop Flash Photography, 35 cm – 2.0 m):**
-  - Godox iT32 flash with detachable X5 wireless trigger.
-  - Bench-test **bare first** (`+0.7` to `+1.3` stops output; check ~21 mm vertical Fresnel window for clipping or Fresnel-ring hotspots across ~20–40 mm behind the condenser); only design around the magnetic diffuser (or thin frosted disk) if bare tests clip vertically.
-  - Target apertures (`f/11–f/16` at ISO 100–400) and exact working distances must be verified empirically, never assumed.
-  - **Modeling-light workflow:** Align/frame/focus using Module 3A (COB) on tripod, then swap to Module 3B (iT32) without moving the tripod. Rear flange swap must be fast, repeatable, and rigid.
+    - **LM2577** step-up fixed at `12.0 V` feeding a **10 kΩ NTC + 3296Y 10k trimmer + IRLZ24N MOSFET + 1N4007 + 100 µF/50 V** fan controller (skip optional `KSD9700` cutoff; tune for quiet continuous idle spin).
+    - **Self-contained packaging on Module 3A:** Houses `ZK-5KX`, `LM2577`, NTC fan protoboard, main power switch cutout, and a **3D-printed slide-in Sony `NP-FZ100` battery slot** (`7.2–8.4 V`, ~58–62 min runtime at 100%, DIY metal spade/wire contacts; skip any 12 V USB-C PD / DC port). Offset saddle keeps both fin-channel exits and rear fan intake 100% clear.
+- **Module 3B — Godox iT32 Flash (Milestone 2 — Deferred until COB Milestone 1 is working):**
+  - Godox iT32 flash with detachable X5 wireless trigger. *(All Module 3B measurements, test slices, and CAD are deferred until Milestone 1 works; Module 2 preserves the standardized universal rear flange for drop-in expansion.)*
+  - When Milestone 2 begins: bench-test **bare first** (`+0.7` to `+1.3` stops output; check ~21 mm vertical Fresnel window across ~20–40 mm behind condenser); verify target apertures (`f/11–f/16` at ISO 100–400) empirically.
 
 ---
 
 ## 3. Non-Negotiable Optical & Mechanical Constraints
 
-1. **Perfectly sharp circular spots — NO gobo/shutter slot:** Omit the gobo/shutter-blade slot so the aperture plane sits cleanly at the exact focal plane. Evaluate high-blade-count commercial/STEP mechanical iris with external lever vs. precision interchangeable circular aperture disks (or both) without polygonal artifacts.
-2. **Sharp-to-soft edge focus:** Sliding lens tube with parametric adjustable travel measured from the **lens principal plane** (not barrel end) to the aperture plane, supporting throw from ~2 m down to ~35–50 cm (razor-sharp or softened halo).
-3. **Shared condenser permanently in Module 2 — NO aluminum-tape recycling bay:** Mount the Ø 37.5 mm asymmetric biconvex condenser permanently behind the aperture plane in Module 2. Rear interiors stay matte black PETG/ASA (no reflective aluminum tape).
-4. **Front of aperture = maximum light absorption:** Matte black finish, internal circular baffle rings, and/or black velvet lining between aperture plane and Reflecta 90 mm lens.
+1. **Perfectly sharp circular spots — NO gobo/shutter slot:** Omit the gobo/shutter-blade slot so the aperture plane sits cleanly at the exact focal plane. **Locked Phase 2 choice:** Permanently mount an all-metal **`SK23` mechanical iris** (`Ø 1.5–23.0 mm`, `~Ø 37 mm` OD, 12–14 steel blades, external lever) directly in front of the condenser in Module 2.
+2. **Sharp-to-soft edge focus:** **Push-pull keyed sliding lens tube** with `~40–45 mm` parametric travel (`≥ 25–30 mm` telescopic overlap) measured from the **lens principal plane** to the `SK23` blade plane (`~2 m` down to `~35–50 cm`), locked with **non-marring split-collar M3 thumb-screw clamps** (using brass M3 heat-set inserts).
+3. **Shared condenser permanently in Module 2 — NO aluminum-tape recycling bay:** Mount the Ø 37.5 mm asymmetric biconvex condenser permanently behind the `SK23` iris in Module 2. Rear interiors stay standard Black PETG (no reflective aluminum tape).
+4. **Front of aperture = maximum light absorption:** Model **`4–5` macro `45°` knife-edge circular baffles + camera-lens `45°` V-groove micro-ribs directly in CAD** inside Module 1 (keeping mating/sliding/insert bores 100% smooth while leaving inner clearance safe for an optional Bambu Studio `Fuzzy Skin` cylinder modifier).
 5. **Modular Architecture:**
-   - **Module 1 (Front Optical Tube):** Reflecta 90 mm lens mount + sliding focus tube + stray-light baffles.
-   - **Module 2 (Aperture Hub, Shared Condenser & Rear Flange):** Aperture/iris at focal plane, permanent Ø 37.5 mm condenser seat & retaining ring, tripod mount near assembled center of mass (`1/4"-20` nut pocket or Arca), universal rear flange (`4 × M3` or quarter-turn bayonet with `0.25 mm` clearance).
-   - **Module 3A (DIY 12.4 W COB Rear Module):** Parametric pocket gripping the cut heatsink securely while leaving **both fin-channel air exits and rear fan intake 100% unobstructed**, plus COB-chamber vent slots; mates to shared rear flange.
-   - **Module 3B (Godox iT32 Rear Module):** Grips outer flash head housing (never touching Fresnel glass), vent slots, rear open for controls/ports; depth and diffuser fit TBD from bench test; mates to shared rear flange.
+   - **Module 1 (Front Optical Tube):** Reflecta 90 mm split-collar M3 clamp + keyed sliding focus tube + split-collar focus lock + `45°` baffles/V-groove anti-glare bore.
+   - **Module 2 (Aperture Hub, Shared Condenser & Rear Flange):** Permanent `SK23` metal iris at focal plane, permanent Ø 37.5 mm condenser seat & bolted retaining ring, **`1/4"-20` tripod pocket only** near assembled CoM (no Arca rail; hardware type parametric/`TBD`), and **hybrid concentric spigot (`3–4 mm` pilot) + keyed quarter-turn wedge-ramp bayonet + single captive M3 thumb-screw lock** rear flange.
+   - **Module 3A (Self-Contained DIY 12.4 W COB Rear Module):** Air-gapped corner-rib pocket (`1.5–2.0 mm` air gap) gripping the cut heatsink while leaving **both fin-channel air exits and rear fan intake 100% unobstructed**, angled chevron light-trap COB-chamber louvers, plus offset electronics saddle (`ZK-5KX`, `LM2577`, NTC fan PCB, power switch, slide-in `NP-FZ100` battery slot); mates to shared rear flange.
+   - **Module 3B (Godox iT32 Rear Module — Milestone 2 Deferred):** Grips outer flash head housing (never touching Fresnel glass), vent slots, rear open for controls/ports; mates to shared rear flange once Milestone 1 works.
 
 ---
 
 ## 4. Fabrication, Tolerances & Antigravity CAD Plugin Workflow
 
-- **Materials (Bambu Lab A1):** Print in **PETG or ASA only** (no PLA due to ~50–60 °C heatsink/enclosure heat). Minimum wall thickness `≥ 1.2 mm`, matte black.
-- **Test-Slice-First Workflow (Mandatory):** Before full-length parts, export and print `3–4 mm` thick test rings/collars for:
-  1. Reflecta 90 mm barrel
-  2. Ø 37.5 mm condenser lens seat
-  3. Post-cut heatsink pocket
-  4. Godox iT32 head collar (bare or with diffuser per bench test)
-  5. Sliding focus tube interface
+- **Materials (Bambu Lab A1):** Print in **normal Black PETG** (no PLA due to ~50–60 °C heatsink/enclosure heat; active NTC/IRLZ24N continuous idle spin + air-gapped ribs protect PETG). Minimum wall thickness `≥ 1.2 mm` (`≥ 2.4–3.0 mm` at rear bayonet and structural lugs). Use **brass `M3` heat-set inserts** for all M3 locks/clamps/retainers + printed thumb knobs on M3 SHCS.
+- **Test-Slice-First Workflow (Mandatory):** Before full-length parts, export and print `3–4 mm` thick test rings/collars for Milestone 1:
+  1. Reflecta 90 mm split-collar barrel clamp
+  2. Ø 37.5 mm condenser + `SK23` (`~Ø 37 mm`) dual-seat ring
+  3. Post-cut heatsink air-gapped corner-rib pocket
+  4. Sliding focus tube + split-collar lock interface
+  5. Sony `NP-FZ100` slide-in battery profile + `ZK-5KX` cutout frame
+  *(Deferred to Milestone 2: 6. Godox iT32 head collar.)*
   Test-fit on real hardware and record `±0.1 mm` deltas in [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) before generating final parts.
 - **Antigravity CAD Plugin & Solid Edge Handoff Rules:**
   - Generate all 3D parametric B-Rep solids using Google's official Antigravity **CAD and Simulation (`cad`)** plugin (`gemcad-opensource` adapter — `Build123d` or `CadQuery` on OpenCASCADE `OCP`). Do **not** automate Solid Edge via COM for 3D solid modeling.

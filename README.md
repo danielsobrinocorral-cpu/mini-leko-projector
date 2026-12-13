@@ -1,8 +1,8 @@
 # Modular DIY Theatrical Spot Projector (Mini Leko)
 
-3D-printable (Bambu Lab A1) modular theatrical spot projector built around a **Reflecta Agomar 90 mm f/2.8 MC** lens, a permanently mounted **Ø 37.5 mm asymmetric biconvex condenser lens**, and two interchangeable rear light modules:
-- **Module 3A:** DIY 12.4 W LED COB + cut Pentium III Slot 1 heatsink + 50 mm 12 V thermally regulated fan
-- **Module 3B:** Godox iT32 flash (bare or with magnetic diffuser, pending bench test)
+3D-printable (Bambu Lab A1, normal Black PETG) modular theatrical spot projector built around a **Reflecta Agomar 90 mm f/2.8 MC** lens, a permanently mounted **Ø 37.5 mm asymmetric biconvex condenser lens**, and a standardized universal rear bayonet flange supporting interchangeable rear light modules:
+- **Milestone 1 (Active): Modules 1 + 2 (`SK23` all-metal iris `1.5–23 mm` + `Ø 37.5 mm` condenser + `1/4"-20` tripod pocket) + self-contained Module 3A** (`12.4 W` LED COB + cut Pentium III Slot 1 heatsink + 50 mm 12 V NTC/IRLZ24N regulated fan + on-board `ZK-5KX`, `LM2577`, switch, and integrated slide-in Sony `NP-FZ100` battery slot)
+- **Milestone 2 (Expansion — Deferred until COB works): Module 3B** (Godox iT32 flash via the universal rear bayonet flange)
 
 CAD solids are generated parametrically using Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` / `CadQuery` on OpenCASCADE), exported as clean **`.step`** files (for optional manual fixes in **Solid Edge**) and **`.stl` / `.3mf`** meshes for 3D printing on the Bambu Lab A1.
 
