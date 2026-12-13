@@ -10,11 +10,13 @@ venv/
 .env
 .env.local
 
-# Solid Edge temporary & backup files
+# CAD & Solid Edge temporary / backup files
 *.bak
 *.tmp
 ~$*
 *.log
+*.FCBak
+*.FCStd1
 
 # OS / Editor
 Thumbs.db

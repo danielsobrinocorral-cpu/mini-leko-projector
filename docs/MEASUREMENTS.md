@@ -2,6 +2,7 @@
 
 > **Rule:** Never assume unverified dimensions or optical parameters.
 > Take 2–3 caliper readings per dimension and average them. Reserve orthographic photos (Sony a6600 + 105 mm lens at 1.5–2.0 m perpendicular with ruler in plane) only for irregular contours or port/button layouts.
+> Confirmed values here (in **mm**) drive the shared parametric configuration (`scripts/params.py`) used by Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` / `CadQuery`) to export `.step` solids (for optional manual fixes in Solid Edge) and `.stl` / `.3mf` print meshes.
 
 ---
 

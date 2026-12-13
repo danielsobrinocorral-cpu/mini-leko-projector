@@ -1,4 +1,7 @@
-# Solid Edge COM API — Verified Protocol Specification
+# Solid Edge COM API — Verified Protocol Specification *(Archived / Optional Reference)*
+
+> **Status (2026-12-13): Archived / Not Used for 3D Solid Generation.**
+> This project now generates all parametric 3D B-Rep solids using Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` / `CadQuery` on OpenCASCADE) and exports clean **`.step`** files (plus `.stl` / `.3mf` for 3D printing). Any post-generation tweaks in **Solid Edge** are performed manually by the user from those `.step` files. This document is preserved strictly as an optional reference (e.g., if automated Solid Edge Draft/PDF export is ever desired later).
 
 Forensic extraction of verified Solid Edge COM behaviors, signatures, units, and failure modes observed in this repository plus live read-only probes in Solid Edge v226.00.01.04.
 

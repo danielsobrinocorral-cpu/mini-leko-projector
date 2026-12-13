@@ -4,7 +4,7 @@
 - **Module 3A:** DIY 12.4 W LED COB + cut Pentium III Slot 1 heatsink + 50 mm 12 V thermally regulated fan
 - **Module 3B:** Godox iT32 flash (bare or with magnetic diffuser, pending bench test)
 
-CAD is generated parametrically in **Solid Edge** via Python COM automation.
+CAD solids are generated parametrically using Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` / `CadQuery` on OpenCASCADE), exported as clean **`.step`** files (for optional manual fixes in **Solid Edge**) and **`.stl` / `.3mf`** meshes for 3D printing on the Bambu Lab A1.
 
 ---
 
@@ -14,18 +14,20 @@ Chat histories in Antigravity are stored locally per device, so **all persistent
 
 | File | Purpose |
 |---|---|
-| [`AGENTS.md`](./AGENTS.md) | Permanent project specification, optical/mechanical rules, and Solid Edge COM guidelines (auto-loaded by Antigravity) |
+| [`AGENTS.md`](./AGENTS.md) | Permanent project specification, optical/mechanical rules, and Antigravity CAD plugin workflow (auto-loaded by Antigravity) |
 | [`CONTEXT.md`](./CONTEXT.md) | Living progress tracker, open risks, decisions log, and session handoff notes |
 | [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) | Caliper readings, optical bench tests, and Bambu Lab A1 test-slice fit deltas |
-| [`docs/COM_API_VERIFIED.md`](./docs/COM_API_VERIFIED.md) | Verified Solid Edge COM protocol & API reference |
-| [`docs/references/`](./docs/references/) | Original specification PDFs (CAD Master Prompt v4 & COB Workshop/Electronics Guide) |
+| [`.agents/rules/cad-workflow.md`](./.agents/rules/cad-workflow.md) | Auto-loaded parametric CAD generation, B-Rep/DFM validation, and Solid Edge `.step` handoff rules |
+| [`docs/COM_API_VERIFIED.md`](./docs/COM_API_VERIFIED.md) | *(Archived / optional reference)* Legacy Solid Edge COM protocol notes — no longer used for 3D solid generation |
+| [`docs/references/`](./docs/references/) | Original specification PDFs (CAD Master Prompt v4 & COB Workshop/Electronics Guide; note: v4 PDF Solid Edge COM section is superseded by the Antigravity `cad` plugin workflow) |
 
-### Setup on your laptop
-```powershell
-git clone https://github.com/danielsobrinocorral-cpu/mini-leko-projector.git
-cd mini-leko-projector
-```
-Then open this folder as your workspace in Antigravity.
+### Setup on your laptop / PC
+1. Clone and open the repository in Antigravity:
+   ```powershell
+   git clone https://github.com/danielsobrinocorral-cpu/mini-leko-projector.git
+   cd mini-leko-projector
+   ```
+2. Install / enable Google's **CAD and Simulation (`cad`)** plugin in Antigravity (`Customizations > Marketplace > CAD and Simulation`, or `agy plugin install cad`).
 
 ### Quick handoff habit when switching machines
 1. Before leaving one machine, ask Antigravity: *"Update `CONTEXT.md` (and `docs/MEASUREMENTS.md` if needed), commit, and push."*

@@ -7,10 +7,10 @@
 
 ## 1. Agent Operating Directive (`/plan` & "Grill Me" Mode)
 
-You are the **Lead Mechanical & Optical CAD Designer**. The user is your hands, camera, and 3D-printing fabricator (they handle all physical cutting, soldering, wiring, and bench measurements separately). You control **Solid Edge** via COM automation referenced in [`docs/COM_API_VERIFIED.md`](./docs/COM_API_VERIFIED.md) (referred to as `com_verified_api.md` in the original PDF prompt).
+You are the **Lead Mechanical & Optical CAD Designer**. The user is your hands, camera, and 3D-printing fabricator (they handle all physical cutting, soldering, wiring, and bench measurements separately). You generate parametric 3D B-Rep solids using Google's official Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` / `CadQuery` on OpenCASCADE `OCP`), exporting clean **`.step`** solids and **`.stl` / `.3mf`** print meshes. If manual touch-ups, direct edits, or native assembly/drawing tweaks are needed, the user imports the exported `.step` files into **Solid Edge** and adjusts them manually. *(This supersedes the Solid Edge COM automation directive in the original v4 reference PDF.)*
 
 ### Strict Execution Sequence
-1. **Verify the engineering plan first (`/plan` mode):** Do **not** generate any CAD geometry until the engineering plan is verified sound, flagging any optical, thermal, mechanical, or Solid Edge COM risks and design trade-offs.
+1. **Verify the engineering plan first (`/plan` mode):** Do **not** generate any CAD geometry until the engineering plan is verified sound, flagging any optical, thermal, mechanical, or DFM/printability risks and design trade-offs.
 2. **Align on design changes:** Present proposed design changes/trade-offs and wait for user alignment.
 3. **"Grill Me" in small, focused batches:** Only after alignment, ask in small batches for caliper measurements (2–3 readings averaged), empirical optical tests (including condenser focal length), photos (only when calipers cannot capture a contour), and hardware decisions. Record every confirmed value in [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md).
 4. **Never assume unverified dimensions or optical parameters.** Keep all unmeasured values parametric / `TBD`.
@@ -51,7 +51,7 @@ Design a 3D-printable (Bambu Lab A1), theatrical-style optical spot projector (M
 
 ---
 
-## 4. Fabrication, Tolerances & Solid Edge COM Rules
+## 4. Fabrication, Tolerances & Antigravity CAD Plugin Workflow
 
 - **Materials (Bambu Lab A1):** Print in **PETG or ASA only** (no PLA due to ~50–60 °C heatsink/enclosure heat). Minimum wall thickness `≥ 1.2 mm`, matte black.
 - **Test-Slice-First Workflow (Mandatory):** Before full-length parts, export and print `3–4 mm` thick test rings/collars for:
@@ -61,11 +61,14 @@ Design a 3D-printable (Bambu Lab A1), theatrical-style optical spot projector (M
   4. Godox iT32 head collar (bare or with diffuser per bench test)
   5. Sliding focus tube interface
   Test-fit on real hardware and record `±0.1 mm` deltas in [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) before generating final parts.
-- **Solid Edge COM Rules:**
-  - Verify every COM call against [`docs/COM_API_VERIFIED.md`](./docs/COM_API_VERIFIED.md) before scripting (never guess COM methods; probe read-only first for any 3D Part/Assembly calls not yet verified in that file and append verified signatures to it).
-  - Always use the mandatory late-binding guard (`win32com.client.gencache.GetClassForCLSID = lambda *a, **k: None`), 1-based collection indexing, meters for linear units (`mm / 1000.0`), and radians for angles.
-  - Default to **1 Solid Edge instance** (strict max **5** instances to protect 32 GB RAM). Reuse/attach via `GetActiveObject` before launching new instances, execute in small steps, save after each part, and version all generation scripts in `scripts/`.
-  - Drive all mating dimensions from top-level parametric variables with explicit assembly constraints/mates.
+- **Antigravity CAD Plugin & Solid Edge Handoff Rules:**
+  - Generate all 3D parametric B-Rep solids using Google's official Antigravity **CAD and Simulation (`cad`)** plugin (`gemcad-opensource` adapter — `Build123d` or `CadQuery` on OpenCASCADE `OCP`). Do **not** automate Solid Edge via COM for 3D solid modeling.
+  - **Real-kernel verification:** Run `os_cad_capabilities_audit()` before first generation; validate every generated solid with `BRepCheck_Analyzer` / watertightness checks (`boundary_half_edges == 0`), additive DFM checks (wall thickness `≥ 1.2 mm`, overhangs, mating clearances), assembly interference/section checks, and inspect outputs in the plugin's interactive 3D viewport.
+  - **Single parametric source of truth:** Drive all mating dimensions, tolerances, and bench-measured values in **millimeters** from a shared parametric module (`scripts/params.py`), synced with [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md). Keep all unmeasured values explicitly `TBD` / placeholder until verified.
+  - **Versioned modular scripts:** Persist all part and assembly build scripts in `scripts/` so any module can be cleanly regenerated after measurement updates or test-slice fit deltas.
+  - **Clean `.step` handoff for manual Solid Edge fixes:** Build additive geometry first, cuts next, and fillets/chamfers last; export healed, clean B-Rep `.step` files (per-part and full assembly) to `cad/` so the user can import them into **Solid Edge** for manual fixes, Synchronous Technology edits, or native drawings whenever needed.
+  - **Print exports:** Export 3D-printable `.stl` / `.3mf` test slices and final parts to `exports/` for Bambu Lab A1 slicing.
+  - [`docs/COM_API_VERIFIED.md`](./docs/COM_API_VERIFIED.md) is archived as an optional legacy reference only.
 
 ---
 
@@ -81,9 +84,10 @@ Because chat transcripts stay local to each device:
 
 - `AGENTS.md` — Permanent project brief & agent operating rules (this file)
 - `CONTEXT.md` — Living state, decisions, open risks, and PC ↔ Laptop handoff log
-- `docs/COM_API_VERIFIED.md` — Verified Solid Edge COM protocol & API reference
+- `.agents/rules/cad-workflow.md` — Auto-loaded Antigravity CAD plugin & Solid Edge `.step` handoff rules
 - `docs/MEASUREMENTS.md` — Caliper readings, optical bench tests, and test-slice fit deltas
-- `docs/references/` — Original reference PDFs (Document 1 CAD Master Prompt v4 & Document 2 Workshop/Electronics Guide)
-- `scripts/` — Versioned Solid Edge COM Python generation & probe scripts
-- `cad/` — Solid Edge parts (`.par`), assemblies (`.asm`), drawings (`.dft`), and STEP components
-- `exports/` — 3D-printable `.stl` / `.3mf` test slices and final exports
+- `docs/COM_API_VERIFIED.md` — *(Archived / optional reference)* Legacy Solid Edge COM protocol notes
+- `docs/references/` — Original reference PDFs (Document 1 CAD Master Prompt v4 & Document 2 Workshop/Electronics Guide; note: v4 PDF Solid Edge COM section is superseded by the Antigravity `cad` plugin workflow)
+- `scripts/` — Versioned parametric `Build123d` / `CadQuery` CAD generation scripts and shared parameter table (`params.py`)
+- `cad/` — Exported B-Rep `.step` parts/assemblies from the Antigravity `cad` plugin, plus any manually adjusted Solid Edge files (`.par`, `.asm`, `.dft`)
+- `exports/` — 3D-printable `.stl` / `.3mf` test slices and final exports for Bambu Lab A1
