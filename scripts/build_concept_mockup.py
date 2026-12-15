@@ -1,28 +1,29 @@
 """
-CONCEPT MOCKUP GENERATOR (Rev 3) — Milestone 1 Mini Leko Projector (Modules 1 + 2 + 3A)
+CONCEPT MOCKUP GENERATOR (Rev 4) — Milestone 1 Mini Leko Projector (Modules 1 + 2 + 3A)
 
 WARNING — CONCEPT MOCKUP ONLY (NOT FOR FINAL PRINTING):
   - Standard COTS hardware proxies use verified datasheet dimensions:
-      * Hosyond ZK-5KX: 79 x 43 x 48 mm (75 x 39 mm cutout, 45 mm behind-bezel + built-in mini fan)
+      * Hosyond ZK-5KX: 79 x 43 x 48 mm (75 x 39 mm cutout, 45 mm behind-bezel + internal fan)
       * Sony NP-FZ100: 51.7 x 38.7 x 22.7 mm
       * SK23 Metal Iris: Ø 37.0 x 7.0 mm
       * Compact LM2577 Boost: 46 x 26 x 13 mm
   - Critical optical/lens/condenser/post-cut heatsink dimensions remain placeholders
     until physically measured in Phase 3 (docs/MEASUREMENTS.md stays strictly TBD).
 
-Rev 3 Highlights:
-  1. Rear-flush monolithic Top Control Deck (X = -94.0..-36.5 mm): ZK-5KX, red power
-     switch, slide-in NP-FZ100 battery, and the 50 mm fan safety shroud ALL sit flush
-     at X = -94.0 mm (zero rear lever arm, 35 mm shorter & 40 mm narrower than Rev 2!).
-  2. Dedicated ~10 mm open cooling plenum + large front/top/bottom louver grilles right
-     in front of ZK-5KX's internal mini fan for sustained 6-8 V -> 35 V boost cooling.
-  3. Horizontal heatsink fins (+/-Y 100% open exhausts) + 5 mm thermal isolation tunnel
-     under the top deck + >82%-open concentric-ring rear 50 mm fan safety shroud.
-  4. Module 1 simplified to ONE top focus-lock thumb knob + sleek low-profile recessed
-     M3 Allen pinch clamp on the Reflecta barrel.
-  5. Light-tight stepped-labyrinth swappable cartridge bay in Module 2 at exact X = 0.0:
-     hot-swap between the SK23 metal iris cartridge (installed) and 3D-printed gobo
-     cartridges (demo window-mullion gobo cartridge shown in Exploded view!).
+Rev 4 Highlights:
+  1. Permanent Reflecta 90 mm lens retention: clean, uninterrupted circular stepped
+     cinema barrel (Module 1B) + sleek circular front retaining bezel ring — zero
+     ugly front clamping lugs/screws! Only ONE ergonomic focus-lock knob on Module 1A.
+  2. Flush pro-telephoto circular drop-in filter bay (Module 2): ZERO rectangle popping
+     out! Cartridge A (SK23 iris) and Cartridge B (3D-printed window gobo) both have
+     curved outer caps machined flush to R = 34.0 mm with a 4-bounce internal stepped
+     labyrinth light trap at exact X = 0.0 mm.
+  3. Ultra-slim 85 mm sculpted dorsal canopy (Module 3A) with chamfered roofline and a
+     concentric R = 39.5 mm concave belly hugging the circular optical barrel cleanly
+     (clears bayonet twist!). Rear-facing ZK-5KX sits flush with the 50 mm fan shroud
+     (with 11 mm open cooling plenum + large vents); side-loading NP-FZ100 + stacked
+     LM2577/NTC PCBs + side power switch live inside the tapered forward dorsal hood
+     above the barrel — cutting width from 140 mm to 85 mm and centering CoM on tripod!
 """
 
 import math
@@ -49,6 +50,7 @@ from build123d import (
     Plane,
     Pos,
     Rot,
+    extrude,
     make_face,
     revolve,
 )
@@ -70,7 +72,7 @@ def _revolve_x_profile(points_xr):
 
 
 def _make_focus_thumb_knob(label_prefix, x_pos, z_center):
-    """M3 brass heat-set insert + M3 SHCS w/ ergonomic printed knurled thumb knob (sole front knob)."""
+    """Sole ergonomic M3 knurled thumb knob + brass insert on Module 1A focus lock."""
     with BuildPart() as knob_bp:
         with Locations(Pos(x_pos, -12.5, z_center) * Rot(90, 0, 0)):
             Cylinder(radius=P.thumb_knob_od_mm / 2.0, height=P.thumb_knob_len_mm)
@@ -96,31 +98,8 @@ def _make_focus_thumb_knob(label_prefix, x_pos, z_center):
     return [knob, ins]
 
 
-def _make_flush_m3_shcs(label_prefix, x_pos, z_center):
-    """Low-profile flush M3 stainless Allen socket-head screw + brass insert (for set-and-forget lens clamp)."""
-    with BuildPart() as screw_bp:
-        # Compact 5.5 mm OD x 3.0 mm head seated cleanly in -Y counterbore (Y = -7.5..-4.5)
-        with Locations(Pos(x_pos, -6.0, z_center) * Rot(90, 0, 0)):
-            Cylinder(radius=2.75, height=3.0)
-        # M3 shank through slit into +Y brass insert (Y = -4.5..+6.5)
-        with Locations(Pos(x_pos, 1.0, z_center) * Rot(90, 0, 0)):
-            Cylinder(radius=1.50, height=11.0)
-    screw = screw_bp.part
-    screw.label = f"HW_PROXY_{label_prefix}_Flush_M3_SHCS"
-    screw.color = Color(0.72, 0.75, 0.80)
-
-    with BuildPart() as ins_bp:
-        with Locations(Pos(x_pos, 4.0, z_center) * Rot(90, 0, 0)):
-            Cylinder(radius=P.m3_insert_od_mm / 2.0, height=P.m3_insert_len_mm)
-            Cylinder(radius=1.50, height=P.m3_insert_len_mm + 0.2, mode=Mode.SUBTRACT)
-    ins = ins_bp.part
-    ins.label = f"{label_prefix}_Brass_M3_Insert"
-    ins.color = Color(0.83, 0.68, 0.22)
-    return [screw, ins]
-
-
 def build_module_1a_outer_barrel():
-    """Module 1A: Outer barrel, rear baffles/V-grooves, keyway rib & SOLE ergonomic top M3 focus lock."""
+    """Module 1A: Outer barrel, rear baffles/V-grooves, keyway rib & SOLE top M3 focus lock."""
     r_out = P.mod1a_od_mm / 2.0
     r_bore = P.mod1a_bore_mm / 2.0
     r_spigot = P.mod2_front_spigot_od_mm / 2.0
@@ -153,7 +132,7 @@ def build_module_1a_outer_barrel():
     ]
     body = _revolve_x_profile(pts)
 
-    clamp_x_mid = P.mod1a_x_front_mm - P.mod1a_clamp_len_mm / 2.0
+    clamp_x_mid = P.mod1a_x_front_mm - P.mod1a_clamp_len_mm / 2.0  # 68.0 (36 mm ahead of canopy nose!)
     bolt_z = r_out + 5.5
 
     with BuildPart() as bp:
@@ -178,12 +157,13 @@ def build_module_1a_outer_barrel():
 
 
 def build_module_1b_sliding_tube():
-    """Module 1B: Keyed sliding focus tube, 3 CAD baffles + V-grooves & sleek flush-screw Reflecta clamp."""
-    r_land = P.mod1a_bore_mm / 2.0
-    r_relief = r_land - 0.35
-    r_lens = P.reflecta_od_mm / 2.0
-    r_front_od = 26.2
+    """Module 1B: Sleek pure-circular cinema sliding barrel + permanent front lens bezel (ZERO front screws!)."""
+    r_land = P.mod1a_bore_mm / 2.0      # 27.0
+    r_relief = r_land - 0.35            # 26.65
+    r_lens = P.reflecta_od_mm / 2.0     # 21.25
+    r_sleeve = 25.0                     # sleek circular OD 50.0 mm lens sleeve
 
+    # Uninterrupted circular cinema barrel from X = 28..125 mm with 3 macro 45-deg baffles + V-grooves!
     pts = [
         (28.0, 20.8),
         (30.0, 20.8),
@@ -218,12 +198,13 @@ def build_module_1b_sliding_tube():
         (60.6, 20.8),
         (62.0, 20.1),
         (63.4, 20.8),
-        (64.0, 20.8),
-        (64.0, r_lens),
+        (64.0, 20.8),                   # rear axial seating shoulder for Reflecta 90 mm lens
+        (64.0, r_lens),                 # precision permanent lens seat (X = 64..125 mm)
         (P.mod1b_x_front_mm, r_lens),
-        (P.mod1b_x_front_mm, r_front_od),
-        (80.0, r_front_od),
-        (78.0, r_land),
+        # Sleek stepped circular cinema exterior (NO clamping ears or slits!)
+        (P.mod1b_x_front_mm, r_sleeve),
+        (82.0, r_sleeve),
+        (79.0, r_land),                 # crisp 45-deg step down to lens sleeve
         (62.0, r_land),
         (61.0, r_relief),
         (43.0, r_relief),
@@ -232,74 +213,73 @@ def build_module_1b_sliding_tube():
     ]
     body = _revolve_x_profile(pts)
 
-    # Low-profile sleek Reflecta pinch clamp (recessed M3 Allen screw — no protruding second thumb knob!)
-    clamp_x_mid = P.mod1b_x_front_mm - P.mod1b_lens_clamp_len_mm / 2.0  # 100.0
-    bolt_z = r_front_od + 3.2
-
     with BuildPart() as bp:
         bp.part = body
-        # Compact low-profile pinch boss (+Z, only 7.5 mm above barrel!)
-        with Locations(Pos(clamp_x_mid, 0.0, r_front_od + 1.8)):
-            Box(P.mod1b_lens_clamp_len_mm, 15.6, 9.5)
+        # Subtle anti-rotation keyway slot along bottom (-Z)
         with Locations(Pos(55.0, 0.0, -(r_land - P.mod1b_key_depth_mm / 2.0))):
             Box(56.0, P.mod1b_key_width_mm, P.mod1b_key_depth_mm + 0.4, mode=Mode.SUBTRACT)
-        # Split-collar slit & stress relief
-        with Locations(Pos(99.25, 0.0, r_front_od)):
-            Box(18.5, 2.2, 20.0, mode=Mode.SUBTRACT)
-        with Locations(Pos(90.0, 0.0, r_front_od - 3.0)):
-            Box(2.2, 28.0, 11.0, mode=Mode.SUBTRACT)
-        # Flush M3 Allen counterbore (-Y, Y=-8.0..-4.5) + M3 through bore + brass insert (+Y, Y=1.5..6.5)
-        with Locations(Pos(clamp_x_mid, 0.0, bolt_z) * Rot(90, 0, 0)):
-            Cylinder(radius=1.65, height=17.0, mode=Mode.SUBTRACT)
-        with Locations(Pos(clamp_x_mid, -6.25, bolt_z) * Rot(90, 0, 0)):
-            Cylinder(radius=2.95, height=3.5, mode=Mode.SUBTRACT)
-        with Locations(Pos(clamp_x_mid, 4.0, bolt_z) * Rot(90, 0, 0)):
-            Cylinder(radius=P.m3_insert_od_mm / 2.0, height=5.0, mode=Mode.SUBTRACT)
 
     part = bp.part
-    part.label = "Mod1B_Sliding_Focus_Tube_Baffles_PETG"
+    part.label = "Mod1B_Sleek_Sliding_Tube_Baffles_PETG"
     part.color = Color(0.26, 0.29, 0.34)
-    return [part] + _make_flush_m3_shcs("Mod1B_LensClamp", clamp_x_mid, bolt_z)
+
+    # Clean circular front retaining trim bezel ring (X = 125.0..133.5 mm — locks Reflecta front rim prettily!)
+    r_rim = P.reflecta_front_rim_od_mm / 2.0  # 22.75
+    bezel_pts = [
+        (125.0, r_rim),
+        (132.0, r_rim),
+        (132.0, 20.0),          # sleek front chamfered retaining lip holding lens cleanly
+        (133.5, 20.0),
+        (133.5, 23.6),
+        (132.0, r_sleeve),
+        (125.0, r_sleeve),
+    ]
+    bezel = _revolve_x_profile(bezel_pts)
+    bezel.label = "Mod1B_Front_Lens_Retaining_Bezel_PETG"
+    bezel.color = Color(0.16, 0.18, 0.22)
+
+    return [part, bezel]
 
 
-def _build_labyrinth_cartridge_blank(with_lever_slot=False):
-    """Shared light-tight stepped-labyrinth cartridge outer body (X = -4.2..+4.2, slides from +Y)."""
+def _build_flush_circular_cartridge(with_lever_slot=False):
+    """Pro-telephoto FLUSH circular drop-in cartridge (curved cap exact R = 34.0 mm + 4-bounce labyrinth!)."""
+    r_hub = P.mod2_od_mm / 2.0       # 34.0 exact outer barrel radius!
     xh = P.cart_x_half_mm            # 4.2
-    zh = P.cart_z_half_mm            # 21.5
+    zh = P.cart_z_half_mm            # 21.0
     yf = P.cart_y_far_mm             # -22.5
-    yr = P.cart_y_face_mm            # +32.0
     step = P.cart_labyrinth_step_mm  # 2.0
 
     with BuildPart() as bp:
-        # 1. Main cartridge sled body inside Module 2 (Y = -22.5..+32.0, Z = -21.5..+21.5, X = -4.2..+4.2)
-        with Locations(Pos(0.0, (yf + yr) / 2.0, 0.0)):
-            Box(2 * xh, yr - yf, 2 * zh)
-        # 2. Stepped 4.0 mm light-trap labyrinth tongue protruding 2.0 mm on +Z, -Z, and -Y inner edges!
-        with Locations(Pos(0.0, (yf - step + yr) / 2.0, 0.0)):
-            Box(4.0, yr - (yf - step), 2 * (zh + step))
-        # 3. Stepped outer face-seal spigot lip seating inside Module 2's +Y recess (Y = +30.0..+32.0)
-        with Locations(Pos(0.0, yr - 1.0, 0.0)):
-            Box(12.0, 2.0, 2 * (zh + step))
-        # 4. Oversized light-tight +Y outer overlap cap (Y = +32.0..+36.0)
-        with Locations(Pos(0.0, yr + 2.0, 0.0)):
-            Box(15.0, 4.0, 52.0)
-        # Small ergonomic grip pull-tab at top of cap (+Y, Z = +24)
-        with Locations(Pos(0.0, yr + 5.5, 22.0)):
-            Box(13.0, 3.0, 8.0)
+        # 1. Main internal sled body (X = -4.2..+4.2, Z = -21..+21, Y = -22.5..+36)
+        with Locations(Pos(0.0, (yf + 36.0) / 2.0, 0.0)):
+            Box(2 * xh, 36.0 - yf, 2 * zh)
+        # 2. Stepped 4.0 mm 4-bounce light-trap labyrinth tongue on +Z, -Z, -Y inner edges!
+        with Locations(Pos(0.0, (yf - step + 36.0) / 2.0, 0.0)):
+            Box(4.0, 36.0 - (yf - step), 2 * (zh + step))
+        # 3. Stepped outer curved face-seal shoulder (Y = +29.5..+36.0, X = -6.2..+6.2, Z = -23..+23)
+        with Locations(Pos(0.0, 32.75, 0.0)):
+            Box(12.4, 6.5, 2 * (zh + step))
+        # INTERSECT with exact Module 2 cylinder (R = 34.0 mm) -> 100% FLUSH CURVED BARREL CAP!
+        with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
+            Cylinder(radius=r_hub, height=16.0, mode=Mode.INTERSECT)
+        # Subtle recessed fingernail/thumb pull groove at top of curved cap (keeps cylinder 100% flush!)
+        with Locations(Pos(0.0, r_hub - 0.3, 18.0)):
+            Box(7.0, 2.2, 4.5, mode=Mode.SUBTRACT)
 
         if with_lever_slot:
-            # Baffled side arc slot on +Y end-cap allowing live SK23 iris lever adjustment!
-            with Locations(Pos(0.0, 27.0, 5.0)):
-                Box(4.8, 22.0, 26.0, mode=Mode.SUBTRACT)
+            # Slim curved arc slot ONLY for the 3.5 mm SK23 iris lever pin on +Y side!
+            with Locations(Pos(0.0, 26.0, 4.0)):
+                Box(4.6, 20.0, 22.0, mode=Mode.SUBTRACT)
     return bp
 
 
 def build_module_2_aperture_hub_and_cartridges():
     """
-    Module 2 (Rev 3):
-      - Light-tight stepped-labyrinth swappable cartridge bay at exact X = 0.0 mm
-      - Installed Cartridge A: SK23 all-metal iris (Ø 37 x 7 mm) w/ live +Y lever slot
-      - Companion Cartridge B (shown in Exploded view): 3D-printed window-mullion gobo at X = 0.0
+    Module 2 (Rev 4):
+      - 100% PURE CIRCULAR Ø 68 mm barrel (ZERO rectangular box popping out!)
+      - Flush curved drop-in labyrinth cartridge bay at exact X = 0.0 mm
+      - Installed Cartridge A: SK23 metal iris (Ø 37 x 7 mm) flush at R = 34.0 mm
+      - Companion Cartridge B (Exploded view): 3D-printed window-mullion gobo flush at R = 34.0 mm
       - Shared Ø 37.5 mm asymmetric biconvex condenser + bolted retaining ring
       - 1/4"-20 tripod base pad ONLY + hybrid rear bayonet w/ horizontal left (-Y) M3 lock
     """
@@ -313,7 +293,6 @@ def build_module_2_aperture_hub_and_cartridges():
     xh = P.cart_x_half_mm
     zh = P.cart_z_half_mm
     yf = P.cart_y_far_mm
-    yr = P.cart_y_face_mm
     step = P.cart_labyrinth_step_mm
 
     pts = [
@@ -328,7 +307,6 @@ def build_module_2_aperture_hub_and_cartridges():
         (P.condenser_x_front_rim_mm + 1.5, r_clear),
         (-xh, r_clear),
         (15.0, 14.0),
-        # Outer contour
         (15.0, r_front_spigot),
         (10.0, r_front_spigot),
         (10.0, r_hub),
@@ -341,18 +319,14 @@ def build_module_2_aperture_hub_and_cartridges():
     with BuildPart() as bp:
         bp.part = hub_core
 
-        # Flat machined +Y cartridge receiver flange boss (Y = +22..+32, X = -8..+8, Z = -27..+27)
-        with Locations(Pos(0.0, 27.0, 0.0)):
-            Box(16.0, 10.0, 54.0)
-
-        # Wide flat 1/4"-20 tripod base pad ONLY (NO Arca-Swiss rail; rear flush at X = -36.0!)
+        # Wide flat 1/4"-20 tripod base pad ONLY (NO Arca-Swiss rail; rear flush at X = -36.0)
         pad_z_top = -24.0
         pad_h = pad_z_top - P.tripod_pad_z_bottom_mm
         pad_z_mid = (pad_z_top + P.tripod_pad_z_bottom_mm) / 2.0
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, pad_z_mid)):
             Box(P.tripod_pad_len_x_mm, P.tripod_pad_width_y_mm, pad_h)
 
-        # Captive M3 rear bayonet lock boss on LEFT HORIZONTAL (-Y, Z = 0, X = -36.0..-27.0 flush w/ bayonet!)
+        # Captive M3 rear bayonet lock boss on LEFT HORIZONTAL (-Y, Z = 0, X = -36..-27)
         with Locations(Pos(-31.5, -(r_flange + 2.5), 0.0)):
             Box(9.0, 12.0, 12.0)
 
@@ -367,7 +341,7 @@ def build_module_2_aperture_hub_and_cartridges():
                         Box(3.0, 12.0, span, mode=Mode.SUBTRACT)
         bp.part = bp.part + lip_bp.part
 
-        # Re-clear central bores & rear spigot
+        # Re-clear central bores
         with Locations(Pos(-19.5, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_retainer_od, height=14.2, mode=Mode.SUBTRACT)
         with Locations(Pos(-28.0, 0.0, 0.0) * Rot(0, 90, 0)):
@@ -375,60 +349,51 @@ def build_module_2_aperture_hub_and_cartridges():
         with Locations(Pos(-33.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=28.2, height=6.5, mode=Mode.SUBTRACT)
 
-        # === CUT LIGHT-TIGHT STEPPED-LABYRINTH CARTRIDGE RECEIVER SLOT (X = -4.2..+4.2, entry from +Y) ===
-        # Trim anything protruding past flat receiver face Y = +32.0 in cartridge zone
-        with Locations(Pos(0.0, yr + 3.0, 0.0)):
-            Box(17.0, 6.0, 56.0, mode=Mode.SUBTRACT)
-        # Main cartridge body pocket
-        with Locations(Pos(0.0, (yf + yr) / 2.0 + 0.5, 0.0)):
-            Box(2 * xh, yr - yf + 1.0, 2 * zh, mode=Mode.SUBTRACT)
-        # Narrower stepped labyrinth groove (4.0 mm wide, 2.0 mm deeper along +Z, -Z, -Y!)
-        with Locations(Pos(0.0, (yf - step + yr) / 2.0 + 0.5, 0.0)):
-            Box(4.0, yr - (yf - step) + 1.0, 2 * (zh + step), mode=Mode.SUBTRACT)
-        # Stepped outer +Y face-seal recess (Y = +30.0..+32.0)
-        with Locations(Pos(0.0, yr - 1.0, 0.0)):
-            Box(12.0, 2.2, 2 * (zh + step), mode=Mode.SUBTRACT)
+        # === CUT FLUSH CURVED DROP-IN LABYRINTH RECEIVER SLOT (+Y entry, zero exterior bulge!) ===
+        with Locations(Pos(0.0, (yf + 36.0) / 2.0, 0.0)):
+            Box(2 * xh, 36.0 - yf, 2 * zh, mode=Mode.SUBTRACT)
+        with Locations(Pos(0.0, (yf - step + 36.0) / 2.0, 0.0)):
+            Box(4.0, 36.0 - (yf - step), 2 * (zh + step), mode=Mode.SUBTRACT)
+        # Outer stepped curved light-seal shoulder recess (Y = +29.5..+36.0)
+        with Locations(Pos(0.0, 32.75, 0.0)):
+            Box(12.4, 6.5, 2 * (zh + step), mode=Mode.SUBTRACT)
 
         # 1/4"-20 tripod bushing pocket
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, P.tripod_pad_z_bottom_mm + P.tripod_bushing_len_mm / 2.0)):
             Cylinder(radius=P.tripod_bushing_od_mm / 2.0, height=P.tripod_bushing_len_mm + 0.1, mode=Mode.SUBTRACT)
 
-        # Captive M3 radial lock bore on left horizontal (-Y, R = 31.8..46.5)
+        # Captive M3 bayonet lock bore (-Y horizontal)
         with Locations(Pos(-32.0, -39.0, 0.0) * Rot(90, 0, 0)):
             Cylinder(radius=2.3, height=16.0, mode=Mode.SUBTRACT)
 
     hub = bp.part
-    hub.label = "Mod2_Aperture_Hub_LabyrinthBay_Tripod_Bayonet_PETG"
+    hub.label = "Mod2_PureCircular_FlushFilterHub_Tripod_Bayonet_PETG"
     hub.color = Color(0.14, 0.15, 0.18)
 
-    # Cartridge A: SK23 All-Metal Iris Light-Tight Cartridge (installed at X = 0.0!)
-    cart_sk23_bp = _build_labyrinth_cartridge_blank(with_lever_slot=True)
+    # Cartridge A: Flush Curved SK23 Iris Cartridge (R = 34.0 mm seamless!)
+    cart_sk23_bp = _build_flush_circular_cartridge(with_lever_slot=True)
     with cart_sk23_bp:
-        # Internal SK23 circular pocket (Ø 37.0 x 7.0 mm centered at X = 0.0)
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=P.sk23_od_mm / 2.0, height=P.sk23_thickness_mm, mode=Mode.SUBTRACT)
-            # Clear front/rear optical bore Ø 28.0 mm (retains SK23 securely inside cartridge!)
             Cylinder(radius=14.0, height=2 * xh + 1.0, mode=Mode.SUBTRACT)
     cart_sk23 = cart_sk23_bp.part
-    cart_sk23.label = "Mod2_CartridgeA_SK23_Iris_LightTight_PETG"
-    cart_sk23.color = Color(0.30, 0.34, 0.40)
+    cart_sk23.label = "Mod2_CartridgeA_FlushCircular_SK23_Iris_PETG"
+    cart_sk23.color = Color(0.28, 0.32, 0.38)
 
-    # Cartridge B: Companion 3D-Printed Window-Mullion Gobo Cartridge (exact same focal datum X = 0.0!)
-    cart_gobo_bp = _build_labyrinth_cartridge_blank(with_lever_slot=False)
+    # Cartridge B: Companion Flush Curved 3D-Printed Window-Mullion Gobo Cartridge (exact X = 0.0!)
+    cart_gobo_bp = _build_flush_circular_cartridge(with_lever_slot=False)
     with cart_gobo_bp:
-        # Front & rear 45-deg light clearance recesses leaving a crisp 1.2 mm thick gobo plate at X = 0.0!
         with Locations(Pos(2.6, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=13.5, height=4.0, mode=Mode.SUBTRACT)
         with Locations(Pos(-2.6, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=13.5, height=4.0, mode=Mode.SUBTRACT)
-        # Cut 4-pane theatrical window gobo cutouts through the 1.2 mm focal-plane plate (X = -0.6..+0.6)
         for sy in (-4.8, 4.8):
             for sz in (-4.8, 4.8):
                 with Locations(Pos(0.0, sy, sz)):
                     Box(3.0, 6.8, 6.8, mode=Mode.SUBTRACT)
     cart_gobo = cart_gobo_bp.part
-    cart_gobo.label = "Mod2_CartridgeB_3DP_Gobo_WindowDemo_PETG"
-    cart_gobo.color = Color(0.45, 0.35, 0.58)  # subtle violet-slate so gobo cartridge stands out in Exploded view!
+    cart_gobo.label = "Mod2_CartridgeB_FlushCircular_3DP_Gobo_PETG"
+    cart_gobo.color = Color(0.45, 0.35, 0.58)
 
     # Bolted condenser retaining ring
     ret_pts = [
@@ -473,26 +438,28 @@ def build_module_2_aperture_hub_and_cartridges():
     return [hub, cart_sk23, retainer, lock_knob, lock_ins], cart_gobo
 
 
-def build_module_3a_rear_flush_cob_and_deck():
+def build_module_3a_sculpted_dorsal_canopy():
     """
-    Module 3A (Rev 3):
+    Module 3A (Rev 4):
       - Hybrid male bayonet + side chevron-vented COB chamber
-      - Horizontal-fin heatsink cage (100% open +/-Y left/right exhausts, 1.8 mm top/bottom air gap)
-      - Integrated anti-snag rear 50 mm fan safety shroud FLUSH at X = -94.0 mm!
-      - Monolithic rugged Top Control Deck (X = -94.0..-36.5 mm, Z = +35..+84 mm) over a
-        5.0 mm open thermal tunnel, housing rear-facing ZK-5KX (w/ ~10 mm open fan plenum &
-        large front/top/bottom grilles!), slide-in NP-FZ100, stacked LM2577 + NTC PCB, & power switch!
+      - Horizontal-fin heatsink cage (+/-Y 100% open exhausts, 1.8 mm air-gapped corners)
+      - Rear-flush 50 mm fan safety shroud (>82% open, X = -94.0 mm)
+      - Ultra-slim 85.4 mm wide Sculpted Dorsal Canopy (concentric R = 39.5 mm curved belly!):
+          * Rear bay (X = -94..-38): centered rear-facing ZK-5KX + 11 mm open fan plenum & grilles!
+          * Solid thermal divider bulkhead (X = -38..-35)
+          * Tapered forward hood (X = -35..+32, hugs barrel): side-loading Sony NP-FZ100 (-Y)
+            + stacked LM2577 & NTC/IRLZ24N PCBs (+Y) + right-side red power switch!
     """
     r_spigot = P.flange_spigot_dia_mm / 2.0
-    r_cham = P.mod3a_chamber_od_mm / 2.0      # 34.0
-    hs_half = P.hs_height_z_mm / 2.0          # 25.0
-    z_gap = hs_half + P.hs_air_gap_mm         # 26.8
-    z_cage_out = P.hs_cage_z_outer_mm         # 30.0
-    rear_x = P.rear_flush_x_mm                # -94.0
-    shroud_t = P.fan_shroud_thick_mm          # 3.5 (X = -94.0..-90.5)
-    shroud_x_mid = rear_x + shroud_t / 2.0    # -92.25
+    r_cham = P.mod3a_chamber_od_mm / 2.0
+    hs_half = P.hs_height_z_mm / 2.0
+    z_gap = hs_half + P.hs_air_gap_mm
+    z_cage_out = P.hs_cage_z_outer_mm
+    rear_x = P.rear_flush_x_mm
+    shroud_t = P.fan_shroud_thick_mm
+    shroud_x_mid = rear_x + shroud_t / 2.0
 
-    # 1. Main COB Body + Horizontal-Fin Heatsink Cage + Rear-Flush Fan Safety Shroud + Thermal Tunnel Pillars
+    # 1. COB Chamber + Horizontal-Fin Heatsink Cage + Rear-Flush Fan Safety Shroud + 4 Shear Pillars
     pts = [
         (-50.0, 21.0),
         (-26.0, 21.0),
@@ -508,7 +475,6 @@ def build_module_3a_rear_flush_cob_and_deck():
     with BuildPart() as body_bp:
         body_bp.part = cob_shell
 
-        # 3 keyed quarter-turn bayonet lugs
         with BuildPart(mode=Mode.PRIVATE) as lugs_bp:
             for deg, span in [(90.0, 14.0), (210.0, 10.0), (330.0, 10.0)]:
                 rad = math.radians(deg)
@@ -520,31 +486,26 @@ def build_module_3a_rear_flush_cob_and_deck():
                 Cylinder(radius=31.4, height=4.0, mode=Mode.INTERSECT)
         body_bp.part = body_bp.part + lugs_bp.part
 
-        # Side (+/-Y) chevron light-trap vent shrouds on COB chamber (matches horizontal airflow!)
         for sign_y in (1.0, -1.0):
             with Locations(Pos(-43.0, sign_y * (r_cham + 1.0), 0.0)):
                 Box(12.0, 7.0, 32.0)
 
-        # Top & Bottom horizontal heatsink cage plates (Z = ±26.8..±30.0, X = -94.0..-47.7)
-        # Leaves LEFT (-Y) and RIGHT (+Y) horizontal heatsink fin exits 100% OPEN!
-        cage_len_x = abs(rear_x) - 47.7       # 46.3
-        cage_x_mid = -47.7 - cage_len_x / 2.0 # -70.85
-        plate_t = z_cage_out - z_gap          # 3.2
+        cage_len_x = abs(rear_x) - 47.7
+        cage_x_mid = -47.7 - cage_len_x / 2.0
+        plate_t = z_cage_out - z_gap
         for sign_z in (1.0, -1.0):
             with Locations(Pos(cage_x_mid, 0.0, sign_z * (z_gap + plate_t / 2.0))):
                 Box(cage_len_x, 56.0, plate_t)
-            # Transition shoulder into circular COB chamber
             with Locations(Pos(-49.0, 0.0, sign_z * 28.0)):
                 Box(9.0, 50.0, 5.0)
 
-        # Rear protective fan intake duct walls (X = -94.0..-82.7, framing rear 50 mm fan cleanly)
-        duct_len_x = abs(rear_x) - 82.7       # 11.3
-        duct_x_mid = -82.7 - duct_len_x / 2.0 # -88.35
+        duct_len_x = abs(rear_x) - 82.7
+        duct_x_mid = -82.7 - duct_len_x / 2.0
         for sign_y in (1.0, -1.0):
             with Locations(Pos(duct_x_mid, sign_y * 26.5, 0.0)):
                 Box(duct_len_x, 3.0, 56.0)
 
-        # === INTEGRATED ANTI-SNAG REAR FAN SAFETY SHROUD FLUSH AT X = -94.0 mm (>82% open!) ===
+        # Integrated anti-snag rear 50 mm fan safety shroud flush at X = -94.0 mm
         with BuildPart(mode=Mode.PRIVATE) as shroud_bp:
             with Locations(Pos(shroud_x_mid, 0.0, 0.0)):
                 Box(shroud_t, 56.0, 60.0)
@@ -560,36 +521,28 @@ def build_module_3a_rear_flush_cob_and_deck():
                     Box(2.8, 49.0, 1.8)
         body_bp.part = body_bp.part + shroud_bp.part
 
-        # === 4 MASSIVE SHEAR PILLARS SUPPORTING MONOLITHIC TOP DECK OVER 5.0 mm THERMAL AIR TUNNEL ===
-        # Connects cage top (Z = +30.0) to top control deck floor (Z = +35.0) at 4 wide corners
-        # (leaves wide 36 mm thermal air-gap tunnel across the whole top of the heatsink!)
+        # 4 heavy corner shear pillars + forward bridge supporting sculpted dorsal canopy over 5 mm thermal tunnel
         for px, plen in [(-88.5, 11.0), (-42.5, 12.0)]:
             for sign_y in (1.0, -1.0):
                 with Locations(Pos(px, sign_y * 23.0, 32.5)):
                     Box(plen, 10.0, 5.0)
-        # Forward center-bridge buttress tying COB cylinder top (Z=34) directly into top deck floor (Z=35)
         with Locations(Pos(-42.5, 0.0, 33.5)):
             Box(11.0, 26.0, 3.0)
 
-        # 4 AIR-GAPPED CORNER LOCATOR RIBS (1.8 mm air gap on top/bottom; +/-Y fin exits 100% OPEN!)
+        # 4 air-gapped corner locator ribs (leaves +/-Y horizontal fin exits 100% OPEN!)
         rib_len_x = P.hs_depth_x_mm
         rib_x_mid = -47.7 - rib_len_x / 2.0
         for sign_y in (1.0, -1.0):
             for sign_z in (1.0, -1.0):
-                # Corner top/bottom locator rib (Z = ±25.0..±26.8)
                 with Locations(Pos(rib_x_mid, sign_y * 23.0, sign_z * (hs_half + P.hs_air_gap_mm / 2.0))):
                     Box(rib_len_x, 4.0, P.hs_air_gap_mm)
-                # Tiny corner side lip (leaves center 42 mm +/-Y fin exits 100% OPEN!)
                 with Locations(Pos(rib_x_mid, sign_y * 26.2, sign_z * 24.0)):
                     Box(rib_len_x, 2.4, 5.6)
-                # Fan rear axial corner stops (between fan -82.7 and duct)
                 with Locations(Pos(-84.2, sign_y * 23.5, sign_z * 23.5)):
                     Box(3.0, 6.6, 6.6)
-                # Forward heatsink axial stop pad at X = -47.7
                 with Locations(Pos(-46.5, sign_y * 23.5, sign_z * 23.5)):
                     Box(2.4, 6.0, 6.0)
 
-        # Cut side (+/-Y) angled chevron light-trap vents in COB chamber
         for sign_y in (1.0, -1.0):
             for vx in (-45.5, -41.5):
                 with Locations(Pos(vx, sign_y * 29.0, 0.0) * Rot(0, 0, -sign_y * 42.0)):
@@ -597,7 +550,6 @@ def build_module_3a_rear_flush_cob_and_deck():
                 with Locations(Pos(vx - 1.5, sign_y * (r_cham + 2.8), 0.0) * Rot(0, 0, sign_y * 32.0)):
                     Box(1.8, 5.5, 22.0, mode=Mode.SUBTRACT)
 
-        # Strictly clear heatsink & fan envelopes
         with Locations(Pos(-60.2, 0.0, 0.0)):
             Box(P.hs_depth_x_mm, P.hs_width_y_mm, P.hs_height_z_mm, mode=Mode.SUBTRACT)
         with Locations(Pos(-77.7, 0.0, 0.0)):
@@ -607,83 +559,95 @@ def build_module_3a_rear_flush_cob_and_deck():
     cob_body.label = "Mod3A_Bayonet_COB_HorizFinCage_FanShroud_PETG"
     cob_body.color = Color(0.20, 0.22, 0.26)
 
-    # 2. Monolithic Rugged Rear-Flush Top Control Deck (X = -94.0..-36.5, Z = +35.0..+84.0, Y = -71.5..+68.5)
-    w = P.deck_wall_mm                                    # 3.2 mm rugged walls
-    dx = P.deck_x_front_mm - P.deck_x_rear_mm             # 57.5 mm
-    dx_mid = (P.deck_x_front_mm + P.deck_x_rear_mm) / 2.0 # -65.25
-    dy = P.deck_y_right_mm - P.deck_y_left_mm             # 140.0 mm
-    dy_mid = (P.deck_y_right_mm + P.deck_y_left_mm) / 2.0 # -1.5
-    dz = P.deck_z_top_mm - P.deck_z_bottom_mm             # 49.0 mm
-    dz_mid = (P.deck_z_top_mm + P.deck_z_bottom_mm) / 2.0 # +59.5
+    # 2. Ultra-Slim 85.4 mm Sculpted Dorsal Canopy (concentric R = 39.5 mm curved belly over circular barrel!)
+    w = P.canopy_wall_mm                 # 3.2 mm
+    wy = P.canopy_width_y_mm             # 85.4 mm (Y = -42.7..+42.7)
+    wy_half = wy / 2.0                   # 42.7
 
-    # Bay Y layout inside monolithic top deck:
-    #   Right bay (ZK-5KX 79 mm bezel / 75 mm cutout): Y = -11.7 .. +65.3 (interior 77.0 mm wide, centered Y = +26.8)
-    #   Divider #1: Y = -14.7 .. -11.7 (3.0 mm)
-    #   Center-Left bay (Stacked LM2577 + NTC PCB + Rear Power Switch): Y = -43.2 .. -14.7 (28.5 mm wide, centered Y = -28.95)
-    #   Divider #2: Y = -45.6 .. -43.2 (2.4 mm)
-    #   Left outer bay (Slide-in Sony NP-FZ100): Y = -68.3 .. -45.6 (22.7 mm wide, centered Y = -56.95)
-    zk_y_mid = 26.8
-    pcb_y_mid = -28.95
-    batt_y_mid = -56.95
+    # Build sculpted side-elevation profile on Plane.XZ & extrude symmetrically across Y = -42.7..+42.7
+    # Profile tapers smoothly from rear ZK deck (Z=84) down to sleek cinema hood (Z=77) + chamfered nose!
+    with BuildPart() as canopy_bp:
+        with BuildSketch(Plane.XZ):
+            with BuildLine():
+                pts_xz = [
+                    (-94.0, 35.0),     # Rear flush bottom (sits on 5 mm thermal tunnel pillars!)
+                    (-36.5, 35.0),     # Ends behind Module 2 bayonet (-36.0)
+                    (-36.5, 39.5),     # Steps up onto concentric barrel arch (R = 39.5 mm!)
+                    (32.0, 39.5),      # Forward belly bottom (will be cut concentrically to R = 39.5!)
+                    (32.0, 70.0),      # Sleek front nose vertical face
+                    (25.0, 77.0),      # 45-deg cinema front nose bevel
+                    (-29.5, 77.0),     # Forward dorsal hood roof
+                    (-36.5, 84.0),     # 45-deg transition ramp up to rear ZK-5KX deck
+                    (-94.0, 84.0),     # Rear ZK-5KX roofline
+                ]
+                for i in range(len(pts_xz)):
+                    Line(pts_xz[i], pts_xz[(i + 1) % len(pts_xz)])
+            make_face()
+        extrude(amount=wy_half, both=True)
 
-    with BuildPart() as deck_bp:
-        # Outer monolithic rugged enclosure box
-        with Locations(Pos(dx_mid, dy_mid, dz_mid)):
-            Box(dx, dy, dz)
-        # External protective top edge bumper rails
-        for ry in (-68.0, 65.0):
-            with Locations(Pos(dx_mid, ry, P.deck_z_top_mm + 0.8)):
-                Box(dx - 4.0, 5.0, 1.6)
+        # Sculpt longitudinal 45-deg top side chamfers (blends canopy visually into circular barrel!)
+        for sign_y in (1.0, -1.0):
+            with Locations(Pos(-65.0, sign_y * (wy_half - 1.5), 84.5) * Rot(sign_y * 45.0, 0, 0)):
+                Box(62.0, 6.0, 6.0, mode=Mode.SUBTRACT)
+            with Locations(Pos(-1.0, sign_y * (wy_half - 1.5), 77.5) * Rot(sign_y * 45.0, 0, 0)):
+                Box(70.0, 6.0, 6.0, mode=Mode.SUBTRACT)
 
-        # === BAY 1: ZK-5KX + DEDICATED ~10 mm OPEN COOLING PLENUM FOR BUILT-IN ZK FAN ===
-        # Main internal chamber (X = -90.8..-39.7, Y = -11.7..+65.3, Z = +38.2..+80.8)
-        with Locations(Pos(dx_mid, zk_y_mid, dz_mid)):
-            Box(dx - 2 * w, 77.0, dz - 2 * w, mode=Mode.SUBTRACT)
-        # Verified 75 x 39 mm rear (-X) panel cutout flush at X = -94.0 mm!
-        with Locations(Pos(P.deck_x_rear_mm + w / 2.0, zk_y_mid, dz_mid)):
-            Box(w + 1.0, P.zk5kx_cutout_y_mm, P.zk5kx_cutout_z_mm, mode=Mode.SUBTRACT)
-        # HUGE FRONT (+X) FAN EXHAUST/INTAKE GRILLE directly opposite ZK-5KX's internal mini fan!
-        for gz in range(44, 78, 6):
-            with Locations(Pos(P.deck_x_front_mm - w / 2.0, zk_y_mid, gz)):
-                Box(w + 1.5, 62.0, 3.4, mode=Mode.SUBTRACT)
-        # TOP (+Z) & BOTTOM (-Z into 5 mm thermal tunnel) VENT SLOTS over ZK-5KX rear cooling plenum (X = -54..-40)!
-        for gy in range(-4, 60, 8):
-            with Locations(Pos(-47.0, gy, P.deck_z_top_mm - w / 2.0)):
-                Box(14.0, 4.5, w + 1.5, mode=Mode.SUBTRACT)
-            with Locations(Pos(-47.0, gy, P.deck_z_bottom_mm + w / 2.0)):
-                Box(14.0, 4.5, w + 1.5, mode=Mode.SUBTRACT)
-        # Side (+Y) cooling louvers aligned with ZK-5KX fan plenum
-        for gz in range(44, 76, 7):
-            with Locations(Pos(-46.5, P.deck_y_right_mm - w / 2.0, gz)):
-                Box(13.0, w + 1.5, 3.8, mode=Mode.SUBTRACT)
+        # === SCULPTED CONCENTRIC CYLINDRICAL BELLY (R = 39.5 mm) HUGGING BARREL FOR X >= -36.5 ===
+        # Gives seamless 5.5 mm circular halo gap over Module 2 (R=34) & Module 1A (R=32) + clears bayonet twist!
+        with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
+            Cylinder(radius=P.canopy_belly_radius_mm, height=74.0, mode=Mode.SUBTRACT)  # cuts X = -37..+37!
+        # Trim outer lower corners of forward canopy gently so belly follows barrel curvature cleanly!
+        for sign_y in (1.0, -1.0):
+            with Locations(Pos(-2.0, sign_y * 42.5, 39.5) * Rot(sign_y * 32.0, 0, 0)):
+                Box(72.0, 12.0, 14.0, mode=Mode.SUBTRACT)
 
-        # === BAY 2: STACKED LM2577 + NTC/IRLZ24N PCB + REAR POWER ROCKER SWITCH ===
-        with Locations(Pos(dx_mid, pcb_y_mid, dz_mid)):
-            Box(dx - 2 * w, 28.5, dz - 2 * w, mode=Mode.SUBTRACT)
-        # Rear (-X) Main Power Rocker Switch cutout flush at X = -94.0 (Y = -28.95, Z = +66.5)
-        with Locations(Pos(P.deck_x_rear_mm + w / 2.0, pcb_y_mid, 66.5)):
-            Box(w + 1.0, P.switch_cutout_y_mm, P.switch_cutout_z_mm, mode=Mode.SUBTRACT)
-        # Top trimpot adjustment & ventilation slots over NTC / LM2577 bay
-        for gx in (-78.0, -68.0, -58.0, -48.0):
-            with Locations(Pos(gx, pcb_y_mid, P.deck_z_top_mm - w / 2.0)):
-                Box(5.5, 18.0, w + 1.5, mode=Mode.SUBTRACT)
+        # === REAR BAY (X = -94.0..-38.0): CENTERED ZK-5KX + 11 mm OPEN COOLING PLENUM ===
+        # Interior chamber: X = -90.8..-38.0 (52.8 mm), Y = -39.5..+39.5 (79.0 mm), Z = +38.2..+80.8 (42.6 mm)
+        with Locations(Pos(-64.4, 0.0, 59.5)):
+            Box(52.8, 79.0, 42.6, mode=Mode.SUBTRACT)
+        # Rear (-X) verified 75 x 39 mm snap-in panel cutout flush at X = -94.0 mm!
+        with Locations(Pos(-92.4, 0.0, 59.5)):
+            Box(4.0, P.zk5kx_cutout_y_mm, P.zk5kx_cutout_z_mm, mode=Mode.SUBTRACT)
+        # GENEROUS SIDE (+/-Y), TOP (+Z), & BOTTOM (-Z) LOUVER GRILLES OVER ZK-5KX's 11 mm COOLING PLENUM (X = -51..-39)!
+        for sign_y in (1.0, -1.0):
+            for gz in range(44, 77, 6):
+                with Locations(Pos(-44.5, sign_y * (wy_half - w / 2.0), gz)):
+                    Box(12.0, w + 2.0, 3.6, mode=Mode.SUBTRACT)
+        for gy in range(-30, 34, 8):
+            with Locations(Pos(-44.5, gy, 82.4)):
+                Box(12.0, 4.5, 4.5, mode=Mode.SUBTRACT)
+            with Locations(Pos(-44.5, gy, 36.6)):
+                Box(12.0, 4.5, 4.5, mode=Mode.SUBTRACT)
+        # Wire pass-through slot in floor into forward COB pillar
+        with Locations(Pos(-42.5, 0.0, 36.6)):
+            Box(8.0, 16.0, 4.5, mode=Mode.SUBTRACT)
+        # Small internal wire passage through solid thermal bulkhead (X = -38..-35) on +Y side
+        with Locations(Pos(-36.5, 22.0, 49.0)):
+            Box(5.0, 12.0, 10.0, mode=Mode.SUBTRACT)
 
-        # === BAY 3: REAR-LOADING SLIDE-IN SONY NP-FZ100 BATTERY SLOT (FLUSH AT X = -94.0!) ===
-        # Open at rear -X = -94.0 back to X = -42.3 (length 51.7 mm + 0.3 mm seating margin -> 52.0 mm)
-        with Locations(Pos(-68.5, batt_y_mid, dz_mid)):
-            Box(52.5, P.batt_thick_y_mm, P.batt_height_z_mm, mode=Mode.SUBTRACT)
-        # Thumb-pull extraction scallop on outer -Y rear wall
-        with Locations(Pos(P.deck_x_rear_mm + 7.5, P.deck_y_left_mm + w / 2.0, dz_mid)):
-            Box(15.0, w + 1.5, 22.0, mode=Mode.SUBTRACT)
-        # Wire pass-through slot in floor of control deck into forward pillar toward COB/fan
-        with Locations(Pos(-42.5, 0.0, P.deck_z_bottom_mm + w / 2.0)):
-            Box(8.0, 14.0, w + 1.5, mode=Mode.SUBTRACT)
+        # === FORWARD DORSAL HOOD (X = -35.0..+29.0): SIDE-LOADING NP-FZ100 + STACKED LM2577/NTC + SIDE SWITCH ===
+        # Left Half: Side-loading (-Y) Sony NP-FZ100 Battery Slot (51.7 x 38.7 x 22.7 mm, X = -26.0..+25.7, Z = 44.0..66.7)
+        with Locations(Pos(-0.15, -23.6, 55.35)):
+            Box(P.batt_len_x_mm, P.batt_width_y_mm + 1.0, P.batt_height_z_mm, mode=Mode.SUBTRACT)
+        # Subtle thumb-pull extraction scallop on top-left rear lip of battery slot
+        with Locations(Pos(-18.0, -wy_half + 1.5, 68.0)):
+            Box(16.0, 5.0, 6.0, mode=Mode.SUBTRACT)
+        # Right Half: Stacked LM2577 + NTC/IRLZ24N PCB Bay (X = -34.0..+28.0, Y = -0.8..+39.5, Z = 43.5..73.8)
+        with Locations(Pos(-3.0, 19.35, 58.65)):
+            Box(62.0, 40.3, 30.3, mode=Mode.SUBTRACT)
+        # Side (+Y) Red Main Power Rocker Switch cutout ahead of PCBs (X = +19.5, Y = +42.7, Z = +58.5)
+        with Locations(Pos(19.5, wy_half - w / 2.0, 58.5)):
+            Box(P.switch_cutout_x_mm, w + 2.0, P.switch_cutout_z_mm, mode=Mode.SUBTRACT)
+        # Top trimpot adjustment & vent slots over stacked LM2577 / NTC bay (+Y side)
+        for gx in (-24.0, -14.0, -4.0, 6.0):
+            with Locations(Pos(gx, 16.0, 75.4)):
+                Box(5.0, 22.0, 4.5, mode=Mode.SUBTRACT)
 
-    deck = deck_bp.part
-    deck.label = "Mod3A_Monolithic_RearFlush_TopControlDeck_PETG"
-    deck.color = Color(0.24, 0.27, 0.31)
+    canopy = canopy_bp.part
+    canopy.label = "Mod3A_Sculpted_85mm_DorsalCanopy_PETG"
+    canopy.color = Color(0.23, 0.26, 0.30)
 
-    return [cob_body, deck]
+    return [cob_body, canopy]
 
 
 def build_hardware_proxies():
@@ -711,39 +675,37 @@ def build_hardware_proxies():
     lens_glass.color = Color(0.35, 0.78, 0.92)
     proxies.append(lens_glass)
 
-    # 2. SK23 All-Metal Mechanical Iris Proxy (Ø 37.0 x 7.0 mm inside Cartridge A, lever out +Y!)
+    # 2. SK23 All-Metal Mechanical Iris Proxy (Ø 37.0 x 7.0 mm inside Flush Cartridge A, pin out +Y!)
     with BuildPart() as sk23_bp:
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=P.sk23_od_mm / 2.0, height=P.sk23_thickness_mm)
             Cylinder(radius=P.sk23_max_aperture_mm / 2.0, height=P.sk23_thickness_mm + 0.5, mode=Mode.SUBTRACT)
             Cylinder(radius=P.sk23_max_aperture_mm / 2.0 + 0.5, height=1.2)
             Cylinder(radius=P.sk23_demo_aperture_mm / 2.0, height=2.0, mode=Mode.SUBTRACT)
-        # Actuation lever pointing cleanly out the +Y side of Cartridge A (+15 deg up from horizontal +Y)
-        ang_deg = 15.0
+        ang_deg = 12.0
         ang_rad = math.radians(ang_deg)
-        lever_len = 32.0
+        lever_len = 28.0
         r_mid = P.sk23_od_mm / 2.0 + lever_len / 2.0 - 0.5
         ly = r_mid * math.cos(ang_rad)
         lz = r_mid * math.sin(ang_rad)
-        # Rotate Z-axis cylinder to +Y then tilt +15 deg toward +Z -> Rot(-(90 - ang_deg), 0, 0)
         with Locations(Pos(0.0, ly, lz) * Rot(-(90.0 - ang_deg), 0, 0)):
             Cylinder(radius=P.sk23_lever_dia_mm / 2.0, height=lever_len)
         tip_r = P.sk23_od_mm / 2.0 + lever_len - 1.5
         with Locations(Pos(0.0, tip_r * math.cos(ang_rad), tip_r * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
-            Cylinder(radius=3.2, height=5.0)
+            Cylinder(radius=3.0, height=4.5)
     sk23 = sk23_bp.part
     sk23.label = "HW_PROXY_SK23_Metal_Iris_37x7mm"
     sk23.color = Color(0.55, 0.60, 0.68)
     proxies.append(sk23)
 
-    # 3. Shared Ø 37.5 mm Asymmetric Biconvex Condenser Proxy (exact thickness/focal length TBD!)
+    # 3. Shared Ø 37.5 mm Asymmetric Biconvex Condenser Proxy (TBD on bench!)
     r_c = P.condenser_od_mm / 2.0
     sag_rear = 2.4
     sag_front = 3.6
     R_rear = (r_c * r_c + sag_rear * sag_rear) / (2.0 * sag_rear)
     R_front = (r_c * r_c + sag_front * sag_front) / (2.0 * sag_front)
-    x_rear_apex = P.condenser_x_rear_rim_mm - sag_rear    # -14.8
-    x_front_apex = P.condenser_x_front_rim_mm + sag_front # -5.6 (1.4 mm clear behind cartridge X=-4.2!)
+    x_rear_apex = P.condenser_x_rear_rim_mm - sag_rear
+    x_front_apex = P.condenser_x_front_rim_mm + sag_front
     theta_rear = math.degrees(math.asin(r_c / R_rear))
     theta_front = math.degrees(math.asin(r_c / R_front))
     with BuildPart() as cond_bp:
@@ -770,7 +732,7 @@ def build_hardware_proxies():
     bushing.color = Color(0.84, 0.69, 0.22)
     proxies.append(bushing)
 
-    # 5. Cut Pentium III Heatsink Proxy — ROTATED 90 DEG FOR HORIZONTAL FINS (+/-Y OPEN EXHAUSTS!)
+    # 5. Cut Pentium III Heatsink Proxy (Horizontal Fins -> +/-Y 100% open exhausts!)
     hs_x_front = -47.7
     hs_x_rear = hs_x_front - P.hs_depth_x_mm
     with BuildPart() as hs_bp:
@@ -788,7 +750,7 @@ def build_hardware_proxies():
     heatsink.color = Color(0.75, 0.79, 0.84)
     proxies.append(heatsink)
 
-    # 6. 12.4 W COB LED Proxy (13.5 x 13.5 x 1.7 mm + yellow LES emitter)
+    # 6. 12.4 W COB LED Proxy
     with BuildPart() as cob_base_bp:
         with Locations(Pos(hs_x_front + P.cob_thick_mm / 2.0, 0.0, 0.0)):
             Box(P.cob_thick_mm, P.cob_size_mm, P.cob_size_mm)
@@ -805,7 +767,7 @@ def build_hardware_proxies():
     cob_die.color = Color(0.98, 0.78, 0.10)
     proxies.append(cob_die)
 
-    # 7. 50 x 50 x 10 mm Rear Axial Fan Proxy (X = -82.7..-72.7, protected by shroud at -94.0)
+    # 7. 50 x 50 x 10 mm Rear Axial Fan Proxy
     fan_x_mid = hs_x_rear - P.fan_thick_mm / 2.0
     with BuildPart() as fan_bp:
         with Locations(Pos(fan_x_mid, 0.0, 0.0)):
@@ -826,21 +788,16 @@ def build_hardware_proxies():
     fan.color = Color(0.12, 0.13, 0.15)
     proxies.append(fan)
 
-    # 8. Verified Hosyond ZK-5KX Proxy (79 x 43 x 48 mm) — FACING REARWARD (-X) FLUSH AT X = -94.0!
-    dz_mid = (P.deck_z_top_mm + P.deck_z_bottom_mm) / 2.0  # +59.5
-    zk_y_mid = 26.8
+    # 8. Verified Hosyond ZK-5KX Proxy (79 x 43 x 48 mm) — CENTERED ON Y = 0, FLUSH AT X = -94.0!
     with BuildPart() as zk_bp:
-        # 45 mm internal body (X = -94.0..-49.0 -> leaves 9.3 mm open plenum before front grille!)
-        with Locations(Pos(P.deck_x_rear_mm + P.zk5kx_body_depth_x_mm / 2.0, zk_y_mid, dz_mid)):
+        with Locations(Pos(P.canopy_x_rear_mm + P.zk5kx_body_depth_x_mm / 2.0, 0.0, 59.5)):
             Box(P.zk5kx_body_depth_x_mm, P.zk5kx_cutout_y_mm, P.zk5kx_cutout_z_mm)
-        # 3 mm front bezel flush on rear face (X = -97.0..-94.0 -> total 48 mm depth!)
-        with Locations(Pos(P.deck_x_rear_mm - 1.5, zk_y_mid, dz_mid)):
+        with Locations(Pos(P.canopy_x_rear_mm - 1.5, 0.0, 59.5)):
             Box(3.0, P.zk5kx_bezel_y_mm, P.zk5kx_bezel_z_mm)
-        # Rotary dimmer encoder knob pointing rearward (-X) for operator right hand!
-        with Locations(Pos(P.deck_x_rear_mm - 8.0, zk_y_mid + 24.0, dz_mid - 5.0) * Rot(0, 90, 0)):
+        with Locations(Pos(P.canopy_x_rear_mm - 8.0, 24.0, 54.5) * Rot(0, 90, 0)):
             Cylinder(radius=6.0, height=10.0)
-        # Visual proxy of ZK-5KX's own built-in mini cooling fan on its +X face (X = -49.0..-46.5, facing open plenum!)
-        with Locations(Pos(-47.75, zk_y_mid - 14.0, dz_mid) * Rot(0, 90, 0)):
+        # Visual proxy of ZK-5KX's built-in mini cooling fan facing the 11 mm open cooling plenum!
+        with Locations(Pos(-47.75, -14.0, 59.5) * Rot(0, 90, 0)):
             Cylinder(radius=11.0, height=2.5)
     zk_body = zk_bp.part
     zk_body.label = "HW_PROXY_ZK5KX_79x43x48mm_WithInternalFan"
@@ -848,76 +805,76 @@ def build_hardware_proxies():
     proxies.append(zk_body)
 
     with BuildPart() as lcd_bp:
-        with Locations(Pos(P.deck_x_rear_mm - 3.3, zk_y_mid - 9.0, dz_mid + 3.0)):
+        with Locations(Pos(P.canopy_x_rear_mm - 3.3, -9.0, 62.5)):
             Box(0.6, 38.0, 23.0)
     zk_lcd = lcd_bp.part
     zk_lcd.label = "HW_PROXY_ZK5KX_LCD_Screen"
     zk_lcd.color = Color(0.15, 0.68, 0.85)
     proxies.append(zk_lcd)
 
-    # 9. Verified Official Sony NP-FZ100 Battery Proxy (51.7 x 38.7 x 22.7 mm, rear flush at X = -94.0!)
-    batt_y_mid = -56.95
+    # 9. Verified Sony NP-FZ100 Battery Proxy (51.7 x 38.7 x 22.7 mm, flat side-loading on -Y of forward hood!)
+    wy_half = P.canopy_width_y_mm / 2.0  # 42.7
+    batt_y_mid = -wy_half + P.batt_width_y_mm / 2.0  # -23.35 (spans Y = -42.7..-4.0)
     with BuildPart() as batt_bp:
-        with Locations(Pos(P.deck_x_rear_mm + P.batt_len_x_mm / 2.0, batt_y_mid, dz_mid)):
-            Box(P.batt_len_x_mm, P.batt_thick_y_mm, P.batt_height_z_mm)
+        with Locations(Pos(-0.15, batt_y_mid, 55.35)):
+            Box(P.batt_len_x_mm, P.batt_width_y_mm, P.batt_height_z_mm)
     batt = batt_bp.part
     batt.label = "HW_PROXY_Sony_NP_FZ100_51_7x38_7x22_7"
     batt.color = Color(0.16, 0.18, 0.22)
     proxies.append(batt)
 
     with BuildPart() as stripe_bp:
-        with Locations(Pos(P.deck_x_rear_mm - 0.3, batt_y_mid, dz_mid + 8.0)):
-            Box(0.6, P.batt_thick_y_mm - 2.0, 5.0)
+        with Locations(Pos(-0.15, -wy_half - 0.3, 61.0)):
+            Box(P.batt_len_x_mm - 6.0, 0.6, 4.5)
     stripe = stripe_bp.part
     stripe.label = "HW_PROXY_NP_FZ100_Orange_Accent"
     stripe.color = Color(0.90, 0.42, 0.10)
     proxies.append(stripe)
 
-    # 10. Main Power Rocker Switch Proxy (rear -X flush between NP-FZ100 & ZK-5KX!)
-    pcb_y_mid = -28.95
-    with BuildPart() as sw_bp:
-        with Locations(Pos(P.deck_x_rear_mm + 4.5, pcb_y_mid, 66.5)):
-            Box(9.0, P.switch_cutout_y_mm, P.switch_cutout_z_mm)
-        with Locations(Pos(P.deck_x_rear_mm - 2.0, pcb_y_mid, 66.5)):
-            Box(4.0, P.switch_cutout_y_mm + 2.0, P.switch_cutout_z_mm + 2.0)
-    sw = sw_bp.part
-    sw.label = "HW_PROXY_Main_Power_Rocker_Switch"
-    sw.color = Color(0.80, 0.16, 0.16)
-    proxies.append(sw)
-
-    # 11. Stacked LM2577 Boost PCB (lower shelf, Z = 38.2..51.2) & NTC/IRLZ24N Fan PCB (upper shelf, Z = 56..69)
-    # LM2577 sits flush on deck floor Z = 38.2 (X = -88..-42)
+    # 10. Stacked LM2577 Boost PCB & NTC/IRLZ24N Fan PCB (forward-right bay, Y = -0.8..+39.5, Z = 43.5..73.8)
     with BuildPart() as lm_bp:
-        with Locations(Pos(-65.0, pcb_y_mid, 38.2 + P.lm2577_height_z_mm / 2.0)):
+        # Seated flush on forward canopy floor Z = 43.5 (X = -33..+13, Y = +3..+29)
+        with Locations(Pos(-10.0, 16.0, 43.5 + P.lm2577_height_z_mm / 2.0)):
             Box(P.lm2577_len_x_mm, P.lm2577_width_y_mm, P.lm2577_height_z_mm)
     lm_pcb = lm_bp.part
     lm_pcb.label = "HW_PROXY_LM2577_46x26x13mm_Boost_PCB"
     lm_pcb.color = Color(0.13, 0.52, 0.26)
     proxies.append(lm_pcb)
 
-    # NTC/IRLZ24N Fan PCB sits against inner divider wall Y = -14.7 & forward of power switch (X = -72..-42)!
     with BuildPart() as ntc_bp:
-        with Locations(Pos(-57.0, -14.7 - P.ntc_pcb_width_y_mm / 2.0, 56.0 + P.ntc_pcb_height_z_mm / 2.0)):
+        # Mounted cleanly above LM2577 against center divider Y = -0.8 (X = -33..-3, Z = 59.5..72.5)
+        with Locations(Pos(-18.0, -0.8 + P.ntc_pcb_width_y_mm / 2.0, 59.5 + P.ntc_pcb_height_z_mm / 2.0)):
             Box(P.ntc_pcb_len_x_mm, P.ntc_pcb_width_y_mm, P.ntc_pcb_height_z_mm)
     ntc_pcb = ntc_bp.part
     ntc_pcb.label = "HW_PROXY_NTC_IRLZ24N_Fan_PCB"
     ntc_pcb.color = Color(0.15, 0.38, 0.68)
     proxies.append(ntc_pcb)
 
+    # 11. Main Power Rocker Switch Proxy (right +Y wall of forward dorsal hood at X = +19.5, clear of LM2577!)
+    with BuildPart() as sw_bp:
+        with Locations(Pos(19.5, wy_half - 4.5, 58.5)):
+            Box(P.switch_cutout_x_mm, 9.0, P.switch_cutout_z_mm)
+        with Locations(Pos(19.5, wy_half + 1.8, 58.5)):
+            Box(P.switch_cutout_x_mm + 2.0, 3.6, P.switch_cutout_z_mm + 2.0)
+    sw = sw_bp.part
+    sw.label = "HW_PROXY_Main_Power_Rocker_Switch"
+    sw.color = Color(0.80, 0.16, 0.16)
+    proxies.append(sw)
+
     return proxies
 
 
 def build_concept_assembly(exploded=False):
-    """Assemble Milestone 1 Rev 3 concept mockup (optionally exploded w/ swappable gobo cartridge demo!)."""
+    """Assemble Milestone 1 Rev 4 concept mockup (optionally exploded w/ flush circular gobo cartridge!)."""
     mod1a_parts = build_module_1a_outer_barrel()
     mod1b_parts = build_module_1b_sliding_tube()
     mod2_parts, cart_gobo = build_module_2_aperture_hub_and_cartridges()
-    mod3a_parts = build_module_3a_rear_flush_cob_and_deck()
+    mod3a_parts = build_module_3a_sculpted_dorsal_canopy()
     hw_proxies = build_hardware_proxies()
 
     if not exploded:
         all_parts = mod2_parts + mod1a_parts + mod1b_parts + mod3a_parts + hw_proxies
-        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v3", children=all_parts)
+        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v4", children=all_parts)
 
     shifted = []
 
@@ -929,40 +886,41 @@ def build_concept_assembly(exploded=False):
             shifted.append(c)
 
     # Module 2 anchored at X = 0
-    _shift([mod2_parts[0], mod2_parts[3], mod2_parts[4]], 0, 0, 0)  # Hub + horizontal bayonet knob
-    _shift([mod2_parts[1]], 0, 48, 0)                                # Cartridge A (SK23) pulled right (+Y) out of labyrinth slot!
-    _shift([cart_gobo], 0, 96, 0)                                    # Cartridge B (3D-Printed Window Gobo) beside it for swap demo!
-    _shift([mod2_parts[2]], -22, 0, 0)                               # Condenser retaining ring
-    # Module 1A & 1B forward (+X)
+    _shift([mod2_parts[0], mod2_parts[3], mod2_parts[4]], 0, 0, 0)
+    _shift([mod2_parts[1]], 0, 48, 0)          # Flush curved Cartridge A (SK23) pulled right (+Y)!
+    _shift([cart_gobo], 0, 96, 0)              # Flush curved Cartridge B (3D-Printed Window Gobo) beside it!
+    _shift([mod2_parts[2]], -22, 0, 0)         # Condenser retaining ring
+    # Module 1A & sleek permanent-lens Module 1B + front bezel forward (+X)
     _shift(mod1a_parts, 38, 0, 0)
-    _shift(mod1b_parts, 82, 0, 0)
-    # Module 3A rearward (-X), Top Control Deck lifted up (+Z) to show 5 mm thermal tunnel & horizontal fins!
+    _shift([mod1b_parts[0]], 82, 0, 0)
+    _shift([mod1b_parts[1]], 116, 0, 0)        # Front circular lens bezel ring
+    # Module 3A rearward (-X), Sculpted 85 mm Dorsal Canopy lifted (+Z) to show curved barrel-hugging belly!
     _shift([mod3a_parts[0]], -48, 0, 0)
-    _shift([mod3a_parts[1]], -48, 0, 26)
+    _shift([mod3a_parts[1]], -48, 0, 28)
 
     proxy_shifts = {
-        "HW_PROXY_Reflecta_90mm_Barrel": (118, 0, 0),
-        "HW_PROXY_Reflecta_Front_Glass": (118, 0, 0),
-        "HW_PROXY_SK23_Metal_Iris_37x7mm": (0, 48, 0),              # stays inside Cartridge A!
+        "HW_PROXY_Reflecta_90mm_Barrel": (104, 0, 0),
+        "HW_PROXY_Reflecta_Front_Glass": (104, 0, 0),
+        "HW_PROXY_SK23_Metal_Iris_37x7mm": (0, 48, 0),
         "HW_PROXY_Condenser_37_5mm_Asym_Biconvex": (-12, 0, 0),
         "HW_PROXY_Tripod_1_4_20_Brass_Bushing": (0, 0, -14),
         "HW_PROXY_Pentium3_Cut_Heatsink_HorizFins_50x50x25": (-64, 0, 0),
         "HW_PROXY_COB_12_4W_Ceramic": (-58, 0, 0),
         "HW_PROXY_COB_12_4W_Phosphor_LES": (-58, 0, 0),
         "HW_PROXY_Fan_50mm_12V_RearIntake": (-82, 0, 0),
-        "HW_PROXY_ZK5KX_79x43x48mm_WithInternalFan": (-76, 0, 26),
-        "HW_PROXY_ZK5KX_LCD_Screen": (-76, 0, 26),
-        "HW_PROXY_Sony_NP_FZ100_51_7x38_7x22_7": (-86, 0, 26),
-        "HW_PROXY_NP_FZ100_Orange_Accent": (-86, 0, 26),
-        "HW_PROXY_Main_Power_Rocker_Switch": (-68, 0, 26),
-        "HW_PROXY_LM2577_46x26x13mm_Boost_PCB": (-48, 0, 44),
-        "HW_PROXY_NTC_IRLZ24N_Fan_PCB": (-48, 0, 56),
+        "HW_PROXY_ZK5KX_79x43x48mm_WithInternalFan": (-78, 0, 28),
+        "HW_PROXY_ZK5KX_LCD_Screen": (-78, 0, 28),
+        "HW_PROXY_Sony_NP_FZ100_51_7x38_7x22_7": (-48, -32, 28),
+        "HW_PROXY_NP_FZ100_Orange_Accent": (-48, -32, 28),
+        "HW_PROXY_LM2577_46x26x13mm_Boost_PCB": (-48, 0, 46),
+        "HW_PROXY_NTC_IRLZ24N_Fan_PCB": (-48, 0, 62),
+        "HW_PROXY_Main_Power_Rocker_Switch": (-48, 16, 28),
     }
     for pr in hw_proxies:
         dx, dy, dz = proxy_shifts.get(pr.label, (0, 0, 0))
         _shift([pr], dx, dy, dz)
 
-    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v3_EXPLODED", children=shifted)
+    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v4_EXPLODED", children=shifted)
 
 
 result = build_concept_assembly(exploded=False)
