@@ -16,7 +16,8 @@ Chat histories in Antigravity are stored locally per device, so **all persistent
 |---|---|
 | [`AGENTS.md`](./AGENTS.md) | Permanent project specification, optical/mechanical rules, and Antigravity CAD plugin workflow (auto-loaded by Antigravity) |
 | [`CONTEXT.md`](./CONTEXT.md) | Living progress tracker, open risks, decisions log, and session handoff notes |
-| [`docs/ENGINEERING_PLAN.md`](./docs/ENGINEERING_PLAN.md) | Verified Phase 1 optical, thermal, electrical, mechanical, and DFM engineering review & risk mitigations |
+| [`docs/ENGINEERING_PLAN.md`](./docs/ENGINEERING_PLAN.md) | Verified Phase 1 optical, thermal, electrical, mechanical, and DFM/DFA engineering review & risk mitigations |
+| [`docs/BENCH_MEASUREMENT_GUIDE.md`](./docs/BENCH_MEASUREMENT_GUIDE.md) | Step-by-step caliper & optical bench measurement instructions + copy-paste reply template (Batch 1 at home & Batch 2 on arrival) |
 | [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) | Caliper readings, optical bench tests, and Bambu Lab A1 test-slice fit deltas |
 | [`.agents/rules/cad-workflow.md`](./.agents/rules/cad-workflow.md) | Auto-loaded parametric CAD generation, B-Rep/DFM validation, and Solid Edge `.step` handoff rules |
 | [`.agents/rules/auto-sync-docs.md`](./.agents/rules/auto-sync-docs.md) | Auto-loaded rule requiring Antigravity to update repo state files, commit, and push automatically after every substantive reply |
