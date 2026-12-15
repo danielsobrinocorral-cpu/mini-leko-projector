@@ -1,5 +1,5 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 4) — Milestone 1 Mini Leko Projector (Modules 1 + 2 + 3A)
+CONCEPT MOCKUP PARAMETERS (Rev 5 — 100% BUILDABLE DFA) — Milestone 1 Mini Leko Projector
 
 WARNING — CONCEPT MOCKUP ONLY (NOT FOR FINAL PRINTING):
   - Standard COTS hardware proxies use verified datasheet dimensions:
@@ -11,22 +11,22 @@ WARNING — CONCEPT MOCKUP ONLY (NOT FOR FINAL PRINTING):
     remain unverified placeholders until physically measured in Phase 3.
   - DO NOT export final print files; docs/MEASUREMENTS.md stays strictly TBD.
 
-Rev 4 Industrial Design Upgrades (per user feedback):
-  1. Permanent Reflecta 90 mm lens retention (Module 1B): eliminated front clamping
-     ears/screws completely; sleek pure circular stepped cinema barrel + clean circular
-     front retaining bezel ring (press-fit / optional adhesive permanent mount).
-  2. Flush pro-telephoto circular drop-in cartridge bay (Module 2): zero rectangular
-     boss sticking out of the cylinder! Both the SK23 iris cartridge and 3D-printed
-     gobo cartridge have outer caps curved to the exact R = 34.0 mm barrel radius while
-     preserving the 4-bounce internal tongue-and-groove light-trap labyrinth at X = 0.0.
-  3. Ultra-slim 85 mm wide sculpted dorsal canopy (Module 3A): hugs the circular barrel
-     with a concentric R = 39.5 mm curved belly (clears bayonet quarter-turn twist!).
-     - Rear bay (X = -94..-38): rear-facing ZK-5KX flush with the 50 mm fan safety shroud
-       + 11 mm dedicated open cooling plenum + large side/top/bottom grilles for ZK fan.
-     - Forward dorsal bay (X = -35..+30, tapered cinema hood above barrel): side-loading
-       Sony NP-FZ100 battery + stacked LM2577 & NTC/IRLZ24N PCBs + side power switch,
-       isolated from ZK exhaust by a solid bulkhead -> cuts projector width from 140 mm
-       down to 85 mm while balancing CoM dead-center over the 1/4"-20 tripod screw!
+Rev 5 Design-for-Assembly (DFA / Buildability) Upgrades:
+  Being buildable, wireable, and serviceable on a real workbench is co-equal with
+  being 3D-printable! Every Rev 4 "ship-in-a-bottle" trap is eliminated:
+  1. Open-Top Dorsal Chassis Tray + Removable 4-Screw M3 Chamfered Top Canopy Lid
+     (split at Z = +73.0 mm behind ZK bezel & Z = +69.5 mm forward): gives 100% open
+     overhead access for ZK-5KX rear screw terminals, DIY NP-FZ100 spade contacts,
+     vertical slide-in LM2577 + NTC PCBs, rocker switch wiring, and wire routing!
+     Includes 2 top calibration holes directly over LM2577 & 3296Y trimpots.
+  2. Bolt-On Rear 50 mm Fan Safety Shroud Plate (4x M3 into brass inserts): leaves
+     the rear of Module 3A's heatsink cage 100% OPEN so the pre-wired COB + Cut
+     Pentium III Heatsink + 50 mm Fan slide straight in from -X, then lock cleanly!
+  3. Side-by-Side Vertical Slide-In PCB Card-Guide Rails (no stacked floating PCBs!):
+     BOTH LM2577 and NTC/IRLZ24N PCBs drop vertically into molded rails with both
+     trimpots facing UP (+Z) and full clearance for wiring and heat dissipation.
+  4. Buildable Cartridge A: open-front Ø 37.0 mm drop-in pocket for the SK23 metal
+     iris + snap/retaining front bezel cap (no trapped iris inside a solid block!).
 """
 
 from dataclasses import dataclass
@@ -51,20 +51,19 @@ class ConceptParams:
     sk23_lever_dia_mm: float = 3.5
 
     # Flush curved circular drop-in labyrinth cartridge bay (centered at X = 0.0, +Y entry)
-    cart_x_half_mm: float = 4.2           # Cartridge body thickness 8.4 mm (X = -4.2..+4.2)
-    cart_z_half_mm: float = 21.0          # Cartridge height 42.0 mm (Z = -21.0..+21.0)
-    cart_y_far_mm: float = -22.5          # Far-side seating face inside Module 2
-    cart_labyrinth_step_mm: float = 2.0   # 4-bounce stepped tongue-and-groove light-trap
+    cart_x_half_mm: float = 4.6           # 9.2 mm total cartridge thickness (1.1 mm rear shoulder + 7.0 SK23 + 1.1 retainer!)
+    cart_z_half_mm: float = 21.0
+    cart_y_far_mm: float = -22.5
+    cart_labyrinth_step_mm: float = 2.0
 
     # Shared Ø 37.5 mm asymmetric biconvex condenser (exact thickness & focal length TBD!)
     condenser_od_mm: float = 37.5
     condenser_clear_dia_mm: float = 35.0
     condenser_edge_thick_mm: float = 3.2
-    condenser_x_rear_rim_mm: float = -12.4
-    condenser_x_front_rim_mm: float = -9.2
-    condenser_retainer_x_rear_mm: float = -17.8
+    condenser_x_rear_rim_mm: float = -12.8
+    condenser_x_front_rim_mm: float = -9.6   # front apex at -6.0 (1.4 mm clear behind cartridge X=-4.6!)
+    condenser_retainer_x_rear_mm: float = -18.2
 
-    # Module 2 housing envelope (100% pure circular Ø 68 mm barrel!)
     mod2_x_front_mm: float = 10.0
     mod2_x_rear_mm: float = -30.0
     mod2_od_mm: float = 68.0
@@ -80,7 +79,6 @@ class ConceptParams:
     tripod_bushing_len_mm: float = 10.0
     tripod_bore_dia_mm: float = 6.35
 
-    # Universal hybrid rear flange (concentric spigot + 3-lug keyed bayonet + captive M3)
     flange_od_mm: float = 76.0
     flange_spigot_dia_mm: float = 52.0
     flange_spigot_depth_mm: float = 4.0
@@ -103,13 +101,13 @@ class ConceptParams:
     mod1a_clamp_len_mm: float = 16.0
 
     mod1b_x_rear_mm: float = 28.0
-    mod1b_x_front_mm: float = 125.0       # sleek full-sleeve cinema barrel right up to front trim rim!
+    mod1b_x_front_mm: float = 125.0
     mod1b_bore_mm: float = 42.5
     mod1b_key_width_mm: float = 5.0
     mod1b_key_depth_mm: float = 2.0
 
     # ------------------------------------------------------------------
-    # Module 3A: Compact Rear-Flush COB Head + Sculpted 85 mm Dorsal Canopy
+    # Module 3A: 3-Piece 100% Buildable COB Head + Open-Top Dorsal Tray + Removable Lid + Bolt-On Shroud
     # ------------------------------------------------------------------
     cob_x_emit_mm: float = -46.0          # COB->condenser distance strictly TBD on bench!
     cob_size_mm: float = 13.5
@@ -130,43 +128,47 @@ class ConceptParams:
     fan_thick_mm: float = 10.0            # X = -82.7 .. -72.7
     fan_bore_dia_mm: float = 46.0
 
-    rear_flush_x_mm: float = -94.0        # Common rear plane for fan shroud & ZK-5KX bezel!
-    fan_shroud_thick_mm: float = 3.5      # X = -94.0 .. -90.5 mm
+    # Bolt-on Rear Fan Safety Shroud Plate (X = -94.0..-90.0 mm; bolts to open rear cage via 4x M3!)
+    rear_flush_x_mm: float = -94.0
+    fan_shroud_thick_mm: float = 4.0      # X = -94.0 .. -90.0 mm (separate removable plate!)
     hs_cage_z_outer_mm: float = 30.0
 
-    # Sculpted 85 mm Wide Dorsal Canopy (part of Module 3A — concentric R = 39.5 mm curved belly!)
-    canopy_width_y_mm: float = 85.4       # Y = -42.7 .. +42.7 (slim, matches Ø 76 mm flange!)
-    canopy_x_rear_mm: float = -94.0       # Flush with rear 50 mm fan shroud!
-    canopy_x_bulkhead_mm: float = -36.5   # Solid thermal bulkhead separating ZK fan plenum from forward battery bay
-    canopy_x_front_mm: float = 32.0       # Smoothly covers Module 2 & rear of Module 1A (36 mm clear of focus lock!)
-    canopy_z_rear_bottom_mm: float = 35.0 # 5.0 mm open thermal tunnel above heatsink cage top (+30.0)
-    canopy_z_rear_top_mm: float = 84.0    # 49.0 mm rear height (houses 43 mm ZK-5KX bezel)
-    canopy_z_front_top_mm: float = 77.0   # Sleek 7 mm stepped cinema hood profile over forward battery/PCB bay
-    canopy_belly_radius_mm: float = 39.5  # Concentric cylindrical arc clearing Ø 76 mm bayonet & Ø 68 mm hub during twist!
+    # Sculpted 85.4 mm Wide Dorsal Canopy — SPLIT into Open-Top Tray + Removable M3 Top Lid!
+    canopy_width_y_mm: float = 85.4       # Y = -42.7 .. +42.7
+    canopy_x_rear_mm: float = -94.0
+    canopy_x_bulkhead_mm: float = -36.5
+    canopy_x_front_mm: float = 32.0
+    canopy_z_rear_bottom_mm: float = 35.0
+    canopy_z_lid_split_mm: float = 73.0   # Clean horizontal lid split plane ABOVE ZK rear bezel frame?
+    # Note: ZK rear panel cutout spans Z = 40.0..79.0; rear bezel frame rises to Z = 84.0 at X = -94..-88,
+    # while the removable Top Lid drops down from Z = +84.0 (rear) / +77.0 (front) right onto the open tray rim!
+    canopy_z_rear_top_mm: float = 84.0
+    canopy_z_front_top_mm: float = 77.0
+    canopy_belly_radius_mm: float = 39.5
 
-    # Verified Datasheet COTS inside Sculpted 85 mm Dorsal Canopy
+    # Verified Datasheet COTS inside Buildable Open-Top Dorsal Tray
     zk5kx_bezel_y_mm: float = 79.0
     zk5kx_bezel_z_mm: float = 43.0
     zk5kx_cutout_y_mm: float = 75.0
     zk5kx_cutout_z_mm: float = 39.0
-    zk5kx_body_depth_x_mm: float = 45.0   # X = -94.0 .. -49.0 -> 11 mm open cooling plenum before bulkhead (-38.0)!
+    zk5kx_body_depth_x_mm: float = 45.0   # X = -94.0 .. -49.0 -> 11 mm open fan plenum + 100% open top access w/ lid off!
 
-    batt_len_x_mm: float = 51.7           # Sony NP-FZ100 lying flat, side-loading from -Y!
+    batt_len_x_mm: float = 51.7           # Sony NP-FZ100 lying flat on -Y, open-top accessible spade bulkhead!
     batt_width_y_mm: float = 38.7
     batt_height_z_mm: float = 22.7
 
-    lm2577_len_x_mm: float = 46.0         # Compact LM2577 lying flat on forward-right lower deck
-    lm2577_width_y_mm: float = 26.0
-    lm2577_height_z_mm: float = 13.0
+    # Side-by-side VERTICAL card-guide PCBs (NO stacked PCBs! BOTH trimpots face straight UP!)
+    lm2577_len_x_mm: float = 46.0         # Vertical on edge: 46(X) x 13(Y) x 26(Z)
+    lm2577_thick_y_mm: float = 13.0
+    lm2577_height_z_mm: float = 26.0
 
-    ntc_pcb_len_x_mm: float = 30.0        # Trimmed NTC+IRLZ24N protoboard above LM2577
-    ntc_pcb_width_y_mm: float = 24.0
-    ntc_pcb_height_z_mm: float = 13.0
+    ntc_pcb_len_x_mm: float = 30.0        # Vertical on edge beside LM2577: 30(X) x 13(Y) x 24(Z)
+    ntc_pcb_thick_y_mm: float = 13.0
+    ntc_pcb_height_z_mm: float = 24.0
 
-    switch_cutout_x_mm: float = 13.0      # Side-mounted red rocker switch on +Y forward canopy wall
+    switch_cutout_x_mm: float = 13.0      # Right-side (+Y) red power rocker switch w/ wide open wiring room
     switch_cutout_z_mm: float = 19.0
 
-    # Fasteners: Brass M3 Heat-Set Inserts & Printed Thumb Knobs (caliper TBD)
     m3_insert_od_mm: float = 4.6
     m3_insert_len_mm: float = 5.0
     thumb_knob_od_mm: float = 13.0

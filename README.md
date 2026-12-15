@@ -4,7 +4,7 @@
 - **Milestone 1 (Active): Modules 1 + 2 (`SK23` all-metal iris `1.5–23 mm` + `Ø 37.5 mm` condenser + `1/4"-20` tripod pocket) + self-contained Module 3A** (`12.4 W` LED COB + cut Pentium III Slot 1 heatsink + 50 mm 12 V NTC/IRLZ24N regulated fan + on-board `ZK-5KX`, `LM2577`, switch, and integrated slide-in Sony `NP-FZ100` battery slot)
 - **Milestone 2 (Expansion — Deferred until COB works): Module 3B** (Godox iT32 flash via the universal rear bayonet flange)
 
-CAD solids are generated parametrically using Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` / `CadQuery` on OpenCASCADE), exported as clean **`.step`** files (for optional manual fixes in **Solid Edge**) and **`.stl` / `.3mf`** meshes for 3D printing on the Bambu Lab A1.
+CAD solids are generated parametrically using Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` / `CadQuery` on OpenCASCADE), exported as clean **`.step`** files (for optional manual fixes in **Solid Edge**) and **`.stl` / `.3mf`** meshes for 3D printing on the Bambu Lab A1. **Design for Assembly (DFA / real-world buildability, wiring, soldering & serviceability) is enforced as strictly co-equal with 3D printability (DFM).**
 
 ---
 
