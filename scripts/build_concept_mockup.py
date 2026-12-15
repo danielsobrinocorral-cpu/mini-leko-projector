@@ -249,7 +249,7 @@ def _build_flush_circular_cartridge(with_lever_slot=False):
         with Locations(Pos(0.0, (yf - step + 36.0) / 2.0, 0.0)):
             Box(4.0, 36.0 - (yf - step), 2 * (zh + step))
         with Locations(Pos(0.0, 32.75, 0.0)):
-            Box(13.2, 6.5, 2 * (zh + step))
+            Box(12.4, 6.5, 2 * (zh + step))
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_hub, height=16.0, mode=Mode.INTERSECT)
         with Locations(Pos(0.0, r_hub - 0.3, 18.0)):
@@ -338,7 +338,7 @@ def build_module_2_aperture_hub_and_cartridges():
         with Locations(Pos(0.0, (yf - step + 36.0) / 2.0, 0.0)):
             Box(4.0, 36.0 - (yf - step), 2 * (zh + step), mode=Mode.SUBTRACT)
         with Locations(Pos(0.0, 32.75, 0.0)):
-            Box(13.2, 6.5, 2 * (zh + step), mode=Mode.SUBTRACT)
+            Box(12.4, 6.5, 2 * (zh + step), mode=Mode.SUBTRACT)
 
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, P.tripod_pad_z_bottom_mm + P.tripod_bushing_len_mm / 2.0)):
             Cylinder(radius=P.tripod_bushing_od_mm / 2.0, height=P.tripod_bushing_len_mm + 0.1, mode=Mode.SUBTRACT)
@@ -350,34 +350,23 @@ def build_module_2_aperture_hub_and_cartridges():
     hub.label = "Mod2_PureCircular_FlushFilterHub_Tripod_Bayonet_PETG"
     hub.color = Color(0.14, 0.15, 0.18)
 
-    # === 2-PIECE BUILDABLE CARTRIDGE A: OPEN-FRONT DROP-IN SK23 POCKET + SNAP FRONT RETAINER RING ===
+    # === 1-PIECE PRINT-PAUSE FLUSH CIRCULAR SK23 CARTRIDGE (Rev 4 design: pause Bambu A1 to embed SK23!) ===
     cart_sk23_bp = _build_flush_circular_cartridge(with_lever_slot=True)
     with cart_sk23_bp:
-        # Rear 1.1 mm shoulder (X = -4.6..-3.5) with Ø 28 mm clear bore; FRONT OPEN Ø 37.0 mm (X = -3.5..+4.6)!
-        with Locations(Pos(0.6, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=P.sk23_od_mm / 2.0, height=8.2, mode=Mode.SUBTRACT)  # opens front X = -3.5..+4.7!
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
+            Cylinder(radius=P.sk23_od_mm / 2.0, height=P.sk23_thickness_mm, mode=Mode.SUBTRACT)
             Cylinder(radius=14.0, height=2 * xh + 1.0, mode=Mode.SUBTRACT)
     cart_sk23 = cart_sk23_bp.part
-    cart_sk23.label = "Mod2_CartridgeA_Buildable_SK23_Body_PETG"
+    cart_sk23.label = "Mod2_CartridgeA_PrintPause_FlushCircular_SK23_PETG"
     cart_sk23.color = Color(0.28, 0.32, 0.38)
-
-    # Snap-in / press-fit Front Retainer Ring locking SK23 cleanly inside Cartridge A (X = +3.5..+4.6 mm!)
-    with BuildPart() as sk_ret_bp:
-        with Locations(Pos(4.05, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=P.sk23_od_mm / 2.0, height=1.1)
-            Cylinder(radius=14.0, height=2.0, mode=Mode.SUBTRACT)
-    sk_ret = sk_ret_bp.part
-    sk_ret.label = "Mod2_CartridgeA_SK23_FrontRetainerRing_PETG"
-    sk_ret.color = Color(0.42, 0.46, 0.52)
 
     # Companion Cartridge B: Flush Curved 3D-Printed Window-Mullion Gobo (exact X = 0.0!)
     cart_gobo_bp = _build_flush_circular_cartridge(with_lever_slot=False)
     with cart_gobo_bp:
-        with Locations(Pos(2.8, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=13.5, height=4.4, mode=Mode.SUBTRACT)
-        with Locations(Pos(-2.8, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=13.5, height=4.4, mode=Mode.SUBTRACT)
+        with Locations(Pos(2.6, 0.0, 0.0) * Rot(0, 90, 0)):
+            Cylinder(radius=13.5, height=4.0, mode=Mode.SUBTRACT)
+        with Locations(Pos(-2.6, 0.0, 0.0) * Rot(0, 90, 0)):
+            Cylinder(radius=13.5, height=4.0, mode=Mode.SUBTRACT)
         for sy in (-4.8, 4.8):
             for sz in (-4.8, 4.8):
                 with Locations(Pos(0.0, sy, sz)):
@@ -426,11 +415,11 @@ def build_module_2_aperture_hub_and_cartridges():
     lock_ins.label = "Mod2_BayonetLock_Brass_M3_Insert"
     lock_ins.color = Color(0.83, 0.68, 0.22)
 
-    return [hub, cart_sk23, sk_ret, retainer, lock_knob, lock_ins], cart_gobo
+    return [hub, cart_sk23, retainer, lock_knob, lock_ins], cart_gobo
 
 
 def _make_canopy_outer_envelope():
-    """Shared outer sculpted 85.4 mm dorsal canopy solid (before splitting into Open-Top Tray + Top Lid)."""
+    """Shared outer sculpted 85.4 mm dorsal canopy solid (clean stepped roofline, zero broken chamfer notches!)."""
     wy_half = P.canopy_width_y_mm / 2.0  # 42.7
     with BuildPart() as env_bp:
         with BuildSketch(Plane.XZ):
@@ -440,23 +429,16 @@ def _make_canopy_outer_envelope():
                     (-36.5, 35.0),
                     (-36.5, 39.5),
                     (32.0, 39.5),
-                    (32.0, 70.0),
-                    (25.0, 77.0),
-                    (-29.5, 77.0),
-                    (-36.5, 84.0),
-                    (-94.0, 84.0),
+                    (32.0, 72.0),
+                    (25.0, P.canopy_z_front_top_mm),  # 79.0 forward roofline
+                    (-31.5, P.canopy_z_front_top_mm),
+                    (-36.5, P.canopy_z_rear_top_mm),  # clean 45-deg step up to 84.0 rear roofline
+                    (-94.0, P.canopy_z_rear_top_mm),
                 ]
                 for i in range(len(pts_xz)):
                     Line(pts_xz[i], pts_xz[(i + 1) % len(pts_xz)])
             make_face()
         extrude(amount=wy_half, both=True)
-
-        # Sculpt longitudinal 45-deg top side chamfers
-        for sign_y in (1.0, -1.0):
-            with Locations(Pos(-65.0, sign_y * (wy_half - 1.5), 84.5) * Rot(sign_y * 45.0, 0, 0)):
-                Box(62.0, 6.0, 6.0, mode=Mode.SUBTRACT)
-            with Locations(Pos(-1.0, sign_y * (wy_half - 1.5), 77.5) * Rot(sign_y * 45.0, 0, 0)):
-                Box(70.0, 6.0, 6.0, mode=Mode.SUBTRACT)
 
         # Concentric cylindrical belly (R = 39.5 mm) hugging Module 2 & Module 1A cleanly!
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
@@ -625,16 +607,20 @@ def build_module_3a_buildable_subassembly():
     wy_half = P.canopy_width_y_mm / 2.0  # 42.7
     outer_env = _make_canopy_outer_envelope()
 
-    # Build clean ONE-PIECE lid-cut volume (zero slivers, 5 mm continuous step bridge at X = -36.5!):
+    # Build clean ONE-PIECE lid-cut volume (zero slivers, clean vertical step at X = -36.5!):
     #   Behind X = -88.5 -> rear ZK-5KX bezel frame stays 100% SOLID on the Tray (full height Z = 35..84)!
-    #   X = -88.5..-36.5 -> Z >= 79.0 (clears ZK cutout & lifts right off!)
-    #   X = -36.5..+32.0 -> Z >= 72.0 (captures entire 45-deg ramp inside ONE continuous Top Lid, zero tray slivers!)
+    #   X = -88.5..-36.5 -> Z >= 79.0 (5.0 mm thick rear lid)
+    #   X = -36.5..+32.0 -> Z >= 74.0 (5.0 mm thick forward lid up to Z = 79.0; clean 5.0 mm continuous bridge at X=-36.5!)
     with BuildPart(mode=Mode.PRIVATE) as lid_zone_bp:
         with Locations(Pos(-62.5, 0.0, 82.5)):
             Box(52.0, 92.0, 7.0)    # X = -88.5..-36.5, Z = 79.0..86.0
-        with Locations(Pos(-2.25, 0.0, 79.0)):
-            Box(68.5, 92.0, 14.0)   # X = -36.5..+32.0, Z = 72.0..86.0
+        with Locations(Pos(-2.25, 0.0, 80.0)):
+            Box(68.5, 92.0, 12.0)   # X = -36.5..+32.0, Z = 74.0..86.0
     lid_zone = lid_zone_bp.part
+
+    # Battery vertical top-drop-in chute center (forward-left bay, snug camera-style vertical drop-in!)
+    batt_x_mid = 0.0
+    batt_y_mid = -20.15  # spans Y = -39.5 .. -0.8 (38.7 mm width; solid 3.2 mm outer -Y wall!)
 
     # --- PART 3A-3A: OPEN-TOP DORSAL CHASSIS TRAY ---
     with BuildPart() as tray_bp:
@@ -657,45 +643,43 @@ def build_module_3a_buildable_subassembly():
         # Wide open floor wire portal matching cage chimney
         with Locations(Pos(-42.5, 0.0, 36.6)):
             Box(8.0, 16.0, 4.5, mode=Mode.SUBTRACT)
-        # Open-top wiring notch across thermal bulkhead (X = -38..-35, Y = +8..+28, Z = +58..+79) for easy cable routing!
+        # Open-top wiring notch across thermal bulkhead (X = -38..-35, Y = +8..+28, Z = +58..+79)
         with Locations(Pos(-36.5, 18.0, 68.5)):
             Box(5.0, 20.0, 21.0, mode=Mode.SUBTRACT)
 
-        # Forward-Left: Slide-in Sony NP-FZ100 Battery Bay (open-top accessible DIY spade bulkhead at X = -26!)
-        with Locations(Pos(-0.15, -23.6, 55.35)):
-            Box(P.batt_len_x_mm, P.batt_width_y_mm + 1.0, P.batt_height_z_mm, mode=Mode.SUBTRACT)
-        # Open-top access cavity behind DIY spade contact bulkhead (X = -34.5..-28.5, Y = -39..-4, Z = 44..72)
-        # Lets you insert, crimp, solder & epoxy the two DIY metal spade blades effortlessly from above!
-        with Locations(Pos(-31.5, -21.5, 58.0)):
-            Box(6.0, 35.0, 28.0, mode=Mode.SUBTRACT)
-        # Two crisp DIY metal spade blade pass-through slots in the contact bulkhead (X = -28.5..-26.0)
+        # Forward-Left: VERTICAL TOP-DROP-IN Sony NP-FZ100 Battery Chute (pins at bottom Z = 43.0, ~1/4 sticks out top!)
+        # Snug vertical chute in tray: X = -11.35..+11.35 (22.7 mm), Y = -39.5..-0.8 (38.7 mm), Z = 43.0..75.0
+        with Locations(Pos(batt_x_mid, batt_y_mid, 59.5)):
+            Box(P.batt_thick_x_mm, P.batt_width_y_mm, 33.0, mode=Mode.SUBTRACT)
+        # Open-top wiring & DIY spade-solder access pockets directly behind (-34..-14) & ahead (+14..+28) of vertical chute!
+        with Locations(Pos(-24.0, batt_y_mid, 59.5)):
+            Box(19.5, 36.0, 31.0, mode=Mode.SUBTRACT)
+        with Locations(Pos(21.0, batt_y_mid, 59.5)):
+            Box(14.0, 36.0, 31.0, mode=Mode.SUBTRACT)
+        # Two bottom-floor DIY metal spade terminal slots accessible straight down from the open top!
         for sy in (-12.0, -24.0):
-            with Locations(Pos(-27.25, sy, 55.35)):
-                Box(3.5, 2.2, 12.0, mode=Mode.SUBTRACT)
-        # Thumb-pull notch on outer -Y lip
-        with Locations(Pos(-12.0, -wy_half + 1.5, 68.0)):
-            Box(16.0, 5.0, 8.0, mode=Mode.SUBTRACT)
+            with Locations(Pos(-12.8, sy, 46.5)):
+                Box(3.5, 2.2, 7.0, mode=Mode.SUBTRACT)
 
         # Forward-Right: 100% Open-Top Vertical Card-Guide Electronics Bay (X = -34.0..+28.8, Y = -0.8..+39.5)
-        with Locations(Pos(-3.0, 19.35, 58.0)):
-            Box(62.0, 40.3, 29.0, mode=Mode.SUBTRACT)
+        with Locations(Pos(-3.0, 19.35, 59.0)):
+            Box(62.0, 40.3, 31.0, mode=Mode.SUBTRACT)
         # Side (+Y) Red Power Rocker Switch cutout (X = +19.5, Y = +42.7, Z = +57.5)
         with Locations(Pos(19.5, wy_half - w / 2.0, 57.5)):
             Box(P.switch_cutout_x_mm, w + 2.0, P.switch_cutout_z_mm, mode=Mode.SUBTRACT)
 
-        # Add MOLDED VERTICAL SLIDE-IN PCB CARD-GUIDE RAILS on bay floor (Z = 43.5..48.5) — zero floating PCBs!
-        # Guides LM2577 (Y = +1.5..+14.5, X = -33..+13) and NTC PCB (Y = +21.0..+34.0, X = -33..-3) side-by-side!
+        # Molded vertical slide-in PCB card-guide rails on bay floor (Z = 43.5..48.5)
         for gy, gx_mid, glen in [
-            (0.4, -10.0, 46.0),    # LM2577 inner rail
-            (15.6, -10.0, 46.0),   # LM2577 outer rail
-            (19.9, -18.0, 30.0),   # NTC inner rail
-            (35.1, -18.0, 30.0),   # NTC outer rail
+            (0.4, -10.0, 46.0),
+            (15.6, -10.0, 46.0),
+            (19.9, -18.0, 30.0),
+            (35.1, -18.0, 30.0),
         ]:
             with Locations(Pos(gx_mid, gy, 46.0)):
                 Box(glen, 2.2, 5.0)
 
         # 4 corner M3 brass-insert screw holes on tray rim for Removable Top Lid!
-        for lx, ly, lz in [(-85.0, -39.0, 76.5), (-85.0, 39.0, 76.5), (27.5, -39.0, 69.5), (27.5, 39.0, 69.5)]:
+        for lx, ly, lz in [(-85.0, -39.0, 76.5), (-85.0, 39.0, 76.5), (27.5, -39.0, 71.5), (27.5, 39.0, 71.5)]:
             with Locations(Pos(lx, ly, lz)):
                 Cylinder(radius=2.3, height=5.5, mode=Mode.SUBTRACT)
 
@@ -703,35 +687,28 @@ def build_module_3a_buildable_subassembly():
     dorsal_tray.label = "Mod3A_Part3A_OpenTop_DorsalTray_PCBGuides_PETG"
     dorsal_tray.color = Color(0.22, 0.25, 0.29)
 
-    # --- PART 3A-3B: REMOVABLE 4-SCREW M3 CHAMFERED TOP CANOPY LID ---
+    # --- PART 3A-3B: REMOVABLE 4-SCREW M3 TOP CANOPY LID (w/ Vertical Top-Drop-In Battery Chute Opening!) ---
     with BuildPart() as lid_bp:
         lid_bp.part = outer_env & lid_zone
-        # Hollow underside of lid gently by 2.2 mm where needed so vertical PCBs & ZK bezel clear cleanly
-        with Locations(Pos(-61.75, 0.0, 79.6)):
-            Box(51.0, 75.0, 1.4, mode=Mode.SUBTRACT)
-        with Locations(Pos(-2.5, 0.0, 72.6)):
-            Box(58.0, 75.0, 1.4, mode=Mode.SUBTRACT)
+        # Clean vertical top-drop-in NP-FZ100 pass-through opening right through the Top Lid!
+        with Locations(Pos(batt_x_mid, batt_y_mid, 76.5)):
+            Box(P.batt_thick_x_mm, P.batt_width_y_mm, 12.0, mode=Mode.SUBTRACT)
         # Top cooling louver grille over ZK-5KX 11 mm fan plenum
         for gy in range(-30, 34, 8):
-            with Locations(Pos(-44.5, gy, 82.0)):
-                Box(12.0, 4.5, 6.0, mode=Mode.SUBTRACT)
-        # Top ventilation slots over vertical LM2577 & NTC/IRLZ24N bay
+            with Locations(Pos(-44.5, gy, 81.5)):
+                Box(12.0, 4.5, 7.0, mode=Mode.SUBTRACT)
+        # Clean non-overlapping top ventilation slots over right-side electronics bay (exact trimpot ports TBD later!)
         for gx in (-26.0, -16.0, -6.0, 4.0):
-            with Locations(Pos(gx, 18.0, 75.0)):
-                Box(4.5, 28.0, 6.0, mode=Mode.SUBTRACT)
-        # 2 Dedicated Ø 4.5 mm screwdriver calibration ports directly over LM2577 & 3296Y trimpots!
-        with Locations(Pos(-2.0, 8.0, 75.0)):
-            Cylinder(radius=2.25, height=6.0, mode=Mode.SUBTRACT)   # LM2577 12V trimpot access
-        with Locations(Pos(-18.0, 27.5, 75.0)):
-            Cylinder(radius=2.25, height=6.0, mode=Mode.SUBTRACT)   # 3296Y 10k fan idle trimpot access
+            with Locations(Pos(gx, 18.0, 76.5)):
+                Box(4.5, 28.0, 7.0, mode=Mode.SUBTRACT)
         # 4x M3 mounting screw clearance holes matching tray corner brass inserts!
-        for lx, ly, lz in [(-85.0, -39.0, 81.5), (-85.0, 39.0, 81.5), (27.5, -39.0, 74.5), (27.5, 39.0, 74.5)]:
+        for lx, ly, lz in [(-85.0, -39.0, 81.5), (-85.0, 39.0, 81.5), (27.5, -39.0, 76.5), (27.5, 39.0, 76.5)]:
             with Locations(Pos(lx, ly, lz)):
                 Cylinder(radius=1.65, height=8.0, mode=Mode.SUBTRACT)
 
     top_lid = lid_bp.part
     top_lid.label = "Mod3A_Part3B_Removable_4xM3_CanopyTopLid_PETG"
-    top_lid.color = Color(0.30, 0.34, 0.40)  # lighter slate so the removable lid split line reads clearly!
+    top_lid.color = Color(0.30, 0.34, 0.40)
 
     return [cob_cage, fan_shroud, dorsal_tray, top_lid]
 
@@ -897,22 +874,24 @@ def build_hardware_proxies():
     zk_lcd.color = Color(0.15, 0.68, 0.85)
     proxies.append(zk_lcd)
 
-    # 9. Verified Sony NP-FZ100 Battery Proxy (side-loading on -Y, mates open-top DIY spade bulkhead!)
+    # 9. Verified Sony NP-FZ100 Battery Proxy — VERTICAL TOP-DROP-IN (long 51.7 mm side UP; ~1/4 sticks out top!)
     wy_half = P.canopy_width_y_mm / 2.0
-    batt_y_mid = -wy_half + P.batt_width_y_mm / 2.0
+    batt_y_mid = -20.15  # spans Y = -39.5..-0.8 (38.7 mm)
+    batt_z_bot = 43.0    # bottom pin face seats on floor contacts at Z = 43.0 -> top at Z = 94.7 (15.7 mm proud of Z=79 lid!)
     with BuildPart() as batt_bp:
-        with Locations(Pos(-0.15, batt_y_mid, 55.35)):
-            Box(P.batt_len_x_mm, P.batt_width_y_mm, P.batt_height_z_mm)
+        with Locations(Pos(0.0, batt_y_mid, batt_z_bot + P.batt_height_z_mm / 2.0)):
+            Box(P.batt_thick_x_mm, P.batt_width_y_mm, P.batt_height_z_mm)
     batt = batt_bp.part
-    batt.label = "HW_PROXY_Sony_NP_FZ100_51_7x38_7x22_7"
+    batt.label = "HW_PROXY_Sony_NP_FZ100_VerticalTopDropIn"
     batt.color = Color(0.16, 0.18, 0.22)
     proxies.append(batt)
 
     with BuildPart() as stripe_bp:
-        with Locations(Pos(-0.15, -wy_half - 0.3, 61.0)):
-            Box(P.batt_len_x_mm - 6.0, 0.6, 4.5)
+        # Sony orange accent band clearly visible on exposed top ~1/4 grab section!
+        with Locations(Pos(0.0, batt_y_mid, batt_z_bot + P.batt_height_z_mm + 0.3)):
+            Box(P.batt_thick_x_mm - 4.0, P.batt_width_y_mm - 6.0, 0.6)
     stripe = stripe_bp.part
-    stripe.label = "HW_PROXY_NP_FZ100_Orange_Accent"
+    stripe.label = "HW_PROXY_NP_FZ100_Orange_TopAccent"
     stripe.color = Color(0.90, 0.42, 0.10)
     proxies.append(stripe)
 
@@ -971,40 +950,35 @@ def build_concept_assembly(exploded=False):
             shifted.append(c)
 
     # Module 2 anchored at X = 0
-    _shift([mod2_parts[0], mod2_parts[4], mod2_parts[5]], 0, 0, 0)
-    _shift([mod2_parts[1]], 0, 48, 0)         # Cartridge A body pulled out +Y
-    _shift([mod2_parts[2]], 18, 48, 0)        # Cartridge A front retainer ring pulled forward (+X) showing drop-in SK23!
+    _shift([mod2_parts[0], mod2_parts[3], mod2_parts[4]], 0, 0, 0)
+    _shift([mod2_parts[1]], 0, 48, 0)         # 1-piece Print-Pause Cartridge A (SK23) pulled out +Y!
     _shift([cart_gobo], 0, 96, 0)             # Companion 3D-printed Window Gobo cartridge!
-    _shift([mod2_parts[3]], -22, 0, 0)        # Condenser retaining ring
+    _shift([mod2_parts[2]], -22, 0, 0)        # Condenser retaining ring
     # Module 1A & sleek permanent-lens Module 1B + front bezel forward (+X)
     _shift(mod1a_parts, 38, 0, 0)
     _shift([mod1b_parts[0]], 82, 0, 0)
     _shift([mod1b_parts[1]], 116, 0, 0)
     # Module 3A REAL BENCH ASSEMBLY EXPLOSION:
-    #   - Part 3A-1 (Open-Rear Cage) at X = -48
-    #   - Part 3A-2 (Bolt-On Rear Fan Safety Shroud) pulled back to X = -120!
-    #   - Part 3A-3A (Open-Top Dorsal Tray) lifted slightly to Z = +18
-    #   - Part 3A-3B (Removable 4xM3 Top Canopy Lid) lifted high to Z = +78 exposing entire interior!
     _shift([mod3a_parts[0]], -48, 0, 0)
     _shift([mod3a_parts[1]], -120, 0, 0)
     _shift([mod3a_parts[2]], -48, 0, 18)
-    _shift([mod3a_parts[3]], -48, 0, 78)
+    _shift([mod3a_parts[3]], -48, 0, 74)
 
     proxy_shifts = {
         "HW_PROXY_Reflecta_90mm_Barrel": (104, 0, 0),
         "HW_PROXY_Reflecta_Front_Glass": (104, 0, 0),
-        "HW_PROXY_SK23_Metal_Iris_37x7mm": (8, 48, 0),             # dropping straight into Cartridge A front!
+        "HW_PROXY_SK23_Metal_Iris_37x7mm": (0, 48, 0),              # embedded inside 1-piece Print-Pause Cartridge A!
         "HW_PROXY_Condenser_37_5mm_Asym_Biconvex": (-12, 0, 0),
         "HW_PROXY_Tripod_1_4_20_Brass_Bushing": (0, 0, -14),
-        "HW_PROXY_Pentium3_Cut_Heatsink_HorizFins_50x50x25": (-72, 0, 0),  # sliding straight into Open-Rear Cage!
+        "HW_PROXY_Pentium3_Cut_Heatsink_HorizFins_50x50x25": (-72, 0, 0),
         "HW_PROXY_COB_12_4W_Ceramic": (-66, 0, 0),
         "HW_PROXY_COB_12_4W_Phosphor_LES": (-66, 0, 0),
-        "HW_PROXY_Fan_50mm_12V_RearIntake": (-96, 0, 0),           # sliding behind heatsink before Bolt-On Shroud!
-        "HW_PROXY_ZK5KX_79x43x48mm_WithInternalFan": (-82, 0, 18), # snapping into solid rear bezel from -X!
+        "HW_PROXY_Fan_50mm_12V_RearIntake": (-96, 0, 0),
+        "HW_PROXY_ZK5KX_79x43x48mm_WithInternalFan": (-82, 0, 18),
         "HW_PROXY_ZK5KX_LCD_Screen": (-82, 0, 18),
-        "HW_PROXY_Sony_NP_FZ100_51_7x38_7x22_7": (-48, -36, 18),   # sliding in from -Y into open tray!
-        "HW_PROXY_NP_FZ100_Orange_Accent": (-48, -36, 18),
-        "HW_PROXY_LM2577_VerticalSlideIn_Boost_PCB": (-48, 0, 48), # dropping straight DOWN into vertical card guides!
+        "HW_PROXY_Sony_NP_FZ100_VerticalTopDropIn": (-48, 0, 108),  # dropping straight DOWN from top into chute!
+        "HW_PROXY_NP_FZ100_Orange_TopAccent": (-48, 0, 108),
+        "HW_PROXY_LM2577_VerticalSlideIn_Boost_PCB": (-48, 0, 48),
         "HW_PROXY_NTC_IRLZ24N_VerticalSlideIn_Fan_PCB": (-48, 0, 48),
         "HW_PROXY_Main_Power_Rocker_Switch": (-48, 18, 18),
     }

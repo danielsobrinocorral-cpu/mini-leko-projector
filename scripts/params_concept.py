@@ -51,7 +51,8 @@ class ConceptParams:
     sk23_lever_dia_mm: float = 3.5
 
     # Flush curved circular drop-in labyrinth cartridge bay (centered at X = 0.0, +Y entry)
-    cart_x_half_mm: float = 4.6           # 9.2 mm total cartridge thickness (1.1 mm rear shoulder + 7.0 SK23 + 1.1 retainer!)
+    # Cartridge A is 1-piece print-in-place (Bambu A1 pause-at-layer to encapsulate SK23 permanently!)
+    cart_x_half_mm: float = 4.2           # 8.4 mm total cartridge thickness (Rev 4 sleek profile)
     cart_z_half_mm: float = 21.0
     cart_y_far_mm: float = -22.5
     cart_labyrinth_step_mm: float = 2.0
@@ -60,9 +61,9 @@ class ConceptParams:
     condenser_od_mm: float = 37.5
     condenser_clear_dia_mm: float = 35.0
     condenser_edge_thick_mm: float = 3.2
-    condenser_x_rear_rim_mm: float = -12.8
-    condenser_x_front_rim_mm: float = -9.6   # front apex at -6.0 (1.4 mm clear behind cartridge X=-4.6!)
-    condenser_retainer_x_rear_mm: float = -18.2
+    condenser_x_rear_rim_mm: float = -12.4
+    condenser_x_front_rim_mm: float = -9.2   # front apex at -5.6 (1.4 mm clear behind cartridge X=-4.2!)
+    condenser_retainer_x_rear_mm: float = -17.8
 
     mod2_x_front_mm: float = 10.0
     mod2_x_rear_mm: float = -30.0
@@ -143,7 +144,7 @@ class ConceptParams:
     # Note: ZK rear panel cutout spans Z = 40.0..79.0; rear bezel frame rises to Z = 84.0 at X = -94..-88,
     # while the removable Top Lid drops down from Z = +84.0 (rear) / +77.0 (front) right onto the open tray rim!
     canopy_z_rear_top_mm: float = 84.0
-    canopy_z_front_top_mm: float = 77.0
+    canopy_z_front_top_mm: float = 79.0   # 79 mm forward roofline -> encloses ~70% of vertical 51.7 mm NP-FZ100 (~1/4 proud to grab!)
     canopy_belly_radius_mm: float = 39.5
 
     # Verified Datasheet COTS inside Buildable Open-Top Dorsal Tray
@@ -153,9 +154,10 @@ class ConceptParams:
     zk5kx_cutout_z_mm: float = 39.0
     zk5kx_body_depth_x_mm: float = 45.0   # X = -94.0 .. -49.0 -> 11 mm open fan plenum + 100% open top access w/ lid off!
 
-    batt_len_x_mm: float = 51.7           # Sony NP-FZ100 lying flat on -Y, open-top accessible spade bulkhead!
-    batt_width_y_mm: float = 38.7
-    batt_height_z_mm: float = 22.7
+    # Sony NP-FZ100 VERTICAL TOP-DROP-IN (long 51.7 mm side pointing UP +Z; pins at bottom; ~1/4 sticks out top!)
+    batt_thick_x_mm: float = 22.7         # Thickness along X
+    batt_width_y_mm: float = 38.7         # Width along Y
+    batt_height_z_mm: float = 51.7        # Long side pointing straight UP (+Z: Z = 43.0..94.7 -> 15.7 mm proud above Z=79 lid!)
 
     # Side-by-side VERTICAL card-guide PCBs (NO stacked PCBs! BOTH trimpots face straight UP!)
     lm2577_len_x_mm: float = 46.0         # Vertical on edge: 46(X) x 13(Y) x 26(Z)
