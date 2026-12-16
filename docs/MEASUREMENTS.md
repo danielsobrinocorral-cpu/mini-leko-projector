@@ -7,21 +7,22 @@
 
 ---
 
-## 1. Reflecta Agomar 90 mm f/2.8 MC (Module 1) *(Batch 1 — Caliper Verified 2026-12-16; Optical Re-Check Pending)*
+## 1. Reflecta Agomar 90 mm f/2.8 MC (Module 1) *(Batch 1 — VERIFIED 2026-12-16)*
 
-> **Reference photos:** [`reflecta_90mm_side_ortho_ruler.jpg`](./photos/batch1/reflecta_90mm_side_ortho_ruler.jpg), [`reflecta_90mm_front_ortho_ruler.jpg`](./photos/batch1/reflecta_90mm_front_ortho_ruler.jpg), [`reflecta_90mm_rear_oblique_grooves.jpg`](./photos/batch1/reflecta_90mm_rear_oblique_grooves.jpg), [`reflecta_90mm_bench_setup_2m_wide.jpg`](./photos/batch1/reflecta_90mm_bench_setup_2m_wide.jpg), [`reflecta_90mm_bench_setup_closeup_flipped_note.jpg`](./photos/batch1/reflecta_90mm_bench_setup_closeup_flipped_note.jpg)
+> **Reference photos:** [`reflecta_90mm_side_ortho_ruler.jpg`](./photos/batch1/reflecta_90mm_side_ortho_ruler.jpg), [`reflecta_90mm_front_ortho_ruler.jpg`](./photos/batch1/reflecta_90mm_front_ortho_ruler.jpg), [`reflecta_90mm_rear_oblique_grooves.jpg`](./photos/batch1/reflecta_90mm_rear_oblique_grooves.jpg), [`reflecta_90mm_bench_setup_2m_wide.jpg`](./photos/batch1/reflecta_90mm_bench_setup_2m_wide.jpg), [`reflecta_90mm_bench_setup_closeup_flipped_note.jpg`](./photos/batch1/reflecta_90mm_bench_setup_closeup_flipped_note.jpg), [`reflecta_focus_test_howto.png`](./photos/batch1/reflecta_focus_test_howto.png)
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Barrel outer diameter (OD) | **`42.2–42.3 mm`** *(nominal `42.25 mm`)* | Smooth `Ø 42.25 mm` rear cylinder (~`67.5 mm` long) with recessed helical focusing grooves (not raised ribs) |
+| Barrel outer diameter (OD) | **`42.2–42.3 mm`** *(nominal `42.25 mm`)* | Smooth `Ø 42.25 mm` rear cylinder (`~67.5 mm` long) with recessed helical focusing grooves (not raised ribs) |
 | Front knurled rim (OD × length) | **`Ø 62.0 mm × 15.5 mm`** | Large factory knurled front head (+ `~1.5–2 mm` stepped collar underneath); serves as natural front push-pull grip |
-| Barrel total length | **`~83.0 mm`** | End-to-end (rear barrel rim to front rim; confirmed against side ortho ruler accounting for ~3–4 mm clear ruler bottom margin) |
+| Barrel total length | **`~83.0 mm`** | End-to-end (narrow rear barrel rim to big front rim; verified via caliper & ortho ruler) |
 | Barrel retaining/guide features | **Recessed helical focusing grooves (`~19.2 mm` pitch)** | Two recessed spiral tracks on lower `~30 mm` of `Ø 42.25 mm` barrel — slides cleanly into smooth bore and allows hidden axial lock/pin or light adhesive |
-| Rear glass recess depth | **`~27.7 mm`** | Rear optical element recessed ~27.7 mm inside narrow rear barrel rim (generous safe clearance for Module 1B rear seating shoulder) |
-| Empirical flange-to-focal-plane distance at ∞ | `TBD — Re-check right-way-around` | *(Provisional 2026-12-16 reading `~30 mm` — confirm big `Ø 62 mm` front aimed at sun/window, narrow `Ø 42.2 mm` rear aimed at white card)* |
-| Empirical distance at ~2.0 m throw | `TBD — Re-check right-way-around` | *(Provisional `~40 mm` was taken with lens flipped backwards & tape `0 cm` at card; re-measure with big `Ø 62 mm` front facing lamp at `2.0 m` from front rim → measure narrow rear rim to card)* |
-| Empirical distance at ~0.35–0.50 m throw | `TBD — Re-check right-way-around` | *(Provisional `~60 mm @ 50 cm`, `~85 mm @ 35 cm` affected by flipped lens + card-referenced tape; re-measure `50 cm` & `35 cm` from lamp to big `Ø 62 mm` front rim → narrow rear rim to card)* |
-| Derived sliding focus travel required | `TBD` | Computed once right-way-around optical readings are confirmed (+ `±5–10 mm` soft-halo defocus margin) |
+| Rear glass recess depth | **`~27.7 mm`** | Rear optical element recessed `~27.7 mm` inside narrow rear barrel rim (generous safe clearance for Module 1B rear seating shoulder) |
+| Empirical flange-to-focal-plane distance at ∞ | **`~35.8 mm`** *(derived from `2.0 m`; sun reading `~30 mm`)* | Right-way-around optical fit ($f = 90\text{ mm}$, front principal plane $\delta_H \approx 30\text{ mm}$ behind `Ø 62 mm` front rim → $D_\infty \approx 40 - 4.2 = 35.8\text{ mm}$) |
+| Empirical distance at ~2.0 m throw | **`~40.0 mm`** | Right-way-around re-check (2026-12-16): big `Ø 62 mm` front facing lamp at `2.0 m` → narrow rear rim to sharp white card |
+| Empirical distance at ~0.50 m throw | **`~55.0 mm`** | Right-way-around re-check (`+15 mm` vs `2.0 m`, matching thin-lens `+14.2 mm` to `< 1 mm`!) |
+| Empirical distance at ~0.35 m throw | **`~60.0–64.0 mm`** *(bench reading `~60 mm`)* | Right-way-around re-check (`+20 mm` measured vs `+23.8 mm` thin-lens theoretical; well within handheld ruler tolerance) |
+| Derived sliding focus travel required | **`42.0 mm` stroke (`30.0 mm` to `72.0 mm` rear-rim-to-`SK23`)** | Covers `∞` (`~35.8 mm`) + `~6 mm` inward soft-halo defocus (`30.0 mm`) through `35 cm` (`~60–64 mm`) + `~8–12 mm` outward defocus/macro (`72.0 mm`) |
 
 ---
 
