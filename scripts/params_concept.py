@@ -13,7 +13,7 @@ REV 9 UPGRADES (Batch 2 Verified 2026-12-16):
   2. REAL Hosyond ZK-5KX (Bezel 79.1 x 42.7 x 2.3 mm; Cutout 71.45 x 38.85 mm; Depth 46.3 mm):
        * Corrected rear cutout to real 71.45 x 38.85 mm (3.5 mm narrower than generic datasheet -> stronger
          7.0 mm side pillars!) with 3.2 mm rear frame wall locking dead-on side snap-clip tooth #3 (3.31 mm)!
-       * Raised cutout Z = 44.20..83.05 mm (rear canopy top Z = 86.0 mm) creating a clean 6.0 mm bottom
+       * Raised cutout Z = 44.20..83.05 mm (rear canopy top Z = 87.5 mm, lid split Z = 83.5 mm) creating a clean 6.0 mm bottom
          wire-bend corridor under the bottom-exit blue 4-pin screw terminal block!
        * Modeled exact rear 30x30 mm top-mounted 5 V mini fan, copper toroid & front button/knob layout!
 
@@ -41,10 +41,9 @@ STATUS — HYBRID REAL + PLACEHOLDER MOCKUP (NOT YET FOR FINAL PRINTING):
           0.2-0.5 mm thin vertical blades protruding ~3.4 mm!
 
   [STILL PLACEHOLDERS — Awaiting Remaining Batch 1 & Batch 2 Measurements]:
-    * M3 brass heat-set inserts, M3 SHCS screws, 1/4"-20 tripod hardware, main power switch
-    * SK23 all-metal iris (nominal Ø 37.0 x 7.0 mm; lever overhang & sweep angle TBD)
+    * M3 brass heat-set inserts, M3 SHCS screws, 1/4"-20 tripod hardware, main power switch, DIY contact blade stock
     * Post-cut Pentium III heatsink (~50 x 50 x 25 mm), 50 mm fan, COB->condenser bench distance
-    * Hosyond ZK-5KX (datasheet 79 x 43 x 48 mm), LM2577 boost PCB, trimmed NTC/IRLZ24N protoboard
+    * LM2577 boost PCB, trimmed soldered NTC/IRLZ24N protoboard, optional SK23 blade-plane depth check
 """
 
 from dataclasses import dataclass

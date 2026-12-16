@@ -8,7 +8,7 @@ REV 9 UPGRADES (All mating tolerances held at EXACT NOMINAL 0.00 mm until final 
        * Added 3D-printed slip-on Thumb Extension Sleeve reaching R = 44.0 mm cleanly outside Module 2 barrel!
   2. REAL Hosyond ZK-5KX (Bezel 79.1 x 42.7 x 2.3 mm, Cutout 71.45 x 38.85 mm, Depth 46.3 mm):
        * Exact 71.45 x 38.85 mm cutout in 3.2 mm rear frame wall (locks dead-on side snap-clip tooth #3!)
-       * Raised Z_center = 63.625 mm (canopy rear top Z = 86.0 mm) leaving 6.0 mm bottom wire-bend corridor
+       * Raised Z_center = 63.625 mm (canopy rear top Z = 87.5 mm, lid split Z = 83.5 mm) leaving 6.0 mm bottom wire-bend corridor
          under the bottom-exit blue 4-pin screw terminal block!
        * Modeled exact top-mounted 30x30 mm 5 V mini fan, copper toroid & front encoder/button layout!
 
@@ -27,7 +27,7 @@ UPDATED WITH VERIFIED BATCH 1 HARDWARE (2026-12-16):
        * Exact 38.5 x 22.7 x 51.6 mm profile w/ symmetric 6.1 x 6.1 mm (45°) back bevels & 5.1 mm lower belly step!
        * Exact 3-slot terminal block (+, C, -) at 5.0 mm C-to-C (+/-2.50 mm), 1.40 mm from flat belly wall
        * Thin vertical 0.35 x 2.2 x 3.4 mm (+) and (-) floor contact blades engaged inside battery slots!
-  4. Remaining Batch 1/2 items (fasteners, switch, SK23, heatsink, fan, ZK-5KX, LM2577, NTC PCB) remain placeholders.
+  4. Remaining Batch 1/2 items (fasteners, switch, heatsink, fan, LM2577, NTC PCB) remain placeholders.
 """
 
 import math
@@ -1113,7 +1113,7 @@ def build_hardware_proxies():
 
 
 def build_concept_assembly(exploded=False):
-    """Assemble Milestone 1 Rev 7 (Real Batch 1 Sizes + Remaining Placeholders)."""
+    """Assemble Milestone 1 Rev 9e (Real Batch 1 + SK23 + ZK-5KX + Remaining Placeholders)."""
     mod1a_parts = build_module_1a_outer_barrel()
     mod1b_parts = build_module_1b_sliding_tube()
     mod2_parts, cart_gobo = build_module_2_aperture_hub_and_cartridges()

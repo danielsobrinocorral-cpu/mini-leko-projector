@@ -1,6 +1,7 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
-> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our validated **Rev 6 Concept Mockup** into exact, Bambu Lab A1-printable CAD parts and test slices.  
+> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our validated **Rev 9e Concept Mockup** into exact, Bambu Lab A1-printable CAD parts and test slices.  
+> **Progress (2026-12-16):** **5 of 8 hardware groups COMPLETED & VERIFIED** (`Reflecta 90 mm`, `Ø 37.90 mm Condenser`, `NP-FZ100`, `SK23`, `ZK-5KX`). Remaining: Batch 1 Item #4 (fasteners/switch) + Batch 2 Items #6–7 (cut heatsink/fan/COB bench test, `LM2577`, soldered `NTC` PCB).  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
 ---
@@ -17,7 +18,7 @@
 
 ## BATCH 1 — Parts You Already Have at Home *(Do First)*
 
-### 1. Reflecta Agomar 90 mm f/2.8 MC Lens *(Module 1 — Permanent Mount)*
+### 1. Reflecta Agomar 90 mm f/2.8 MC Lens *(Module 1 — Permanent Mount)* ✅ COMPLETED (2026-12-16)
 
 #### 1A. Caliper Dimensions
 - **Barrel Outer Diameter (OD):** Measure at **3 spots** along the cylindrical body:
@@ -48,7 +49,7 @@ We need the real physical distance from the **rear face of the Reflecta barrel**
 
 ---
 
-### 2. Shared Condenser Lens — Ø 37.5 mm Asymmetric Biconvex *(Module 2)*
+### 2. Shared Condenser Lens — Ø 37.90 mm (Nominal 37.5 mm) Asymmetric Biconvex *(Module 2)* ✅ COMPLETED (2026-12-16)
 > **Visual How-To Diagram:** [`docs/photos/batch1/condenser_measurement_howto.png`](./photos/batch1/condenser_measurement_howto.png)
 
 #### 2A. Caliper Dimensions
@@ -64,10 +65,10 @@ We need the real physical distance from the **rear face of the Reflecta barrel**
 
 ---
 
-### 3. Sony `NP-FZ100` Battery & DIY Metal Spade Contacts *(Module 3A — Vertical Top-Drop-In Chute)*
+### 3. Sony `NP-FZ100` Battery & DIY Metal Spade Contacts *(Module 3A — Vertical Top-Drop-In Chute)* ✅ BATTERY VERIFIED (2026-12-16; DIY Blade Stock Pending)
 > **Visual How-To Diagram:** [`docs/photos/batch1/npfz100_measurement_howto.png`](./photos/batch1/npfz100_measurement_howto.png)
 
-Remember our locked Rev 6 layout: the `NP-FZ100` drops **vertically straight down from the top** (long `51.7 mm` side pointing UP, pins at the bottom, ~1/4 sticking out the top for instant grabbing).
+Remember our locked layout: the `NP-FZ100` drops **vertically straight down from the top** (long `51.6 mm` side pointing UP, pins at the bottom, ~1/4 sticking out the top for instant grabbing). **Verified polarity lock** (looking straight DOWN into the vertical chute with the **flat belly wall closest to you** & **beveled wall away**): **LEFT = `(−)`**, **RIGHT = `(+)`** (`5.0 mm` C-to-C, `1.4 mm` from flat belly). Always verify with a multimeter before powering `ZK-5KX`!
 
 - **Battery Outer Body (`Width × Thickness × Length`):** Verify your actual battery with calipers (including any molded side rib/step or label thickness so the snug drop-in chute glides cleanly without jamming!).
 - **Terminal End Face (`(+)` and `(−)` Contact Slots):**
@@ -92,7 +93,7 @@ Remember our locked Rev 6 layout: the `NP-FZ100` drops **vertically straight dow
 - **`1/4"-20` Tripod Hardware (From Your Spare Photo Hardware Box):**
   - Tell me **which part** you're using: a **`3/8"-16 to 1/4"-20` brass reducer bushing** OR a **`1/4"-20` steel hex nut** (or heat-set insert).
   - Caliper its **Outer Diameter** *(or **Across-Flats width** if hex nut)* and **Total Height/Length**.
-- **Main Power Switch (`≥ 3 A` Rocker or Toggle):**
+- **Main Power Switch (`≥ 5 A` DC recommended for `~2.9 A` empty-battery draw — Rocker or Toggle):**
   - **Type:** Rectangular snap-in rocker OR round threaded toggle.
   - **Panel Cutout Size:** Body width × height behind the bezel *(or thread OD if round toggle)*.
   - **Outer Bezel Size** (`W × H` or `OD`).
@@ -102,7 +103,7 @@ Remember our locked Rev 6 layout: the `NP-FZ100` drops **vertically straight dow
 
 ## BATCH 2 — Parts Arriving in Transit *(Measure Upon Delivery)*
 
-### 5. All-Metal `SK23` Mechanical Iris (`Ø 1.5–23 mm`) *(Module 2 — 1-Piece Print-Pause Cartridge)*
+### 5. All-Metal `SK23` Mechanical Iris (`Ø 1.52–23.51 mm`) *(Module 2 — 1-Piece Print-Pause Cartridge)* ✅ COMPLETED (2026-12-16; Optional Blade-Plane Depth Check Pending)
 > **Visual How-To Diagram:** [`docs/photos/batch2/sk23_measurement_howto.png`](./photos/batch2/sk23_measurement_howto.png) *(Arrived 2026-12-16!)*
 
 - **Exact Outer Diameter (OD):** Average of 2–3 axes (nominal `~37.0 mm`).
@@ -125,13 +126,14 @@ Remember our locked Rev 6 layout: the `NP-FZ100` drops **vertically straight dow
 - **50 mm 12 V Fan:** Exact outer square size (`~50 × 50 mm`), **thickness** (`10 mm`, `15 mm`, or `20 mm`?), **mounting hole spacing** (center-to-center), and **wire exit corner**.
 - **COB Height Above Heatsink Base:** Once bonded with thermal adhesive, measure total height from the **rear of the heatsink fins** to the **yellow COB emitter face** (or confirm `heatsink_depth + 1.7 mm + ~0.3 mm adhesive`).
 
-#### 6B. Optical Bench Test — Optimal `COB → Condenser` Distance *(5 Minutes)*
-*Do this AFTER the COB is mounted on the heatsink + fan and powered at low/medium current (`~0.10–0.20 A` on `ZK-5KX` so it isn't blinding!)*:
-1. Place the **`Ø 37.5 mm` condenser** (flatter face toward COB) right behind the **`SK23` iris** (wide open at `23 mm`, ~`1–2 mm` gap) and hold the **Reflecta 90 mm lens** ~`95–100 mm` in front of the `SK23` projecting onto a white wall `~1.0 m` away.
-2. Slowly slide the **COB** closer and farther behind the condenser (typically between `15 mm` and `45 mm`) while watching the projected circle on the wall:
+#### 6B. Optical Bench Test — Optimal `COB → Condenser` Distance & Brightness/Thermal Gate *(5 Minutes — MANDATORY BEFORE PRINTING!)*
+*Do this AFTER the COB is mounted on the heatsink + fan (and program **`ZK-5KX` `LVP = 6.3 V`** first if running on `NP-FZ100`!)*:
+1. Place the verified **`Ø 37.90 mm` condenser** (flatter face toward COB) right behind the **`SK23` iris** (wide open at `23.5 mm`, ~`1–2 mm` gap) and hold the **Reflecta 90 mm lens** ~`95–100 mm` in front of the `SK23` projecting onto a white wall `~1.0 m` away.
+2. Start at low current (`~0.15 A`) to align, then test at full **`0.35 A`** (`12.6 W`) while sliding the **COB** between **`~20 mm` and `~45 mm`** behind the condenser (`~27 mm` collimated vs. `~40–45 mm` Köhler):
    - Too close/far = dim edges, dark center, or yellow/blue color rings around the border.
    - Sweet spot = **brightest, completely even circular spot** from center to edge with clean borders!
-3. Measure from the **yellow COB emitter face** to the **rear rim (or rear center apex) of the condenser** (`D_cob_cond` in mm — tell me whether you measured to the rim or the curved apex!).
+3. **Brightness & Thermal Reality Check:** Verify whether the full-power `0.35 A` spot brightness at `0.5 m`, `1.0 m`, and `2.0 m` meets your lighting expectations, and check heatsink temperature after 5–10 min.
+4. Measure from the **yellow COB emitter face** to the **rear rim (or rear center apex) of the condenser** (`D_cob_cond` in mm — tell me whether you measured to the rim or the curved apex!).
 
 ---
 
@@ -139,11 +141,7 @@ Remember our locked Rev 6 layout: the `NP-FZ100` drops **vertically straight dow
 
 *(We will position the exact PCB card guides and Top Lid trimpot calibration holes from these numbers!)*
 
-- **Hosyond `ZK-5KX` Buck-Boost Module:** *(Arrived 2026-12-16 — Visual How-To Diagram: [`docs/photos/batch2/zk5kx_measurement_howto.png`](./photos/batch2/zk5kx_measurement_howto.png))*
-  - **Front Bezel Outer Size (`W × H`)** and **Bezel Thickness**
-  - **Snap-In Panel Cutout Required (`W × H`)** *(measure body behind bezel + snap-tab latch width)*
-  - **Total Body Depth Behind Bezel** — measure ALL THE WAY to the very back of the rear PCB, heatsink, mini fan, and **green screw-terminal block** (plus note whether the screw terminals face straight back or up/down so we leave wire bend clearance!).
-  - **Built-In Mini Fan Position:** Distance from center/edges of the rear face so our `11 mm` cooling plenum and grilles line up dead-on with its airflow!
+- **Hosyond `ZK-5KX` Buck-Boost Module:** ✅ COMPLETED (2026-12-16 — Visual How-To Diagram: [`docs/photos/batch2/zk5kx_measurement_howto.png`](./photos/batch2/zk5kx_measurement_howto.png); verified `79.1 × 42.7 × 2.3 mm` bezel, `71.45 × 38.85 mm` cutout, `46.3 mm` depth to top `30×30 mm` mini fan, **blue bottom-exit 4-pin screw terminal block**).
 - **`LM2577` Step-Up PCB:**
   - **Board Footprint (`L × W`)** and **Max Component Height** (inductor/cap/trimpot height from bottom of solder pins to tallest part).
   - **Mounting Hole Spacing** (if present) and **Trimpot Screw Position** (`X, Y` from one corner + which way the brass screw faces!).

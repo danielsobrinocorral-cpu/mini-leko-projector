@@ -1,8 +1,8 @@
 # Modular DIY Theatrical Spot Projector (Mini Leko)
 
-3D-printable (Bambu Lab A1, normal Black PETG) modular theatrical spot projector built around a **Reflecta Agomar 90 mm f/2.8 MC** lens, a permanently mounted **Ø 37.5 mm asymmetric biconvex condenser lens**, and a standardized universal rear bayonet flange supporting interchangeable rear light modules:
-- **Milestone 1 (Active): Modules 1 + 2 (`SK23` all-metal iris `1.5–23 mm` + `Ø 37.5 mm` condenser + `1/4"-20` tripod pocket) + self-contained Module 3A** (`12.4 W` LED COB + cut Pentium III Slot 1 heatsink + 50 mm 12 V NTC/IRLZ24N regulated fan + on-board `ZK-5KX`, `LM2577`, switch, and integrated slide-in Sony `NP-FZ100` battery slot)
-- **Milestone 2 (Expansion — Deferred until COB works): Module 3B** (Godox iT32 flash via the universal rear bayonet flange)
+3D-printable (Bambu Lab A1, normal Black PETG) modular theatrical spot projector built around a **Reflecta Agomar 90 mm f/2.8 MC** lens, a permanently mounted **Ø 37.90 mm asymmetric biconvex condenser lens**, and a standardized universal rear flange supporting interchangeable rear light modules:
+- **Milestone 1 (Active): Modules 1 + 2 (flush circular drop-in `SK23` all-metal iris `1.52–23.51 mm` & 3D-printed gobo cartridge bay + `Ø 37.90 mm` condenser + sculpted `1/4"-20` tripod hill) + self-contained Module 3A** (`12.4 W` LED COB + cut Pentium III Slot 1 heatsink + 50 mm 12 V NTC/IRLZ24N regulated fan + bolt-on safety shroud + Open-Top Dorsal Tray/Lid with `ZK-5KX`, `LM2577`, switch, and vertical top-drop-in Sony `NP-FZ100` battery chute)
+- **Milestone 2 (Expansion — Deferred until COB works): Module 3B** (Godox iT32 flash via the universal rear flange)
 
 CAD solids are generated parametrically using Google's Antigravity **CAD and Simulation (`cad`)** plugin (`Build123d` / `CadQuery` on OpenCASCADE), exported as clean **`.step`** files (for optional manual fixes in **Solid Edge**) and **`.stl` / `.3mf`** meshes for 3D printing on the Bambu Lab A1. **Design for Assembly (DFA / real-world buildability, wiring, soldering & serviceability) is enforced as strictly co-equal with 3D printability (DFM).**
 
