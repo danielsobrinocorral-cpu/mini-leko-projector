@@ -30,6 +30,8 @@
 - **Rear Glass Protrusion / Recess:** Check whether the rear glass sits recessed inside the barrel (safe) or sticks out past the rear metal/plastic rim (tell me the recess depth in mm so our internal shoulder never touches glass!).
 
 #### 1B. Optical Bench Test — Exact Focal-Plane Offsets *(5 Minutes, Ruler + White Card)*
+> **Visual Diagram:** [`docs/photos/batch1/reflecta_focus_test_howto.png`](./photos/batch1/reflecta_focus_test_howto.png) *(Completed — verified readings logged in [`MEASUREMENTS.md`](./MEASUREMENTS.md))*
+
 We need the real physical distance from the **rear face of the Reflecta barrel** to a razor-sharp focused image (this sets the exact length of Module 1 and our sliding focus stroke!).
 
 - **Test 1 — Infinity (`∞`) Reference:**
@@ -47,6 +49,7 @@ We need the real physical distance from the **rear face of the Reflecta barrel**
 ---
 
 ### 2. Shared Condenser Lens — Ø 37.5 mm Asymmetric Biconvex *(Module 2)*
+> **Visual How-To Diagram:** [`docs/photos/batch1/condenser_measurement_howto.png`](./photos/batch1/condenser_measurement_howto.png)
 
 #### 2A. Caliper Dimensions
 - **Exact Outer Diameter (OD):** Average of 2–3 axes around the rim.
@@ -62,6 +65,7 @@ We need the real physical distance from the **rear face of the Reflecta barrel**
 ---
 
 ### 3. Sony `NP-FZ100` Battery & DIY Metal Spade Contacts *(Module 3A — Vertical Top-Drop-In Chute)*
+> **Visual How-To Diagram:** [`docs/photos/batch1/npfz100_measurement_howto.png`](./photos/batch1/npfz100_measurement_howto.png)
 
 Remember our locked Rev 6 layout: the `NP-FZ100` drops **vertically straight down from the top** (long `51.7 mm` side pointing UP, pins at the bottom, ~1/4 sticking out the top for instant grabbing).
 
