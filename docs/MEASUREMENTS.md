@@ -26,16 +26,18 @@
 
 ---
 
-## 2. Shared Condenser Lens — Ø 37.5 mm Asymmetric Biconvex (Module 2) *(Unblocked Now — Batch 1)*
+## 2. Shared Condenser Lens — Ø 37.9 mm (Nominal 37.5 mm) Asymmetric Biconvex (Module 2) *(Batch 1 — Caliper Verified 2026-12-16; Side Photo Pending)*
+
+> **Reference guide:** [`condenser_measurement_howto.png`](./photos/batch1/condenser_measurement_howto.png) *(Side-profile photo still pending upload for exact flatter vs. steeper dome sag split)*
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Exact outer diameter (OD) | `TBD` | Caliper across 2–3 axes |
-| Edge thickness | `TBD` | Caliper at rim |
-| Center thickness | `TBD` | Caliper / depth gauge at apex |
-| Empirical focal length (`f`) | `TBD` | Focus distant window/lamp onto white wall/card; measure lens center to card |
-| Orientation verified | `TBD` | Flatter side toward light source, more curved side toward aperture/iris (verify on bench) |
-| Condenser-to-iris axial offset | `TBD` | Empirical spacing behind `SK23` blade plane (keep minimal, target `< 2–3 mm`) |
+| Exact outer diameter (OD) | **`37.9 mm`** *(everywhere around rim)* | Caliper verified `37.9 mm` across all axes (`+0.4 mm` larger than nominal `37.5 mm` listing — critical catch before test slice!) |
+| Edge thickness | **`~1.0 mm`** *(knife/thin rim — no wide flat band)* | Too thin for a sharp square step; Module 2 seat & retaining ring MUST use a gentle **beveled/chamfered circular lip** cradling the glass perimeter safely |
+| Center thickness | **`13.0 mm`** | Caliper apex-to-apex (`12.0 mm` total dome sag across `Ø 37.9 mm`!) |
+| Empirical focal length (`f`) | **`~23–28 mm` BFL** *(sun-to-card; thick-lens $f_{\text{EFL}} \approx 31$–$34\text{ mm}$)* | Direct sun was too bright to pinpoint exact sharp edge; matches thick-lens physics (`12 mm` total sag → high-NA `~f/0.85` condenser!). Optional 30-second re-check against a dim overcast window/ceiling light if desired; final COB spacing gets bench-tuned in Batch 2 |
+| Orientation verified | `Pending side photo` | Flatter face rearward (toward COB), steeper face forward (toward `SK23` iris); upload side-profile photo so we extract exact front vs. rear dome sag to clear `SK23` blades |
+| Condenser-to-iris axial offset | `TBD` | Keep minimal (`< 2–3 mm` clear of `SK23` blade plane once steeper dome sag + `SK23` body offset are verified) |
 
 ---
 
@@ -56,9 +58,9 @@
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
 | Electronics housing plan | `Self-contained on Module 3A (ZK-5KX + LM2577 + NTC fan PCB + switch + 3D-printed NP-FZ100 slot; no 12V PD port; fin exits & fan intake 100% clear)` | Offset side saddle/frame around closed heatsink sides; air-gapped corner heatsink ribs (`1.5–2.0 mm` gap) + chevron light-trap vents |
-| Sony `NP-FZ100` battery body (`W × Thickness × L`) & guide-rail step | `TBD` | *(Unblocked Now — Batch 1)* Caliper outer width, thickness, length, and any side rail/lip |
-| Sony `NP-FZ100` `(+)` and `(−)` terminal slot offsets, width & depth | `TBD` | *(Unblocked Now — Batch 1)* Measure slot centerline offset from battery edge, slot width, and depth to metal contacts |
-| DIY metal spade / contact blade (`W × Thickness`) | `TBD` | *(Unblocked Now — Batch 1)* Measure terminal spades/brass strips used inside printed slot |
+| Sony/Neewer `NP-FZ100` battery body (`W × T × L`) & contour | **`38.5 × 22.7 × 51.6 mm`** *(VERIFIED 2026-12-16)* | Caliper `L = 51.6 mm` + 4 ortho ruler photos ([`end`](./photos/batch1/npfz100_end_pins_ortho_ruler.jpg), [`side`](./photos/batch1/npfz100_side_profile_ortho_ruler.jpg), [`belly`](./photos/batch1/npfz100_belly_face_ortho_ruler.jpg), [`charger`](./photos/batch1/npfz100_charger_pins_ortho_ruler.jpg)): `SIDE` ruler `L = 51.58 mm`, `T = 22.61–22.73 mm` (`22.7 mm`), `W = 38.50 ± 0.10 mm`. Cross-section: flat top **`24.8 mm`** with symmetric **`6.1 × 6.1 mm` (`45°`)** upper back bevels, vertical sides `11.4 mm`, lower step **`5.1 mm`** above flat belly stepping inward **`4.2 mm`** per side to **`30.1 mm`** narrow belly (`~30.8 mm` over guide nubs) → chute contour is **100% reverse-polarity-proof**! |
+| Sony/Neewer `NP-FZ100` `(+)` and `(−)` terminal slots & polarity | **`5.0 mm` C-to-C (`±2.50 mm` from center); `1.05 mm` slot W; `2.3 mm` contact depth; `1.4 mm` above belly** *(VERIFIED 2026-12-16)* | 3 active gold forks (`+`, `C`, `-`) at `2.50 mm` pitch dead-centered on battery width (`C = 0.0 mm`, `(+)` & `(-)` at `±2.50 mm`). Slot width **`1.05 mm`**, total slot depth along `L` **`4.9 mm`**, gold fork center **`2.3 mm`** deep from end face, vertical fork band **`0.8–2.0 mm`** above flat belly (center **`1.4 mm`**, pocket roof **`3.5 mm`**). **Polarity lock:** looking straight DOWN into vertical top-drop-in chute with **flat belly wall closest to you** & **beveled wall away**: **LEFT = `(−)`**, **RIGHT = `(+)`** |
+| DIY contact blades (`Thickness × Width × Protrusion`) | **Target: `0.2–0.5 mm` thick × `~2.2 mm` wide × `~3.4 mm` tall** *(charger ref verified; DIY stock `TBD`)* | Commercial Neewer charger uses **`~0.2 mm` thick** thin blades protruding **`~3.4 mm`** (`2.8 mm` exposed metal) straight into the `1.05 mm` slots. Standard `0.8 mm` auto spade tabs are too thick/wide unless trimmed — use thin `0.2–0.5 mm` brass/copper/nickel strips, bent brass sheet, or salvaged spring blades! |
 | Main power switch (`≥ 3 A`) panel cutout (`W × H` or thread `Ø`) & rear depth | `TBD` | *(Unblocked Now — Batch 1)* Rocker/toggle body cutout + terminal clearance behind panel |
 | Cut heatsink aluminum block (`W × L × H`) | `TBD` | *(On arrival)* Measure after cutting wings flush to `~50 × 50 mm` |
 | Total heatsink height with 50 mm fan mounted | `TBD` | *(On arrival)* Including fan screw heads / wire exit |
