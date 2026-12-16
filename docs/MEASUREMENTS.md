@@ -7,17 +7,21 @@
 
 ---
 
-## 1. Reflecta Agomar 90 mm f/2.8 MC (Module 1) *(Unblocked Now — Batch 1)*
+## 1. Reflecta Agomar 90 mm f/2.8 MC (Module 1) *(Batch 1 — Caliper Verified 2026-12-16; Optical Re-Check Pending)*
+
+> **Reference photos:** [`reflecta_90mm_side_ortho_ruler.jpg`](./photos/batch1/reflecta_90mm_side_ortho_ruler.jpg), [`reflecta_90mm_front_ortho_ruler.jpg`](./photos/batch1/reflecta_90mm_front_ortho_ruler.jpg), [`reflecta_90mm_rear_oblique_grooves.jpg`](./photos/batch1/reflecta_90mm_rear_oblique_grooves.jpg), [`reflecta_90mm_bench_setup_2m_wide.jpg`](./photos/batch1/reflecta_90mm_bench_setup_2m_wide.jpg), [`reflecta_90mm_bench_setup_closeup_flipped_note.jpg`](./photos/batch1/reflecta_90mm_bench_setup_closeup_flipped_note.jpg)
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Barrel outer diameter (OD) | `TBD` | Caliper at front, middle, rear (check for taper/ribs) |
-| Barrel total length | `TBD` | End-to-end barrel length |
-| Barrel retaining/guide features | `TBD` | Grooves, helicoid ribs, flange lip if any |
-| Empirical flange-to-focal-plane distance at ∞ | `TBD` | Focus distant window/object (~∞) on white card; measure rear barrel face to card |
-| Empirical distance at ~2.0 m throw | `TBD` | Focus lamp/target at ~2.0 m onto white card; measure rear barrel face to card |
-| Empirical distance at ~0.35–0.50 m throw | `TBD` | Focus lamp/target at ~35–50 cm onto white card; measure rear barrel face to card |
-| Derived sliding focus travel required | `TBD` | Computed from real readings + `±5–10 mm` soft-halo defocus margin |
+| Barrel outer diameter (OD) | **`42.2–42.3 mm`** *(nominal `42.25 mm`)* | Smooth `Ø 42.25 mm` rear cylinder (~`67.5 mm` long) with recessed helical focusing grooves (not raised ribs) |
+| Front knurled rim (OD × length) | **`Ø 62.0 mm × 15.5 mm`** | Large factory knurled front head (+ `~1.5–2 mm` stepped collar underneath); serves as natural front push-pull grip |
+| Barrel total length | **`~83.0 mm`** | End-to-end (rear barrel rim to front rim; confirmed against side ortho ruler accounting for ~3–4 mm clear ruler bottom margin) |
+| Barrel retaining/guide features | **Recessed helical focusing grooves (`~19.2 mm` pitch)** | Two recessed spiral tracks on lower `~30 mm` of `Ø 42.25 mm` barrel — slides cleanly into smooth bore and allows hidden axial lock/pin or light adhesive |
+| Rear glass recess depth | **`~27.7 mm`** | Rear optical element recessed ~27.7 mm inside narrow rear barrel rim (generous safe clearance for Module 1B rear seating shoulder) |
+| Empirical flange-to-focal-plane distance at ∞ | `TBD — Re-check right-way-around` | *(Provisional 2026-12-16 reading `~30 mm` — confirm big `Ø 62 mm` front aimed at sun/window, narrow `Ø 42.2 mm` rear aimed at white card)* |
+| Empirical distance at ~2.0 m throw | `TBD — Re-check right-way-around` | *(Provisional `~40 mm` was taken with lens flipped backwards & tape `0 cm` at card; re-measure with big `Ø 62 mm` front facing lamp at `2.0 m` from front rim → measure narrow rear rim to card)* |
+| Empirical distance at ~0.35–0.50 m throw | `TBD — Re-check right-way-around` | *(Provisional `~60 mm @ 50 cm`, `~85 mm @ 35 cm` affected by flipped lens + card-referenced tape; re-measure `50 cm` & `35 cm` from lamp to big `Ø 62 mm` front rim → narrow rear rim to card)* |
+| Derived sliding focus travel required | `TBD` | Computed once right-way-around optical readings are confirmed (+ `±5–10 mm` soft-halo defocus margin) |
 
 ---
 
