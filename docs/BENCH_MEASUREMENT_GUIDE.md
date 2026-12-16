@@ -1,6 +1,6 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
-> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our validated **Rev 9e Concept Mockup** into exact, Bambu Lab A1-printable CAD parts and test slices.  
+> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our validated **Rev 10 Concept Mockup** into exact, Bambu Lab A1-printable CAD parts and test slices.  
 > **Progress (2026-12-16):** **5 of 8 hardware groups COMPLETED & VERIFIED** (`Reflecta 90 mm`, `Ø 37.90 mm Condenser`, `NP-FZ100`, `SK23`, `ZK-5KX`). Remaining: Batch 1 Item #4 (fasteners/switch) + Batch 2 Items #6–7 (cut heatsink/fan/COB bench test, `LM2577`, soldered `NTC` PCB).  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
@@ -93,7 +93,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 - **`1/4"-20` Tripod Hardware (From Your Spare Photo Hardware Box):**
   - Tell me **which part** you're using: a **`3/8"-16 to 1/4"-20` brass reducer bushing** OR a **`1/4"-20` steel hex nut** (or heat-set insert).
   - Caliper its **Outer Diameter** *(or **Across-Flats width** if hex nut)* and **Total Height/Length**.
-- **Main Power Switch (`≥ 5 A` DC recommended for `~2.9 A` empty-battery draw — Rocker or Toggle):**
+- **Main Power Switch (`5 A` confirmed owned — Rocker or Toggle):**
   - **Type:** Rectangular snap-in rocker OR round threaded toggle.
   - **Panel Cutout Size:** Body width × height behind the bezel *(or thread OD if round toggle)*.
   - **Outer Bezel Size** (`W × H` or `OD`).
@@ -127,7 +127,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 - **COB Height Above Heatsink Base:** Once bonded with thermal adhesive, measure total height from the **rear of the heatsink fins** to the **yellow COB emitter face** (or confirm `heatsink_depth + 1.7 mm + ~0.3 mm adhesive`).
 
 #### 6B. Optical Bench Test — Optimal `COB → Condenser` Distance & Brightness/Thermal Gate *(5 Minutes — MANDATORY BEFORE PRINTING!)*
-*Do this AFTER the COB is mounted on the heatsink + fan (and program **`ZK-5KX` `LVP = 6.3 V`** first if running on `NP-FZ100`!)*:
+*Do this AFTER the COB is mounted on the heatsink + fan (and program **`ZK-5KX` `LVP = 6.6 V`** first if running on `NP-FZ100`!)*:
 1. Place the verified **`Ø 37.90 mm` condenser** (flatter face toward COB) right behind the **`SK23` iris** (wide open at `23.5 mm`, ~`1–2 mm` gap) and hold the **Reflecta 90 mm lens** ~`95–100 mm` in front of the `SK23` projecting onto a white wall `~1.0 m` away.
 2. Start at low current (`~0.15 A`) to align, then test at full **`0.35 A`** (`12.6 W`) while sliding the **COB** between **`~20 mm` and `~45 mm`** behind the condenser (`~27 mm` collimated vs. `~40–45 mm` Köhler):
    - Too close/far = dim edges, dark center, or yellow/blue color rings around the border.

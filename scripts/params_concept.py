@@ -1,49 +1,24 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 9 — REAL SK23 85.3° SWEEP + REAL ZK-5KX 71.45x38.85x46.3 mm)
+CONCEPT MOCKUP PARAMETERS (Rev 10 — CINEMA PL BREECH-LOCK RING + FULL AUDIT FIXES!)
 Milestone 1 Mini Leko Projector
 
 TOLERANCE POLICY (LOCKED PER USER):
   - All mating clearances stay at EXACT NOMINAL (0.00 mm) until final/Phase 4 test-slice stage!
 
-REV 9 UPGRADES (Batch 2 Verified 2026-12-16):
-  1. REAL SK23 Metal Iris (Ø 37.05 x 7.0 mm, removable Ø 2.28 mm pin w/ 7.84 mm overhang, 85.3° sweep):
-       * Expanded Cartridge A curved face (Z = +/-28.0 mm) to house a true 88° (-44°..+44°) radial arc
-         lever slot while staying 100% flush circular (R = 34.0 mm) & zero interference with tripod pad!
-       * Added sleek 3D-printed slip-on Thumb Extension Sleeve reaching R = 44.0 mm outside Module 2!
-  2. REAL Hosyond ZK-5KX (Bezel 79.1 x 42.7 x 2.3 mm; Cutout 71.45 x 38.85 mm; Depth 46.3 mm):
-       * Corrected rear cutout to real 71.45 x 38.85 mm (3.5 mm narrower than generic datasheet -> stronger
-         7.0 mm side pillars!) with 3.2 mm rear frame wall locking dead-on side snap-clip tooth #3 (3.31 mm)!
-       * Raised cutout Z = 44.20..83.05 mm (rear canopy top Z = 87.5 mm, lid split Z = 83.5 mm) creating a clean 6.0 mm bottom
-         wire-bend corridor under the bottom-exit blue 4-pin screw terminal block!
-       * Modeled exact rear 30x30 mm top-mounted 5 V mini fan, copper toroid & front button/knob layout!
-
-STATUS — HYBRID REAL + PLACEHOLDER MOCKUP (NOT YET FOR FINAL PRINTING):
-  [VERIFIED REAL HARDWARE — Batch 1 Measured 2026-12-16]:
-    * Reflecta Agomar 90 mm f/2.8 MC:
-        - Rear cylindrical barrel: Ø 42.25 mm x 67.5 mm (recessed ~19.2 mm-pitch helical grooves)
-        - Giant factory knurled front head: Ø 62.0 mm x 15.5 mm (total length 83.0 mm; natural push-pull grip!)
-        - Rear glass recessed 27.7 mm inside narrow rear rim
-        - Optical focus verified (right-way-around): 2.0 m = 40 mm, 50 cm = 55 mm, 35 cm = 60 mm
-          -> Locked 42.0 mm sliding focus stroke (30.0 to 72.0 mm rear-rim-to-SK23; posed at 48.0 mm mid-focus!)
-    * Shared Asymmetric Biconvex Condenser (Caliper + 62.93 px/mm Circle-Fit):
-        - Exact OD: Ø 37.90 mm (+0.4 mm over nominal 37.5 mm!)
-        - Center thickness: 13.01 mm (caliper 13.00 mm!)
-        - Equatorial frosted rim: 0.91 mm (requires beveled circular cradle lips, no sharp step!)
-        - Flatter rear dome (toward COB): sag = 4.77 mm, R_flat = 40.1 mm
-        - Steeper front dome (toward SK23): sag = 7.33 mm, R_steep = 28.1 mm
-        - Thick-lens EFL = 33.8 mm, BFL = 28.3 mm (matches 23-28 mm sun-to-card!)
-    * Neewer/Sony NP-FZ100 Battery + Terminal Contacts (Caliper + 4 De-Rotated Ortho Photos):
-        - Exact outer body: 38.5 x 22.7 x 51.6 mm (vertical top-drop-in; ~1/4 proud to grab!)
-        - Exact reverse-polarity-proof cross-section: 24.8 mm flat back w/ symmetric 6.1 x 6.1 mm (45°) bevels,
-          5.1 mm lower step to 30.1 mm narrow belly!
-        - Terminal contacts: 3 centered gold forks (+, C, -) at exact 5.0 mm C-to-C (+/-2.50 mm, 2.50 mm pitch),
-          1.05 mm slot width, 4.9 mm slot depth, 2.3 mm fork depth, 1.4 mm above flat belly;
-          0.2-0.5 mm thin vertical blades protruding ~3.4 mm!
-
-  [STILL PLACEHOLDERS — Awaiting Remaining Batch 1 & Batch 2 Measurements]:
-    * M3 brass heat-set inserts, M3 SHCS screws, 1/4"-20 tripod hardware, main power switch, DIY contact blade stock
-    * Post-cut Pentium III heatsink (~50 x 50 x 25 mm), 50 mm fan, COB->condenser bench distance
-    * LM2577 boost PCB, trimmed soldered NTC/IRLZ24N protoboard, optional SK23 blade-plane depth check
+REV 10 MECHANICAL AUDIT FIXES (2026-12-16):
+  1. Cinema PL / Canon FD-Style Captive Rotating Breech-Lock Ring on Module 2 (X = -36.0..-25.0, Ø 77 mm):
+       * 0° twist on Module 3A (and future Module 3B Godox iT32)! Slide straight onto keyed concentric spigot,
+         twist ONLY the slim knurled PL ring 45° (+ captive M3 lock knob) -> ZERO Canopy/SK23/Tripod collision!
+       * Sculpted tripod hill shifted cleanly ahead of PL ring (X = -24.5..-6.5 mm, centered at X = -16.2 mm).
+  2. Condenser Retainer Safe Bolt Circle (R = 23.2 mm, OD = Ø 51.0 mm):
+       * Expanded from R = 21.2 mm (-0.05 mm wall blowout!) to R = 23.2 mm (+1.95 mm solid PETG wall around
+         Ø 37.90 mm glass bore!) and cut 3 matching M3 brass-insert pilot holes straight into Module 2!
+  3. Module 1A <-> 1B Full 42.0 mm Stroke Clearance Fix (30.0..72.0 mm):
+       * Extended Mod 1B r = 27.0 mm bearing land & keyway forward to X = 104.0 mm (16/16 mm full clamp grip
+         & +10 mm key clearance at full-IN!) and trimmed Mod 1B rear start to X = 33.5 mm (+0.5 mm clear of Mod 2!).
+  4. Module 3A DFA & Cooling Fixes:
+       * Added 4x M3 tray-to-cage bolt-down clearance bores & brass insert pockets at Z = 35.0 mm!
+       * Relocated ZK-5KX bottom cooling vents to unblocked open-air tunnel zone (X = -68..-52 mm)!
 """
 
 from dataclasses import dataclass
@@ -108,19 +83,21 @@ class ConceptParams:
     mod2_front_spigot_od_mm: float = 58.0
     mod2_front_spigot_len_mm: float = 5.0
 
-    # 1/4"-20 sculpted cinema tripod hill ONLY (no Arca-Swiss rail; shifted 5 mm back clear of cartridge pinch tab!)
+    # 1/4"-20 sculpted cinema tripod hill ONLY (strictly ahead of PL ring X=-25.0 & behind cartridge X=-6.5!)
     tripod_pad_width_y_mm: float = 30.0
-    tripod_pad_len_x_mm: float = 44.0
-    tripod_pad_x_center_mm: float = -20.0  # Screw centered at X = -20.0 (completely clear of X = 0 cartridge!)
+    tripod_pad_len_x_mm: float = 18.0
+    tripod_pad_x_center_mm: float = -16.2  # Screw centered at X=-16.2 (clear of both X=0 cartridge & PL ring!)
     tripod_pad_z_bottom_mm: float = -42.0
     tripod_bushing_od_mm: float = 9.5
     tripod_bushing_len_mm: float = 10.0
     tripod_bore_dia_mm: float = 6.35
 
-    flange_od_mm: float = 76.0
+    flange_od_mm: float = 77.0             # Cinema PL Breech-Lock Ring OD (R=38.5 -> +1.0 mm clear of R=39.5 canopy!)
     flange_spigot_dia_mm: float = 52.0
     flange_spigot_depth_mm: float = 4.0
     flange_bayonet_x_rear_mm: float = -36.0
+    condenser_retainer_od_mm: float = 51.2     # R=25.6 -> bolt circle R=23.2 (+1.95 mm solid PETG wall to glass!)
+    condenser_retainer_bolt_r_mm: float = 23.2
 
     # ------------------------------------------------------------------
     # Module 1: [VERIFIED REAL] Reflecta Agomar 90 mm + 42 mm Push-Pull Focus Tube
@@ -141,8 +118,9 @@ class ConceptParams:
     mod1a_bore_mm: float = 54.0
     mod1a_clamp_len_mm: float = 16.0      # Clamp spans X = 66.0 .. 82.0 mm
 
-    mod1b_x_rear_mm: float = 32.0         # Full -18 mm inward focus reaches X=14.0 (clears Mod1A rear!)
+    mod1b_x_rear_mm: float = 33.5         # Full -18 mm inward focus reaches X=15.5 (+0.5 mm clear of Mod2 spigot X=15!)
     mod1b_x_front_mm: float = 115.5       # Seats flush against back of factory Ø 62.0 mm knurled front head!
+    mod1b_land_x_end_mm: float = 104.0    # Full r=27 land & keyway to X=104 -> 16/16 mm clamp grip & +10 mm key clear!
     mod1b_bore_mm: float = 42.25
     mod1b_key_width_mm: float = 5.0
     mod1b_key_depth_mm: float = 2.0
