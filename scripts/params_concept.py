@@ -109,10 +109,10 @@ class ConceptParams:
     mod2_front_spigot_od_mm: float = 58.0
     mod2_front_spigot_len_mm: float = 5.0
 
-    # 1/4"-20 tripod base pad ONLY (no Arca-Swiss rail; hardware type PLACEHOLDER)
-    tripod_pad_width_y_mm: float = 44.0
-    tripod_pad_len_x_mm: float = 42.0
-    tripod_pad_x_center_mm: float = -15.0  # X = -36.0 .. +6.0
+    # 1/4"-20 sculpted cinema tripod hill ONLY (no Arca-Swiss rail; shifted 5 mm back clear of cartridge pinch tab!)
+    tripod_pad_width_y_mm: float = 30.0
+    tripod_pad_len_x_mm: float = 44.0
+    tripod_pad_x_center_mm: float = -20.0  # Screw centered at X = -20.0 (completely clear of X = 0 cartridge!)
     tripod_pad_z_bottom_mm: float = -42.0
     tripod_bushing_od_mm: float = 9.5
     tripod_bushing_len_mm: float = 10.0

@@ -285,23 +285,25 @@ def _build_flush_circular_cartridge(with_lever_slot=False):
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_hub, height=16.0, mode=Mode.INTERSECT)
 
-        # TOP & BOTTOM PINCH-AND-PULL COMPLIANT RELEASE ARMS:
-        # Root anchored at Y = -3.5 -> Detent bump at Y = +8.0 -> Tactile pinch tip at Y = +17..+22 (proud 1.4 mm)!
+        # TOP & BOTTOM ERGONOMIC PINCH-AND-PULL COMPLIANT RELEASE ARMS:
+        # Root at Y = -3.5 -> Detent bump at Y = +8.0 -> Long reachable finger pinch pads out to Y = +35.0 mm!
+        # (3.0x lever advantage + 14 mm open finger clearance around both ridged pads!)
         for sign_z in (1.0, -1.0):
             # Rounded +0.75 mm click-detent bump mid-span along labyrinth crest (Y = +8.0)
             with Locations(Pos(0.0, 8.0, sign_z * (z_lab - 0.75)) * Rot(0, 90, 0)):
                 Cylinder(radius=1.50, height=4.0)
-            # Ergonomic tactile pinch-grip pad extending cleanly to the outer +Y tip of the flex arm!
-            # (Sticks 1.4 mm proud at R ~ 35.4 mm with grip ridges so thumb + index finger pinch-and-pull effortlessly!)
-            with Locations(Pos(0.0, 17.5, sign_z * 28.6)):
-                Box(2 * xh, 7.0, 3.6)
-            for gy in (15.5, 17.5, 19.5):
+            # Extended cantilever arm bridge running straight out to reachable finger zone (Y = +13.0 .. +35.0 mm)
+            with Locations(Pos(0.0, 24.0, sign_z * 28.0)):
+                Box(2 * xh, 22.0, 2.8)
+            # Ergonomic flared finger-pinch pad at outer end (Y = +25.0 .. +35.5 mm) w/ 4 crisp tactile grip ridges!
+            with Locations(Pos(0.0, 30.25, sign_z * 28.6)):
+                Box(2 * xh, 10.5, 3.6)
+            for gy in (26.5, 29.0, 31.5, 34.0):
                 with Locations(Pos(0.0, gy, sign_z * 30.6)):
-                    Box(2 * xh - 1.2, 0.9, 0.8)
-            # Open-ended cantilever flex-relief slot (Y = -3.5 all the way out to Y = +26.0!)
-            # Completely frees the 24 mm release arm from the cartridge body above/below the 88° SK23 arc!
-            with Locations(Pos(0.0, 11.25, sign_z * 26.0)):
-                Box(2 * xh + 1.0, 29.5, 1.3, mode=Mode.SUBTRACT)
+                    Box(2 * xh - 1.2, 1.0, 0.8)
+            # Open-ended cantilever flex-relief slot (Y = -3.5 all the way out past R = 34 barrel!)
+            with Locations(Pos(0.0, 12.0, sign_z * 26.0)):
+                Box(2 * xh + 1.0, 31.0, 1.3, mode=Mode.SUBTRACT)
 
         if with_lever_slot:
             # True 88.0° (-44° .. +44° around +Y) radial arc slot clearing REAL 85.3° SK23 sweep!
@@ -370,11 +372,31 @@ def build_module_2_aperture_hub_and_cartridges():
     with BuildPart() as bp:
         bp.part = hub_core
 
-        pad_z_top = -31.2  # Clears expanded Z = +/-29.6 mm SK23 labyrinth + 0.75 mm click-detent dimple!
-        pad_h = pad_z_top - P.tripod_pad_z_bottom_mm
-        pad_z_mid = (pad_z_top + P.tripod_pad_z_bottom_mm) / 2.0
-        with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, pad_z_mid)):
-            Box(P.tripod_pad_len_x_mm, P.tripod_pad_width_y_mm, pad_h)
+        # Sleek sculpted cinema tripod "hill" (replaces blocky brick; shifts 1/4"-20 back to X = -20.0
+        # so bottom cartridge pinch-release arm at X = 0 has 100% open finger access & clean aesthetic flow!)
+        with BuildPart(mode=Mode.PRIVATE) as hill_bp:
+            # Smooth XZ hill profile: merges solidly into R=34/38 barrel behind cartridge (-36..-6.5 @ Z=-30.0)
+            # and sweeps smoothly forward (+4.0, -33.6) down to flat landing pad (-31..-9 @ Z=-42.0)!
+            with BuildSketch(Plane.XZ):
+                with BuildLine():
+                    hill_pts = [
+                        (-36.0, -30.0),
+                        (-6.5, -30.0),
+                        (-6.5, -31.8),
+                        (4.0, -33.4),
+                        (-9.0, P.tripod_pad_z_bottom_mm),    # sleek front cinema ramp hill!
+                        (-31.0, P.tripod_pad_z_bottom_mm),   # 22 mm flat anti-twist landing pad around X=-20
+                        (-36.0, -37.0),                      # crisp rear taper into bayonet flange
+                    ]
+                    for i in range(len(hill_pts)):
+                        Line(hill_pts[i], hill_pts[(i + 1) % len(hill_pts)])
+                make_face()
+            extrude(amount=14.0, both=True)  # Y = -14.0 .. +14.0 (28 mm wide; 100% flush merge into R=34!)
+            # Side 32° tapered bevels (aesthetic sculpted cinema foot, 100% support-free on A1!)
+            for sign_y in (1.0, -1.0):
+                with Locations(Pos(-18.0, sign_y * 16.5, -40.5) * Rot(sign_y * 32.0, 0, 0)):
+                    Box(48.0, 8.0, 14.0, mode=Mode.SUBTRACT)
+        bp.part = bp.part + hill_bp.part
 
         with Locations(Pos(-31.5, -(r_flange + 2.5), 0.0)):
             Box(9.0, 12.0, 12.0)
@@ -409,9 +431,9 @@ def build_module_2_aperture_hub_and_cartridges():
             # Receiving dimple for +0.75 mm detent bump at Y = +8.0
             with Locations(Pos(0.0, 8.0, sign_z * (zh + step - 0.75)) * Rot(0, 90, 0)):
                 Cylinder(radius=1.50, height=4.0, mode=Mode.SUBTRACT)
-            # Open pinch-release finger pockets clearing the tactile outer grip tips (Y = +13.5..+36.0, Z = +/-26.5..35.0)
-            with Locations(Pos(0.0, 24.75, sign_z * 30.8)):
-                Box(2 * xh, 22.5, 8.6, mode=Mode.SUBTRACT)
+            # Open pinch-release finger pockets clearing the extended arm & grip pad (Y = +12.5..+36.0, Z = +/-26.5..35.1)
+            with Locations(Pos(0.0, 24.25, sign_z * 30.8)):
+                Box(2 * xh, 23.5, 8.6, mode=Mode.SUBTRACT)
 
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, P.tripod_pad_z_bottom_mm + P.tripod_bushing_len_mm / 2.0)):
             Cylinder(radius=P.tripod_bushing_od_mm / 2.0, height=P.tripod_bushing_len_mm + 0.1, mode=Mode.SUBTRACT)
