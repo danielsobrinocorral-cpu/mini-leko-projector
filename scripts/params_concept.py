@@ -1,22 +1,21 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 8 — ZERO-RATTLE CONDENSER, MELT-IN PIN SLOTS & COB/NTC WIRE CHASE)
+CONCEPT MOCKUP PARAMETERS (Rev 9 — REAL SK23 85.3° SWEEP + REAL ZK-5KX 71.45x38.85x46.3 mm)
 Milestone 1 Mini Leko Projector
 
 TOLERANCE POLICY (LOCKED PER USER):
-  - All mating clearances in Rev 8 stay at EXACT NOMINAL (0.00 mm) while Batch 1/2 measurements
-    are being finalized; all Bambu Lab A1 Black PETG tolerance knobs are parameterized below as
-    `tol_* = 0.0` so we flip them on cleanly at the end / Phase 4 test-slice stage!
+  - All mating clearances stay at EXACT NOMINAL (0.00 mm) until final/Phase 4 test-slice stage!
 
-REV 8 UPGRADES:
-  1. Zero-Rattle Condenser Retaining Ring: 0.80 mm axial clamp-takeup gap on outer M3 bolt flange
-     so 3x M3 screws ALWAYS pull the beveled rear lip tight onto the glass dome (never bottoms out
-     plastic-on-plastic!) + dual conical bevels self-center the 0.91 mm rim without radial pinch.
-  2. Exact-Size Heat-Set / Melt-In NP-FZ100 Blade Slots: narrow precision vertical locator slits
-     (exact blade thickness) so thin brass/copper blades can be heated and melted firmly into PETG
-     with zero wiggle or stray-pin risk on batteries.
-  3. Zero-Light-Loss COB + NTC Top-Baseplate Wire Chase: recessed top-center (+Z) groove at the
-     heatsink front baseplate (outside the Ø 34.8 mm optical cone!) routing BOTH COB leads AND
-     NTC 10 kΩ thermistor leads straight up the hollow chimney into the sealed Dorsal Tray.
+REV 9 UPGRADES (Batch 2 Verified 2026-12-16):
+  1. REAL SK23 Metal Iris (Ø 37.05 x 7.0 mm, removable Ø 2.28 mm pin w/ 7.84 mm overhang, 85.3° sweep):
+       * Expanded Cartridge A curved face (Z = +/-28.0 mm) to house a true 88° (-44°..+44°) radial arc
+         lever slot while staying 100% flush circular (R = 34.0 mm) & zero interference with tripod pad!
+       * Added sleek 3D-printed slip-on Thumb Extension Sleeve reaching R = 44.0 mm outside Module 2!
+  2. REAL Hosyond ZK-5KX (Bezel 79.1 x 42.7 x 2.3 mm; Cutout 71.45 x 38.85 mm; Depth 46.3 mm):
+       * Corrected rear cutout to real 71.45 x 38.85 mm (3.5 mm narrower than generic datasheet -> stronger
+         7.0 mm side pillars!) with 3.2 mm rear frame wall locking dead-on side snap-clip tooth #3 (3.31 mm)!
+       * Raised cutout Z = 44.20..83.05 mm (rear canopy top Z = 86.0 mm) creating a clean 6.0 mm bottom
+         wire-bend corridor under the bottom-exit blue 4-pin screw terminal block!
+       * Modeled exact rear 30x30 mm top-mounted 5 V mini fan, copper toroid & front button/knob layout!
 
 STATUS — HYBRID REAL + PLACEHOLDER MOCKUP (NOT YET FOR FINAL PRINTING):
   [VERIFIED REAL HARDWARE — Batch 1 Measured 2026-12-16]:
@@ -74,21 +73,24 @@ class ConceptParams:
     condenser_clamp_takeup_gap_mm: float = 0.80
 
     # ------------------------------------------------------------------
-    # Module 2: Flush Circular Drop-In Iris/Gobo Hub, REAL Condenser & Bayonet
+    # Module 2: Flush Circular Drop-In Iris/Gobo Hub, REAL SK23 & REAL Condenser
     # ------------------------------------------------------------------
-    # SK23 iris (PLACEHOLDER until Batch 2 arrival)
-    sk23_od_mm: float = 37.0
+    # [VERIFIED REAL] SK23 All-Metal Iris (caliper + 2-photo Open/Closed metrology 2026-12-16!)
+    sk23_od_mm: float = 37.05
     sk23_thickness_mm: float = 7.0        # X = -3.5 .. +3.5 mm (blade plane at X = 0.0)
-    sk23_max_aperture_mm: float = 23.0
+    sk23_max_aperture_mm: float = 23.51
     sk23_demo_aperture_mm: float = 15.0
-    sk23_lever_dia_mm: float = 3.5
+    sk23_lever_dia_mm: float = 2.28       # Removable threaded steel pin!
+    sk23_lever_overhang_mm: float = 7.84  # Pin tip at R = 26.37 mm -> needs slip-on printed extension sleeve!
+    sk23_sweep_deg: float = 85.3          # Exact measured 1.52 -> 23.51 mm sweep!
+    sk23_slot_half_deg: float = 44.0      # 88.0° curved radial arc slot (-44° .. +44° around +Y!)
 
     # Flush curved circular drop-in labyrinth cartridge bay (centered at X = 0.0, +Y entry)
-    # Cartridge A is 1-piece print-pause encapsulated SK23 (Rev 4/6 design!)
+    # Cartridge A is 1-piece Bambu A1 print-pause encapsulated SK23 (pin unscrewed during print!)
     cart_x_half_mm: float = 4.2           # 8.4 mm total cartridge thickness
-    cart_z_half_mm: float = 21.0
+    cart_z_half_mm: float = 28.0          # Accommodates full 88° lever sweep arc flush on R = 34.0 mm barrel!
     cart_y_far_mm: float = -22.5
-    cart_labyrinth_step_mm: float = 2.0
+    cart_labyrinth_step_mm: float = 1.6   # Outer labyrinth Z = +/-29.6 mm (clears tripod pad cleanly!)
 
     # [VERIFIED REAL] Shared Ø 37.90 mm Asymmetric Biconvex Condenser (caliper + 62.93 px/mm circle-fit!)
     condenser_od_mm: float = 37.90
@@ -180,16 +182,19 @@ class ConceptParams:
     canopy_x_bulkhead_mm: float = -36.5
     canopy_x_front_mm: float = 32.0
     canopy_z_rear_bottom_mm: float = 35.0
-    canopy_z_rear_top_mm: float = 84.0
+    canopy_z_rear_top_mm: float = 87.5    # 4.0 mm rear lid (Z=83.5..87.5) cleanly clears 30x30 fan (Z=83.03)!
     canopy_z_front_top_mm: float = 79.0   # Encloses ~70% of 51.6 mm NP-FZ100 (~15.6 mm proud to grab!)
     canopy_belly_radius_mm: float = 39.5
 
-    # Hosyond ZK-5KX (Datasheet placeholder until Batch 2 caliper verification)
-    zk5kx_bezel_y_mm: float = 79.0
-    zk5kx_bezel_z_mm: float = 43.0
-    zk5kx_cutout_y_mm: float = 75.0
-    zk5kx_cutout_z_mm: float = 39.0
-    zk5kx_body_depth_x_mm: float = 45.0   # X = -94.0 .. -49.0 -> 11 mm open fan plenum
+    # [VERIFIED REAL] Hosyond ZK-5KX (caliper + 3 ortho photos 2026-12-16!)
+    zk5kx_bezel_y_mm: float = 79.10
+    zk5kx_bezel_z_mm: float = 42.70
+    zk5kx_bezel_thick_x_mm: float = 2.30
+    zk5kx_cutout_y_mm: float = 71.45      # 3.5 mm narrower than generic 75 mm datasheet!
+    zk5kx_cutout_z_mm: float = 38.85
+    zk5kx_z_center_mm: float = 63.625     # Bottom of rear body at Z=44.20 -> 6.0 mm clear above Z=38.2 floor!
+    zk5kx_shell_depth_x_mm: float = 23.70 # Gray plastic body behind bezel
+    zk5kx_body_depth_x_mm: float = 46.30  # Total depth to 30x30 mm 5 V mini-fan screw heads (9.7 mm plenum!)
 
     # [VERIFIED REAL] Neewer/Sony NP-FZ100 — VERTICAL TOP-DROP-IN w/ Reverse-Polarity-Proof Bevels!
     batt_thick_x_mm: float = 22.70        # Along X: flat belly at -X, symmetric 45° bevels at +X

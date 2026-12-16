@@ -1,18 +1,16 @@
 """
-CONCEPT MOCKUP GENERATOR (Rev 8 — ZERO-RATTLE CONDENSER, MELT-IN PIN SLOTS & COB/NTC WIRE CHASE)
+CONCEPT MOCKUP GENERATOR (Rev 9 — REAL SK23 85.3° SWEEP + REAL ZK-5KX 71.45x38.85x46.3 mm)
 Milestone 1 Mini Leko Projector
 
-REV 8 UPGRADES (All mating tolerances held at EXACT NOMINAL 0.00 mm per user until final pass!):
-  1. Zero-Rattle Beveled Condenser Retaining Ring: outer M3 bolt flange stepped back by 0.80 mm
-     behind the Module 2 seat shoulder so tightening 3x M3 screws ALWAYS pulls the 25° beveled inner
-     clamping lip tight against the glass dome — self-centering and 100% rattle-free!
-  2. Heat-Set / Melt-In Exact-Width NP-FZ100 Blade Retention Slots: exact 0.35 mm locator slits in
-     the thick chute floor (no sloppy wide cutouts!) for melting thin brass/copper blades cleanly
-     into PETG with zero wobble or stray-pin risk.
-  3. Zero-Light-Loss COB + NTC Top-Baseplate Wire Chase: recessed 8 x 5 mm top-center (+Z) chase
-     right at the heatsink front baseplate (R = 21..25 mm, completely outside the Ø 34.8 mm optical
-     cone!) carrying COB + NTC leads straight up the hollow chimney into the Open-Top Dorsal Tray,
-     complete with a visual NTC 10 kΩ baseplate thermistor bead + insulated lead proxy!
+REV 9 UPGRADES (All mating tolerances held at EXACT NOMINAL 0.00 mm until final pass!):
+  1. REAL SK23 Iris (Ø 37.05 x 7.0 mm, removable Ø 2.28 x 7.84 mm pin, exact 85.3° sweep):
+       * Flush circular Cartridge A expanded to Z = +/-28.0 mm w/ true 88° (-44°..+44°) curved radial arc slot!
+       * Added 3D-printed slip-on Thumb Extension Sleeve reaching R = 44.0 mm cleanly outside Module 2 barrel!
+  2. REAL Hosyond ZK-5KX (Bezel 79.1 x 42.7 x 2.3 mm, Cutout 71.45 x 38.85 mm, Depth 46.3 mm):
+       * Exact 71.45 x 38.85 mm cutout in 3.2 mm rear frame wall (locks dead-on side snap-clip tooth #3!)
+       * Raised Z_center = 63.625 mm (canopy rear top Z = 86.0 mm) leaving 6.0 mm bottom wire-bend corridor
+         under the bottom-exit blue 4-pin screw terminal block!
+       * Modeled exact top-mounted 30x30 mm 5 V mini fan, copper toroid & front encoder/button layout!
 
 UPDATED WITH VERIFIED BATCH 1 HARDWARE (2026-12-16):
   1. Reflecta Agomar 90 mm f/2.8 MC (REAL):
@@ -263,12 +261,12 @@ def build_module_1b_sliding_tube():
 
 
 def _build_flush_circular_cartridge(with_lever_slot=False):
-    """Pro-telephoto FLUSH circular drop-in cartridge (curved cap exact R = 34.0 mm + 4-bounce labyrinth!)."""
+    """Pro-telephoto FLUSH circular drop-in cartridge (curved R = 34.0 mm + 4-bounce labyrinth + true 88° SK23 arc slot!)."""
     r_hub = P.mod2_od_mm / 2.0
     xh = P.cart_x_half_mm            # 4.2
-    zh = P.cart_z_half_mm            # 21.0
+    zh = P.cart_z_half_mm            # 28.0
     yf = P.cart_y_far_mm             # -22.5
-    step = P.cart_labyrinth_step_mm  # 2.0
+    step = P.cart_labyrinth_step_mm  # 1.6
 
     with BuildPart() as bp:
         with Locations(Pos(0.0, (yf + 36.0) / 2.0, 0.0)):
@@ -279,12 +277,28 @@ def _build_flush_circular_cartridge(with_lever_slot=False):
             Box(12.4, 6.5, 2 * (zh + step))
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_hub, height=16.0, mode=Mode.INTERSECT)
-        with Locations(Pos(0.0, r_hub - 0.3, 18.0)):
-            Box(7.0, 2.2, 4.5, mode=Mode.SUBTRACT)
+        # Subtle finger pull-notch cleanly above top end of 88° lever arc!
+        with Locations(Pos(0.0, 21.2, 26.8)):
+            Box(7.0, 2.4, 3.0, mode=Mode.SUBTRACT)
 
         if with_lever_slot:
-            with Locations(Pos(0.0, 26.0, 4.0)):
-                Box(4.6, 20.0, 22.0, mode=Mode.SUBTRACT)
+            # True 88.0° (-44° .. +44° around +Y) radial arc slot clearing REAL 85.3° SK23 sweep!
+            half_a = math.radians(P.sk23_slot_half_deg)
+            r_in, r_out = 18.0, 36.0
+            with BuildPart(mode=Mode.PRIVATE) as slot_bp:
+                with BuildSketch(Plane.YZ):
+                    with BuildLine():
+                        p1 = (r_in * math.cos(-half_a), r_in * math.sin(-half_a))
+                        p2 = (r_out * math.cos(-half_a), r_out * math.sin(-half_a))
+                        p3 = (r_out * math.cos(half_a), r_out * math.sin(half_a))
+                        p4 = (r_in * math.cos(half_a), r_in * math.sin(half_a))
+                        Line(p1, p2)
+                        CenterArc((0.0, 0.0), r_out, -P.sk23_slot_half_deg, 2.0 * P.sk23_slot_half_deg)
+                        Line(p3, p4)
+                        CenterArc((0.0, 0.0), r_in, P.sk23_slot_half_deg, -2.0 * P.sk23_slot_half_deg)
+                    make_face()
+                extrude(amount=2.2, both=True)  # 4.4 mm axial slot width clearing Ø 3.8 mm extension stem!
+            bp.part = bp.part - slot_bp.part
     return bp
 
 
@@ -334,7 +348,7 @@ def build_module_2_aperture_hub_and_cartridges():
     with BuildPart() as bp:
         bp.part = hub_core
 
-        pad_z_top = -24.0
+        pad_z_top = -30.2  # Clears expanded Z = +/-29.6 mm SK23 cartridge labyrinth with zero overlap!
         pad_h = pad_z_top - P.tripod_pad_z_bottom_mm
         pad_z_mid = (pad_z_top + P.tripod_pad_z_bottom_mm) / 2.0
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, pad_z_mid)):
@@ -380,15 +394,38 @@ def build_module_2_aperture_hub_and_cartridges():
     hub.label = "Mod2_PureCircular_FlushHub_RealCondenser37_9mm_PETG"
     hub.color = Color(0.14, 0.15, 0.18)
 
-    # 1-PIECE PRINT-PAUSE FLUSH CIRCULAR SK23 CARTRIDGE
+    # 1-PIECE PRINT-PAUSE FLUSH CIRCULAR SK23 CARTRIDGE (REAL 88° curved arc slot!)
     cart_sk23_bp = _build_flush_circular_cartridge(with_lever_slot=True)
     with cart_sk23_bp:
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=P.sk23_od_mm / 2.0, height=P.sk23_thickness_mm, mode=Mode.SUBTRACT)
             Cylinder(radius=14.0, height=2 * xh + 1.0, mode=Mode.SUBTRACT)
     cart_sk23 = cart_sk23_bp.part
-    cart_sk23.label = "Mod2_CartridgeA_PrintPause_FlushCircular_SK23_PETG"
+    cart_sk23.label = "Mod2_CartridgeA_PrintPause_RealSK23_88degSlot_PETG"
     cart_sk23.color = Color(0.28, 0.32, 0.38)
+
+    # 3D-Printed Slip-On Thumb Extension Sleeve for Removable SK23 Steel Pin (reaches R = 44 mm outside Ø68 barrel!)
+    ang_deg = 12.0
+    ang_rad = math.radians(ang_deg)
+    with BuildPart() as ext_bp:
+        # Stem (Ø 3.8 mm, R = 20.5 .. 34.5 mm inside 4.4 mm slot)
+        stem_len = 14.0
+        stem_r_mid = 20.5 + stem_len / 2.0
+        with Locations(Pos(0.0, stem_r_mid * math.cos(ang_rad), stem_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
+            Cylinder(radius=1.90, height=stem_len)
+        # Ergonomic outer thumb knob (Ø 8.0 mm, R = 34.5 .. 44.0 mm cleanly outside Module 2 barrel!)
+        knob_len = 9.5
+        knob_r_mid = 34.5 + knob_len / 2.0
+        with Locations(Pos(0.0, knob_r_mid * math.cos(ang_rad), knob_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
+            Cylinder(radius=4.0, height=knob_len)
+        # Internal blind socket matching real Ø 2.28 mm factory steel pin (R = 18.5..26.4 mm)!
+        bore_len = 8.0
+        bore_r_mid = 18.5 + bore_len / 2.0
+        with Locations(Pos(0.0, bore_r_mid * math.cos(ang_rad), bore_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
+            Cylinder(radius=P.sk23_lever_dia_mm / 2.0, height=bore_len, mode=Mode.SUBTRACT)
+    sk23_ext = ext_bp.part
+    sk23_ext.label = "Mod2_SK23_Lever_Extension_Sleeve_PETG"
+    sk23_ext.color = Color(0.88, 0.44, 0.12)
 
     # Companion Cartridge B: Flush Curved 3D-Printed Window-Mullion Gobo
     cart_gobo_bp = _build_flush_circular_cartridge(with_lever_slot=False)
@@ -451,7 +488,7 @@ def build_module_2_aperture_hub_and_cartridges():
     lock_ins.label = "Mod2_BayonetLock_Brass_M3_Insert"
     lock_ins.color = Color(0.83, 0.68, 0.22)
 
-    return [hub, cart_sk23, retainer, lock_knob, lock_ins], cart_gobo
+    return [hub, cart_sk23, sk23_ext, retainer, lock_knob, lock_ins], cart_gobo
 
 
 def _make_canopy_outer_envelope():
@@ -634,34 +671,36 @@ def build_module_3a_buildable_subassembly():
     outer_env = _make_canopy_outer_envelope()
 
     with BuildPart(mode=Mode.PRIVATE) as lid_zone_bp:
-        with Locations(Pos(-62.5, 0.0, 82.5)):
-            Box(52.0, 92.0, 7.0)    # X = -88.5..-36.5, Z = 79.0..86.0
-        with Locations(Pos(-2.25, 0.0, 80.0)):
-            Box(68.5, 92.0, 12.0)   # X = -36.5..+32.0, Z = 74.0..86.0
+        with Locations(Pos(-62.5, 0.0, 86.5)):
+            Box(52.0, 92.0, 6.0)    # X = -88.5..-36.5, Z = 83.5..89.5 (clears ZK 30x30 fan at Z = 83.03!)
+        with Locations(Pos(-2.25, 0.0, 81.0)):
+            Box(68.5, 92.0, 14.0)   # X = -36.5..+32.0, Z = 74.0..88.0
     lid_zone = lid_zone_bp.part
 
     # Battery vertical top-drop-in chute center (REAL 38.5 x 22.7 mm reverse-polarity-proof beveled prism!)
     batt_x_mid = 0.0
     batt_y_mid = -20.25  # spans Y = -39.50 .. -1.00 (38.50 mm width; solid 3.2 mm outer -Y wall!)
     chute_tray_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 43.0, 33.0, full_step=False)
-    chute_lid_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 72.0, 14.0, full_step=False)
+    chute_lid_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 72.0, 16.0, full_step=False)
 
     # --- PART 3A-3A: OPEN-TOP DORSAL CHASSIS TRAY ---
     with BuildPart() as tray_bp:
         tray_bp.part = outer_env - lid_zone
 
-        # Rear ZK-5KX bay + 11 mm open cooling plenum
-        with Locations(Pos(-64.4, 0.0, 60.5)):
-            Box(52.8, 79.0, 44.6, mode=Mode.SUBTRACT)
-        with Locations(Pos(-91.5, 0.0, 59.5)):
+        # Rear ZK-5KX bay + 9.7 mm open cooling plenum + 6.0 mm bottom wire-bend corridor under blue terminals!
+        # Cavity: X = -90.8..-38.0 (exact 3.2 mm rear wall locks dead-on snap-clip tooth #3!), Z = 38.2..83.8
+        with Locations(Pos(-64.4, 0.0, 61.0)):
+            Box(52.8, 79.0, 45.6, mode=Mode.SUBTRACT)
+        # Solid uncut rear REAL 71.45 x 38.85 mm snap-in panel cutout at X = -94.0, Z_center = 63.625!
+        with Locations(Pos(-91.5, 0.0, P.zk5kx_z_center_mm)):
             Box(6.5, P.zk5kx_cutout_y_mm, P.zk5kx_cutout_z_mm, mode=Mode.SUBTRACT)
         for sign_y in (1.0, -1.0):
-            for gz in range(44, 76, 6):
-                with Locations(Pos(-44.5, sign_y * (wy_half - w / 2.0), gz)):
-                    Box(12.0, w + 2.0, 3.6, mode=Mode.SUBTRACT)
+            for gz in range(46, 80, 6):
+                with Locations(Pos(-44.0, sign_y * (wy_half - w / 2.0), gz)):
+                    Box(11.0, w + 2.0, 3.6, mode=Mode.SUBTRACT)
         for gy in range(-30, 34, 8):
-            with Locations(Pos(-44.5, gy, 36.6)):
-                Box(12.0, 4.5, 4.5, mode=Mode.SUBTRACT)
+            with Locations(Pos(-44.0, gy, 36.6)):
+                Box(11.0, 4.5, 4.5, mode=Mode.SUBTRACT)
         with Locations(Pos(-42.5, 0.0, 36.6)):
             Box(8.0, 16.0, 4.5, mode=Mode.SUBTRACT)
         with Locations(Pos(-36.5, 18.0, 68.5)):
@@ -701,12 +740,12 @@ def build_module_3a_buildable_subassembly():
                 Box(glen, 2.2, 5.0)
 
         # 4 corner M3 brass-insert pilot holes on tray rim for Removable Top Lid
-        for lx, ly, lz in [(-85.0, -39.0, 76.5), (-85.0, 39.0, 76.5), (27.5, -39.0, 71.5), (27.5, 39.0, 71.5)]:
+        for lx, ly, lz in [(-85.0, -39.0, 80.75), (-85.0, 39.0, 80.75), (27.5, -39.0, 71.5), (27.5, 39.0, 71.5)]:
             with Locations(Pos(lx, ly, lz)):
                 Cylinder(radius=2.3, height=5.5, mode=Mode.SUBTRACT)
 
     dorsal_tray = tray_bp.part
-    dorsal_tray.label = "Mod3A_Part3A_OpenTop_DorsalTray_BeveledFZ100Chute_PETG"
+    dorsal_tray.label = "Mod3A_Part3A_OpenTop_DorsalTray_RealZK_BeveledFZ100_PETG"
     dorsal_tray.color = Color(0.22, 0.25, 0.29)
 
     # --- PART 3A-3B: REMOVABLE 4-SCREW M3 TOP CANOPY LID (w/ Matching Beveled NP-FZ100 Pass-Through!) ---
@@ -714,12 +753,12 @@ def build_module_3a_buildable_subassembly():
         lid_bp.part = outer_env & lid_zone
         lid_bp.part = lid_bp.part - chute_lid_cut
         for gy in range(-30, 34, 8):
-            with Locations(Pos(-44.5, gy, 81.5)):
-                Box(12.0, 4.5, 7.0, mode=Mode.SUBTRACT)
+            with Locations(Pos(-44.0, gy, 85.5)):
+                Box(11.0, 4.5, 7.0, mode=Mode.SUBTRACT)
         for gx in (-26.0, -16.0, -6.0, 4.0):
             with Locations(Pos(gx, 18.0, 76.5)):
                 Box(4.5, 28.0, 7.0, mode=Mode.SUBTRACT)
-        for lx, ly, lz in [(-85.0, -39.0, 81.5), (-85.0, 39.0, 81.5), (27.5, -39.0, 76.5), (27.5, 39.0, 76.5)]:
+        for lx, ly, lz in [(-85.0, -39.0, 85.5), (-85.0, 39.0, 85.5), (27.5, -39.0, 76.5), (27.5, 39.0, 76.5)]:
             with Locations(Pos(lx, ly, lz)):
                 Cylinder(radius=1.65, height=8.0, mode=Mode.SUBTRACT)
 
@@ -769,7 +808,7 @@ def build_hardware_proxies():
     lens_glass.color = Color(0.35, 0.78, 0.92)
     proxies.append(lens_glass)
 
-    # 2. [PLACEHOLDER] SK23 All-Metal Mechanical Iris Proxy (Ø 37.0 x 7.0 mm inside 1-piece Print-Pause Cartridge A)
+    # 2. [VERIFIED REAL] SK23 All-Metal Mechanical Iris (Ø 37.05 x 7.0 mm + removable Ø 2.28 x 7.84 mm steel pin!)
     with BuildPart() as sk23_bp:
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=P.sk23_od_mm / 2.0, height=P.sk23_thickness_mm)
@@ -778,17 +817,14 @@ def build_hardware_proxies():
             Cylinder(radius=P.sk23_demo_aperture_mm / 2.0, height=2.0, mode=Mode.SUBTRACT)
         ang_deg = 12.0
         ang_rad = math.radians(ang_deg)
-        lever_len = 28.0
-        r_mid = P.sk23_od_mm / 2.0 + lever_len / 2.0 - 0.5
+        lever_len = P.sk23_lever_overhang_mm  # REAL 7.84 mm factory overhang!
+        r_mid = P.sk23_od_mm / 2.0 + lever_len / 2.0 - 0.3
         ly = r_mid * math.cos(ang_rad)
         lz = r_mid * math.sin(ang_rad)
         with Locations(Pos(0.0, ly, lz) * Rot(-(90.0 - ang_deg), 0, 0)):
-            Cylinder(radius=P.sk23_lever_dia_mm / 2.0, height=lever_len)
-        tip_r = P.sk23_od_mm / 2.0 + lever_len - 1.5
-        with Locations(Pos(0.0, tip_r * math.cos(ang_rad), tip_r * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
-            Cylinder(radius=3.0, height=4.5)
+            Cylinder(radius=P.sk23_lever_dia_mm / 2.0, height=lever_len + 0.6)
     sk23 = sk23_bp.part
-    sk23.label = "HW_PLACEHOLDER_SK23_Metal_Iris_37x7mm"
+    sk23.label = "HW_REAL_SK23_Metal_Iris_37_05x7mm_Pin7_84mm"
     sk23.color = Color(0.55, 0.60, 0.68)
     proxies.append(sk23)
 
@@ -900,27 +936,46 @@ def build_hardware_proxies():
     fan.color = Color(0.12, 0.13, 0.15)
     proxies.append(fan)
 
-    # 8. [DATASHEET PLACEHOLDER] Hosyond ZK-5KX (79 x 43 x 48 mm)
+    # 8. [VERIFIED REAL] Hosyond ZK-5KX (Bezel 79.1x42.7x2.3; Cutout 71.45x38.85; Shell 23.7; Total Depth 46.3 mm!)
+    zk_z = P.zk5kx_z_center_mm  # 63.625 (bottom of rear body at Z = 44.20 -> 6.0 mm clear above Z = 38.2 floor!)
     with BuildPart() as zk_bp:
-        with Locations(Pos(P.canopy_x_rear_mm + P.zk5kx_body_depth_x_mm / 2.0, 0.0, 59.5)):
-            Box(P.zk5kx_body_depth_x_mm, P.zk5kx_cutout_y_mm, P.zk5kx_cutout_z_mm)
-        with Locations(Pos(P.canopy_x_rear_mm - 1.5, 0.0, 59.5)):
-            Box(3.0, P.zk5kx_bezel_y_mm, P.zk5kx_bezel_z_mm)
-        with Locations(Pos(P.canopy_x_rear_mm - 8.0, 24.0, 54.5) * Rot(0, 90, 0)):
-            Cylinder(radius=6.0, height=10.0)
-        with Locations(Pos(-47.75, -14.0, 59.5) * Rot(0, 90, 0)):
-            Cylinder(radius=11.0, height=2.5)
+        # Front bezel (X = -96.3 .. -94.0 mm)
+        with Locations(Pos(P.canopy_x_rear_mm - P.zk5kx_bezel_thick_x_mm / 2.0, 0.0, zk_z)):
+            Box(P.zk5kx_bezel_thick_x_mm, P.zk5kx_bezel_y_mm, P.zk5kx_bezel_z_mm)
+        # Gray plastic rear housing shell (X = -94.0 .. -70.3 mm, exact 71.45 x 38.85 mm!)
+        with Locations(Pos(P.canopy_x_rear_mm + P.zk5kx_shell_depth_x_mm / 2.0, 0.0, zk_z)):
+            Box(P.zk5kx_shell_depth_x_mm, P.zk5kx_cutout_y_mm, P.zk5kx_cutout_z_mm)
+        # Side (+/-Y) spring ratchet snap-clip tabs behind 3.2 mm rear wall (X = -90.8 .. -80.8, 11.9 mm tall!)
+        for sign_y in (1.0, -1.0):
+            with Locations(Pos(-85.8, sign_y * (P.zk5kx_cutout_y_mm / 2.0 + 0.9), zk_z)):
+                Box(10.0, 1.8, 11.9)
+        # Top-mounted 30 x 30 mm 5 V mini cooling fan (X = -70.3 .. -47.7 -> exact 46.3 mm rear depth!)
+        with Locations(Pos(-59.0, 1.9, zk_z + 4.4)):
+            Box(22.6, 30.0, 30.0)
+        # Rear right-side copper toroid inductor (looking from front -> +Y left / looking from rear -> -Y right!)
+        with Locations(Pos(-61.0, -21.0, zk_z + 1.0) * Rot(90, 0, 0)):
+            Cylinder(radius=9.5, height=18.0)
+        # Bottom-exit blue 4-pin screw terminal block (16.1 mm wide, X = -70.5..-63.5, bottom Z = 44.20!)
+        with Locations(Pos(-67.0, 1.5, 44.20 + 4.0)):
+            Box(7.0, 16.1, 8.0)
+        # Real front silver knurled encoder knob (on RIGHT = -Y when viewing rear bezel facing +X!)
+        with Locations(Pos(P.canopy_x_rear_mm - P.zk5kx_bezel_thick_x_mm - 5.0, -21.0, zk_z - 1.5) * Rot(0, 90, 0)):
+            Cylinder(radius=6.2, height=10.0)
+        # Real two blue push buttons (SW & U/I on LEFT = +Y!)
+        for bz in (zk_z + 6.5, zk_z - 7.5):
+            with Locations(Pos(P.canopy_x_rear_mm - P.zk5kx_bezel_thick_x_mm - 1.5, 29.0, bz) * Rot(0, 90, 0)):
+                Cylinder(radius=2.6, height=3.0)
     zk_body = zk_bp.part
-    zk_body.label = "HW_PLACEHOLDER_ZK5KX_79x43x48mm_WithInternalFan"
-    zk_body.color = Color(0.11, 0.13, 0.16)
+    zk_body.label = "HW_REAL_ZK5KX_79_1x42_7_Cut71_45x38_85_Depth46_3"
+    zk_body.color = Color(0.14, 0.16, 0.20)
     proxies.append(zk_body)
 
     with BuildPart() as lcd_bp:
-        with Locations(Pos(P.canopy_x_rear_mm - 3.3, -9.0, 62.5)):
-            Box(0.6, 38.0, 23.0)
+        with Locations(Pos(P.canopy_x_rear_mm - P.zk5kx_bezel_thick_x_mm - 0.3, 4.0, zk_z - 1.0)):
+            Box(0.6, 32.0, 17.0)
     zk_lcd = lcd_bp.part
-    zk_lcd.label = "HW_PLACEHOLDER_ZK5KX_LCD_Screen"
-    zk_lcd.color = Color(0.15, 0.68, 0.85)
+    zk_lcd.label = "HW_REAL_ZK5KX_LCD_Screen"
+    zk_lcd.color = Color(0.10, 0.56, 0.85)
     proxies.append(zk_lcd)
 
     # 9. [VERIFIED REAL] Neewer/Sony NP-FZ100 Battery (38.5 x 22.7 x 51.6 mm w/ 45° bevels, belly step & 3 real pin slots!)
@@ -1010,7 +1065,7 @@ def build_concept_assembly(exploded=False):
 
     if not exploded:
         all_parts = mod2_parts + mod1a_parts + mod1b_parts + mod3a_parts + hw_proxies
-        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v8_NOMINAL_ZERO_RATTLE", children=all_parts)
+        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v9_REAL_SK23_ZK5KX", children=all_parts)
 
     shifted = []
 
@@ -1022,10 +1077,11 @@ def build_concept_assembly(exploded=False):
             shifted.append(c)
 
     # Module 2 anchored at X = 0
-    _shift([mod2_parts[0], mod2_parts[3], mod2_parts[4]], 0, 0, 0)
+    _shift([mod2_parts[0], mod2_parts[4], mod2_parts[5]], 0, 0, 0)
     _shift([mod2_parts[1]], 0, 48, 0)         # 1-piece Print-Pause Cartridge A (SK23) pulled out +Y
-    _shift([cart_gobo], 0, 96, 0)             # Companion 3D-printed Window Gobo cartridge
-    _shift([mod2_parts[2]], -24, 0, 0)        # Beveled condenser retaining ring
+    _shift([mod2_parts[2]], 0, 66, 0)         # Slip-on SK23 Lever Extension Sleeve exploded radially past pin!
+    _shift([cart_gobo], 0, 108, 0)            # Companion 3D-printed Window Gobo cartridge
+    _shift([mod2_parts[3]], -24, 0, 0)        # Zero-rattle beveled condenser clamp ring
     # Module 1A & real-Reflecta Module 1B forward (+X)
     _shift(mod1a_parts, 38, 0, 0)
     _shift(mod1b_parts, 82, 0, 0)
@@ -1038,7 +1094,7 @@ def build_concept_assembly(exploded=False):
     proxy_shifts = {
         "HW_REAL_Reflecta_90mm_Barrel_42_25_Head62x15_5": (118, 0, 0),
         "HW_REAL_Reflecta_Front_Glass": (118, 0, 0),
-        "HW_PLACEHOLDER_SK23_Metal_Iris_37x7mm": (0, 48, 0),
+        "HW_REAL_SK23_Metal_Iris_37_05x7mm_Pin7_84mm": (0, 48, 0),
         "HW_REAL_Condenser_37_9x13_0mm_Asym_Biconvex": (-14, 0, 0),
         "HW_PLACEHOLDER_Tripod_1_4_20_Brass_Bushing": (0, 0, -14),
         "HW_PLACEHOLDER_Pentium3_Cut_Heatsink_HorizFins_50x50x25": (-72, 0, 0),
@@ -1046,8 +1102,8 @@ def build_concept_assembly(exploded=False):
         "HW_COB_12_4W_Phosphor_LES": (-66, 0, 0),
         "HW_NTC_10k_Baseplate_Thermistor_And_WireChase": (-66, 0, 0),
         "HW_PLACEHOLDER_Fan_50mm_12V_RearIntake": (-96, 0, 0),
-        "HW_PLACEHOLDER_ZK5KX_79x43x48mm_WithInternalFan": (-82, 0, 18),
-        "HW_PLACEHOLDER_ZK5KX_LCD_Screen": (-82, 0, 18),
+        "HW_REAL_ZK5KX_79_1x42_7_Cut71_45x38_85_Depth46_3": (-82, 0, 18),
+        "HW_REAL_ZK5KX_LCD_Screen": (-82, 0, 18),
         "HW_REAL_Neewer_NP_FZ100_38_5x22_7x51_6mm_Beveled": (-48, 0, 108),
         "HW_REAL_NP_FZ100_TopGrab_Accent": (-48, 0, 108),
         "HW_REAL_NP_FZ100_PosBlade_RedCopper": (-48, 0, 18),
@@ -1060,7 +1116,7 @@ def build_concept_assembly(exploded=False):
         dx, dy, dz = proxy_shifts.get(pr.label, (0, 0, 0))
         _shift([pr], dx, dy, dz)
 
-    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v8_NOMINAL_EXPLODED", children=shifted)
+    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v9_REAL_SK23_ZK5KX_EXPLODED", children=shifted)
 
 
 result = build_concept_assembly(exploded=False)
