@@ -1,6 +1,22 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 7 — BATCH 1 VERIFIED REAL HARDWARE + REMAINING PLACEHOLDERS)
+CONCEPT MOCKUP PARAMETERS (Rev 8 — ZERO-RATTLE CONDENSER, MELT-IN PIN SLOTS & COB/NTC WIRE CHASE)
 Milestone 1 Mini Leko Projector
+
+TOLERANCE POLICY (LOCKED PER USER):
+  - All mating clearances in Rev 8 stay at EXACT NOMINAL (0.00 mm) while Batch 1/2 measurements
+    are being finalized; all Bambu Lab A1 Black PETG tolerance knobs are parameterized below as
+    `tol_* = 0.0` so we flip them on cleanly at the end / Phase 4 test-slice stage!
+
+REV 8 UPGRADES:
+  1. Zero-Rattle Condenser Retaining Ring: 0.80 mm axial clamp-takeup gap on outer M3 bolt flange
+     so 3x M3 screws ALWAYS pull the beveled rear lip tight onto the glass dome (never bottoms out
+     plastic-on-plastic!) + dual conical bevels self-center the 0.91 mm rim without radial pinch.
+  2. Exact-Size Heat-Set / Melt-In NP-FZ100 Blade Slots: narrow precision vertical locator slits
+     (exact blade thickness) so thin brass/copper blades can be heated and melted firmly into PETG
+     with zero wiggle or stray-pin risk on batteries.
+  3. Zero-Light-Loss COB + NTC Top-Baseplate Wire Chase: recessed top-center (+Z) groove at the
+     heatsink front baseplate (outside the Ø 34.8 mm optical cone!) routing BOTH COB leads AND
+     NTC 10 kΩ thermistor leads straight up the hollow chimney into the sealed Dorsal Tray.
 
 STATUS — HYBRID REAL + PLACEHOLDER MOCKUP (NOT YET FOR FINAL PRINTING):
   [VERIFIED REAL HARDWARE — Batch 1 Measured 2026-12-16]:
@@ -38,11 +54,24 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class ConceptParams:
     # ------------------------------------------------------------------
-    # Global / Rugged FDM Black PETG Structural Rules
+    # Global / Rugged FDM Black PETG Structural Rules & Deferred Tolerance Knobs
     # ------------------------------------------------------------------
     min_wall_mm: float = 2.0
     structural_wall_mm: float = 3.2
     canopy_wall_mm: float = 3.2
+
+    # ALL FDM printing tolerances intentionally held at 0.00 mm (EXACT NOMINAL) per user request
+    # until remaining Batch 1/2 hardware is measured & Phase 4 test slices begin!
+    tol_reflecta_bore_dia_mm: float = 0.0      # Final target: +0.25 mm diametral
+    tol_sliding_tube_dia_mm: float = 0.0       # Final target: +0.30 mm diametral
+    tol_condenser_od_dia_mm: float = 0.0       # Final target: +0.35 mm radial relief (clamped axially by bevels!)
+    tol_cartridge_slot_side_mm: float = 0.0    # Final target: +0.25 mm per side
+    tol_npfz100_chute_total_mm: float = 0.0    # Final target: +0.40 mm total (+0.20 mm/wall)
+    tol_npfz100_meltin_slot_mm: float = 0.0    # Heat-set melt-in: 0.00 to -0.05 mm vs real blade thickness!
+    tol_heatsink_rib_slide_mm: float = 0.0     # Final target: +0.35 mm corner slide-in
+
+    # Condenser zero-rattle axial clamp take-up gap (outer M3 flange sits 0.80 mm behind seat shoulder!)
+    condenser_clamp_takeup_gap_mm: float = 0.80
 
     # ------------------------------------------------------------------
     # Module 2: Flush Circular Drop-In Iris/Gobo Hub, REAL Condenser & Bayonet

@@ -1,6 +1,18 @@
 """
-CONCEPT MOCKUP GENERATOR (Rev 7 — BATCH 1 REAL HARDWARE SIZES + REMAINING PLACEHOLDERS)
+CONCEPT MOCKUP GENERATOR (Rev 8 — ZERO-RATTLE CONDENSER, MELT-IN PIN SLOTS & COB/NTC WIRE CHASE)
 Milestone 1 Mini Leko Projector
+
+REV 8 UPGRADES (All mating tolerances held at EXACT NOMINAL 0.00 mm per user until final pass!):
+  1. Zero-Rattle Beveled Condenser Retaining Ring: outer M3 bolt flange stepped back by 0.80 mm
+     behind the Module 2 seat shoulder so tightening 3x M3 screws ALWAYS pulls the 25° beveled inner
+     clamping lip tight against the glass dome — self-centering and 100% rattle-free!
+  2. Heat-Set / Melt-In Exact-Width NP-FZ100 Blade Retention Slots: exact 0.35 mm locator slits in
+     the thick chute floor (no sloppy wide cutouts!) for melting thin brass/copper blades cleanly
+     into PETG with zero wobble or stray-pin risk.
+  3. Zero-Light-Loss COB + NTC Top-Baseplate Wire Chase: recessed 8 x 5 mm top-center (+Z) chase
+     right at the heatsink front baseplate (R = 21..25 mm, completely outside the Ø 34.8 mm optical
+     cone!) carrying COB + NTC leads straight up the hollow chimney into the Open-Top Dorsal Tray,
+     complete with a visual NTC 10 kΩ baseplate thermistor bead + insulated lead proxy!
 
 UPDATED WITH VERIFIED BATCH 1 HARDWARE (2026-12-16):
   1. Reflecta Agomar 90 mm f/2.8 MC (REAL):
@@ -393,12 +405,18 @@ def build_module_2_aperture_hub_and_cartridges():
     cart_gobo.label = "Mod2_CartridgeB_FlushCircular_3DP_Gobo_PETG"
     cart_gobo.color = Color(0.45, 0.35, 0.58)
 
-    # Bolted Beveled Condenser Retaining Ring (cradles 0.91 mm rear rim cleanly w/ zero glass overlap!)
+    # Zero-Rattle Bolted Beveled Condenser Retaining Ring:
+    # Inner 25° beveled lip extends forward to X = -14.24 mm to clamp the glass dome positively, while the
+    # outer M3 bolt flange (R = 19.6..23.0 mm) is stepped 0.80 mm rearward (-15.04 mm) so 3x M3 screws NEVER
+    # bottom out plastic-on-plastic before clamping the glass tight!
+    clamp_gap = P.condenser_clamp_takeup_gap_mm  # 0.80 mm visible take-up gap
     ret_pts = [
         (P.condenser_retainer_x_rear_mm, r_clear),
         (P.condenser_x_rear_rim_mm - 1.20, r_clear),
         (P.condenser_x_rear_rim_mm, r_cond),
-        (P.condenser_x_rear_rim_mm, r_retainer_od),
+        (P.condenser_x_rear_rim_mm, r_cond + 0.65),
+        (P.condenser_x_rear_rim_mm - clamp_gap, r_cond + 0.65),
+        (P.condenser_x_rear_rim_mm - clamp_gap, r_retainer_od),
         (P.condenser_retainer_x_rear_mm, r_retainer_od),
     ]
     ret_body = _revolve_x_profile(ret_pts)
@@ -409,10 +427,10 @@ def build_module_2_aperture_hub_and_cartridges():
         with Locations(Pos(ret_x_mid, 0.0, 0.0) * Rot(0, 90, 0)):
             for deg in (30, 150, 270):
                 rad = math.radians(deg)
-                with Locations(Pos(21.0 * math.cos(rad), 21.0 * math.sin(rad), 0.0)):
+                with Locations(Pos(21.2 * math.cos(rad), 21.2 * math.sin(rad), 0.0)):
                     Cylinder(radius=1.6, height=ret_len + 0.5, mode=Mode.SUBTRACT)
     retainer = ret_bp.part
-    retainer.label = "Mod2_Condenser_BeveledRetainingRing_PETG"
+    retainer.label = "Mod2_Condenser_ZeroRattle_BeveledClampRing_PETG"
     retainer.color = Color(0.32, 0.35, 0.40)
 
     # Captive M3 bayonet lock thumb knob & brass insert on left horizontal (-Y, Z = 0)
@@ -539,10 +557,17 @@ def build_module_3a_buildable_subassembly():
             for sign_y in (1.0, -1.0):
                 with Locations(Pos(px, sign_y * 23.0, 32.5)):
                     Box(plen, 10.0, 5.0)
+        # Central wire pass-through chimney (X = -47..-37, Z = 28..35)
         with Locations(Pos(-42.5, 0.0, 32.5)):
             Box(11.0, 26.0, 5.0)
+        # Cut open 7 x 16 mm wire tunnel straight from COB/heatsink cavity into dorsal electronics tray!
         with Locations(Pos(-42.5, 0.0, 31.0)):
             Box(7.0, 16.0, 10.0, mode=Mode.SUBTRACT)
+        # ZERO-LIGHT-LOSS COB + NTC TOP-BASEPLATE WIRE CHASE:
+        # Recessed 8 mm wide top-center (+Z) chase from front heatsink baseplate (X = -47.7) into chimney (X = -41.5),
+        # completely outside Ø 34.8 mm optical cone while staying 100% light-tight behind X = -47.7!
+        with Locations(Pos(-44.6, 0.0, 26.0)):
+            Box(6.2, 8.0, 13.0, mode=Mode.SUBTRACT)
 
         rib_len_x = P.hs_depth_x_mm + P.fan_thick_mm
         rib_x_mid = -47.7 - rib_len_x / 2.0
@@ -649,13 +674,15 @@ def build_module_3a_buildable_subassembly():
             Box(19.5, 36.0, 31.0, mode=Mode.SUBTRACT)
         with Locations(Pos(21.0, batt_y_mid, 59.5)):
             Box(14.0, 36.0, 31.0, mode=Mode.SUBTRACT)
-        # Two bottom-floor thin contact blade routing slots at REAL +/-2.50 mm (5.0 mm C-to-C) & 1.40 mm from flat belly!
+        # Exact-width HEAT-SET / MELT-IN bottom contact blade retention slits at REAL +/-2.50 mm (5.0 mm C-to-C)
+        # & 1.40 mm from flat belly! Exact blade width (0.35 mm) so heated brass blades weld securely into PETG
+        # with zero wobble or stray-pin risk, plus rear solder-tail access straight into the open-top pocket!
         pin_x = batt_x_mid - P.batt_thick_x_mm / 2.0 + P.batt_pin_x_from_belly_mm  # -9.95 mm
         for sign_p in (-1.0, 1.0):
             py = batt_y_mid + sign_p * (P.batt_pin_spacing_y_mm / 2.0)  # -22.75 (+) and -17.75 (-)
-            # Horizontal slot through rear chute wall at floor level for soldering/inserting thin 0.35 mm brass blade!
-            with Locations(Pos(pin_x - 2.0, py, 43.0 - 0.5)):
-                Box(6.5, 0.85, 3.6, mode=Mode.SUBTRACT)
+            # Exact-width melt-in locator slit (X = -15.20..-8.85, Y = exact 0.35 mm, Z = 40.7..43.0 mm)
+            with Locations(Pos(pin_x - 2.05, py, 41.85)):
+                Box(6.35, P.batt_blade_thick_y_mm, 2.30, mode=Mode.SUBTRACT)
 
         # Forward-Right: 100% Open-Top Vertical Card-Guide Electronics Bay
         with Locations(Pos(-3.0, 19.35, 59.0)):
@@ -834,6 +861,24 @@ def build_hardware_proxies():
     cob_die.color = Color(0.98, 0.78, 0.10)
     proxies.append(cob_die)
 
+    # 6B. NTC 10 kΩ Thermistor mounted directly on COB-side aluminum baseplate (fast thermal reaction, 0% light loss!)
+    # Routed up the recessed top-center wire chase & hollow chimney straight into Open-Top Dorsal Tray!
+    with BuildPart() as ntc_bead_bp:
+        # Thermal-epoxy-covered NTC bead seated flush on front heatsink face (X = -47.7..-46.0, Z = +12.0 mm, outside COB!)
+        with Locations(Pos(hs_x_front + 0.85, 0.0, 12.0)):
+            Box(1.7, 3.0, 3.0)
+        # Insulated NTC + COB wire bundle rising flush along front baseplate -> top wire chase -> up hollow chimney!
+        with Locations(Pos(hs_x_front + 0.70, 0.0, 19.0)):
+            Box(1.4, 2.6, 12.0)       # Z = 13.0 .. 25.0 (clears COB ceramic & stays behind optical cone!)
+        with Locations(Pos(-44.75, 0.0, 24.3)):
+            Box(5.9, 2.6, 1.4)        # X = -47.7 .. -41.8 inside top wire chase!
+        with Locations(Pos(-42.5, 0.0, 32.5)):
+            Box(1.4, 2.6, 17.8)       # Z = 23.6 .. 41.4 rising straight through hollow chimney into Dorsal Tray!
+    ntc_sensor = ntc_bead_bp.part
+    ntc_sensor.label = "HW_NTC_10k_Baseplate_Thermistor_And_WireChase"
+    ntc_sensor.color = Color(0.95, 0.58, 0.12)
+    proxies.append(ntc_sensor)
+
     # 7. [PLACEHOLDER] 50 x 50 x 10 mm Rear Axial Fan
     fan_x_mid = hs_x_rear - P.fan_thick_mm / 2.0
     with BuildPart() as fan_bp:
@@ -965,7 +1010,7 @@ def build_concept_assembly(exploded=False):
 
     if not exploded:
         all_parts = mod2_parts + mod1a_parts + mod1b_parts + mod3a_parts + hw_proxies
-        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v7_BATCH1_REAL", children=all_parts)
+        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v8_NOMINAL_ZERO_RATTLE", children=all_parts)
 
     shifted = []
 
@@ -999,6 +1044,7 @@ def build_concept_assembly(exploded=False):
         "HW_PLACEHOLDER_Pentium3_Cut_Heatsink_HorizFins_50x50x25": (-72, 0, 0),
         "HW_COB_12_4W_Ceramic": (-66, 0, 0),
         "HW_COB_12_4W_Phosphor_LES": (-66, 0, 0),
+        "HW_NTC_10k_Baseplate_Thermistor_And_WireChase": (-66, 0, 0),
         "HW_PLACEHOLDER_Fan_50mm_12V_RearIntake": (-96, 0, 0),
         "HW_PLACEHOLDER_ZK5KX_79x43x48mm_WithInternalFan": (-82, 0, 18),
         "HW_PLACEHOLDER_ZK5KX_LCD_Screen": (-82, 0, 18),
@@ -1014,7 +1060,7 @@ def build_concept_assembly(exploded=False):
         dx, dy, dz = proxy_shifts.get(pr.label, (0, 0, 0))
         _shift([pr], dx, dy, dz)
 
-    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v7_BATCH1_REAL_EXPLODED", children=shifted)
+    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v8_NOMINAL_EXPLODED", children=shifted)
 
 
 result = build_concept_assembly(exploded=False)
