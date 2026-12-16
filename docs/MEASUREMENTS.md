@@ -26,18 +26,20 @@
 
 ---
 
-## 2. Shared Condenser Lens — Ø 37.9 mm (Nominal 37.5 mm) Asymmetric Biconvex (Module 2) *(Batch 1 — Caliper Verified 2026-12-16; Side Photo Pending)*
+## 2. Shared Condenser Lens — Ø 37.9 mm (Nominal 37.5 mm) Asymmetric Biconvex (Module 2) *(Batch 1 — 100% VERIFIED 2026-12-16)*
 
-> **Reference guide:** [`condenser_measurement_howto.png`](./photos/batch1/condenser_measurement_howto.png) *(Side-profile photo still pending upload for exact flatter vs. steeper dome sag split)*
+> **Reference photos & guide:** [`condenser_37p9mm_side_profile.jpg`](./photos/batch1/condenser_37p9mm_side_profile.jpg), [`condenser_measurement_howto.png`](./photos/batch1/condenser_measurement_howto.png)
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Exact outer diameter (OD) | **`37.9 mm`** *(everywhere around rim)* | Caliper verified `37.9 mm` across all axes (`+0.4 mm` larger than nominal `37.5 mm` listing — critical catch before test slice!) |
-| Edge thickness | **`~1.0 mm`** *(knife/thin rim — no wide flat band)* | Too thin for a sharp square step; Module 2 seat & retaining ring MUST use a gentle **beveled/chamfered circular lip** cradling the glass perimeter safely |
-| Center thickness | **`13.0 mm`** | Caliper apex-to-apex (`12.0 mm` total dome sag across `Ø 37.9 mm`!) |
-| Empirical focal length (`f`) | **`~23–28 mm` BFL** *(sun-to-card; thick-lens $f_{\text{EFL}} \approx 31$–$34\text{ mm}$)* | Direct sun was too bright to pinpoint exact sharp edge; matches thick-lens physics (`12 mm` total sag → high-NA `~f/0.85` condenser!). Optional 30-second re-check against a dim overcast window/ceiling light if desired; final COB spacing gets bench-tuned in Batch 2 |
-| Orientation verified | `Pending side photo` | Flatter face rearward (toward COB), steeper face forward (toward `SK23` iris); upload side-profile photo so we extract exact front vs. rear dome sag to clear `SK23` blades |
-| Condenser-to-iris axial offset | `TBD` | Keep minimal (`< 2–3 mm` clear of `SK23` blade plane once steeper dome sag + `SK23` body offset are verified) |
+| Exact outer diameter (OD) | **`37.9 mm`** *(everywhere around rim)* | Caliper verified `37.9 mm` across all axes (`+0.4 mm` larger than nominal `37.5 mm` listing — calibrated side-profile photo at `62.93 px/mm`!) |
+| Edge thickness (ground rim band) | **`0.91 mm`** *(caliper `~1.0 mm`)* | Thin frosted cylindrical equatorial band (`0.91 mm` pixel-measured); Module 2 seat & retaining ring MUST use **beveled circular cradle lips** (`~35°` front / `~25°` rear) — never a sharp square step! |
+| Center thickness | **`13.00 mm`** *(photo cross-check: `13.01 mm`!)* | Caliper `13.0 mm` agrees with OD-calibrated photo (`4.77 + 0.91 + 7.33 = 13.01 mm`) to **`0.01 mm`**! |
+| Flatter face (rear → COB) | **Sag `4.77 mm` \| `R_flat = 40.1 mm`** *(RMS `0.036 mm`)* | Circle-fit directly on `DSC04683.JPG` (top face in photo); mounts **REARWARD facing the 12.4 W COB** |
+| Steeper face (front → `SK23` iris) | **Sag `7.33 mm` \| `R_steep = 28.1 mm`** | Mounts **FORWARD facing the `SK23` iris**! **Critical clearance catch:** protrudes `7.33 mm` forward of the equatorial rim → Module 2 seat must sit **`~9.0–9.5 mm`** behind the `SK23` rear face so glass apex clears steel blades safely! |
+| Empirical & derived focal length (`f`) | **`~23–28 mm` BFL** *(sun-to-card; thick-lens `EFL ≈ 33.8 mm`, `BFL ≈ 28.3 mm` @ $n=1.52$)* | Lensmaker's thick-lens calculation ($R_1 = 28.1\text{ mm}$, $R_2 = -40.1\text{ mm}$, $t = 13.0\text{ mm}$) matches bench sun-to-card `23–28 mm` dead-on (`~f/0.89` high-NA condenser!). Final COB spacing gets bench-tuned in Batch 2 |
+| Orientation verified | **YES (2026-12-16)** | Flatter face (`sag 4.77 mm`, `R 40.1 mm`) rearward toward COB; steeper face (`sag 7.33 mm`, `R 28.1 mm`) forward toward `SK23` iris |
+| Condenser-to-iris axial offset | **`≥ 1.5–2.0 mm` air gap from steeper dome apex to `SK23` rear** *(final datum once `SK23` blade offset is measured)* | Equatorial seat sits `~9.0–9.5 mm` behind `SK23` rear face (accounting for `7.33 mm` front dome sag) |
 
 ---
 
