@@ -372,31 +372,37 @@ def build_module_2_aperture_hub_and_cartridges():
     with BuildPart() as bp:
         bp.part = hub_core
 
-        # Sleek sculpted cinema tripod "hill" (replaces blocky brick; shifts 1/4"-20 back to X = -20.0
-        # so bottom cartridge pinch-release arm at X = 0 has 100% open finger access & clean aesthetic flow!)
-        with BuildPart(mode=Mode.PRIVATE) as hill_bp:
-            # Smooth XZ hill profile: merges solidly into R=34/38 barrel behind cartridge (-36..-6.5 @ Z=-30.0)
-            # and sweeps smoothly forward (+4.0, -33.6) down to flat landing pad (-31..-9 @ Z=-42.0)!
+        # Sleek sculpted cinema tripod "hill" (pure XZ ∩ YZ tapered trapezoid strictly behind X = -6.5 mm:
+        # zero notches from cartridge pockets, zero upside-down bevels, flares smoothly up into R=34 barrel!)
+        with BuildPart(mode=Mode.PRIVATE) as hill_xz_bp:
             with BuildSketch(Plane.XZ):
                 with BuildLine():
-                    hill_pts = [
-                        (-36.0, -30.0),
-                        (-6.5, -30.0),
-                        (-6.5, -31.8),
-                        (4.0, -33.4),
-                        (-9.0, P.tripod_pad_z_bottom_mm),    # sleek front cinema ramp hill!
-                        (-31.0, P.tripod_pad_z_bottom_mm),   # 22 mm flat anti-twist landing pad around X=-20
-                        (-36.0, -37.0),                      # crisp rear taper into bayonet flange
+                    hill_xz = [
+                        (-36.0, -29.5),
+                        (-6.5, -29.5),
+                        (-6.5, -33.5),                       # kisses R = 34.0 barrel bottom cleanly behind cartridge!
+                        (-11.5, P.tripod_pad_z_bottom_mm),   # smooth 60° front cinema hill slope!
+                        (-30.0, P.tripod_pad_z_bottom_mm),   # 18.5 mm flat landing pad centered around X = -20.0
+                        (-36.0, -37.2),                      # clean rear taper into bayonet flange
                     ]
-                    for i in range(len(hill_pts)):
-                        Line(hill_pts[i], hill_pts[(i + 1) % len(hill_pts)])
+                    for i in range(len(hill_xz)):
+                        Line(hill_xz[i], hill_xz[(i + 1) % len(hill_xz)])
                 make_face()
-            extrude(amount=14.0, both=True)  # Y = -14.0 .. +14.0 (28 mm wide; 100% flush merge into R=34!)
-            # Side 32° tapered bevels (aesthetic sculpted cinema foot, 100% support-free on A1!)
-            for sign_y in (1.0, -1.0):
-                with Locations(Pos(-18.0, sign_y * 16.5, -40.5) * Rot(sign_y * 32.0, 0, 0)):
-                    Box(48.0, 8.0, 14.0, mode=Mode.SUBTRACT)
-        bp.part = bp.part + hill_bp.part
+            extrude(amount=18.0, both=True)
+        with BuildPart(mode=Mode.PRIVATE) as hill_yz_bp:
+            with BuildSketch(Plane.YZ.offset(-36.5)):
+                with BuildLine():
+                    hill_yz = [
+                        (-16.0, -29.5),                      # wider at top: merges 0.5 mm inside R=34 barrel (zero gap!)
+                        (16.0, -29.5),
+                        (11.5, P.tripod_pad_z_bottom_mm),    # tapers gracefully INWARD down to 23 mm flat base!
+                        (-11.5, P.tripod_pad_z_bottom_mm),
+                    ]
+                    for i in range(len(hill_yz)):
+                        Line(hill_yz[i], hill_yz[(i + 1) % len(hill_yz)])
+                make_face()
+            extrude(amount=31.0)                             # X = -36.5 .. -5.5
+        bp.part = bp.part + (hill_xz_bp.part & hill_yz_bp.part)
 
         with Locations(Pos(-31.5, -(r_flange + 2.5), 0.0)):
             Box(9.0, 12.0, 12.0)
