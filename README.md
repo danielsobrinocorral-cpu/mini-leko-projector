@@ -17,6 +17,7 @@ Chat histories in Antigravity are stored locally per device, so **all persistent
 | [`AGENTS.md`](./AGENTS.md) | Permanent project specification, optical/mechanical rules, and Antigravity CAD plugin workflow (auto-loaded by Antigravity) |
 | [`CONTEXT.md`](./CONTEXT.md) | Living progress tracker, open risks, decisions log, and session handoff notes |
 | [`docs/ENGINEERING_PLAN.md`](./docs/ENGINEERING_PLAN.md) | Verified Phase 1 optical, thermal, electrical, mechanical, and DFM/DFA engineering review & risk mitigations |
+| [`docs/AUDIT_REPORT.md`](./docs/AUDIT_REPORT.md) | Zero-trust independent re-derivation of all optical/electrical/thermal/BOM math & kinematic/DFM audit of Rev 10 CAD (C1–C7 blockers) |
 | [`docs/BENCH_MEASUREMENT_GUIDE.md`](./docs/BENCH_MEASUREMENT_GUIDE.md) | Step-by-step caliper & optical bench measurement instructions + copy-paste reply template (Batch 1 at home & Batch 2 on arrival) |
 | [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) | Caliper readings, optical bench tests, and Bambu Lab A1 test-slice fit deltas |
 | [`docs/Mini_Leko_BOM_Materials.xlsx`](./docs/Mini_Leko_BOM_Materials.xlsx) | Complete itemized Excel Bill of Materials (`BOM_Materials` + `Cost_Summary` with live formulas, Conectrol/Amazon EUR prices, build module mapping, status, and explicitly skipped items) |
