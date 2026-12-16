@@ -261,22 +261,40 @@ def build_module_1b_sliding_tube():
 
 
 def _build_flush_circular_cartridge(with_lever_slot=False):
-    """Pro-telephoto FLUSH circular drop-in cartridge (curved R = 34.0 mm + 4-bounce labyrinth + true 88° SK23 arc slot!)."""
+    """
+    Pro-telephoto FLUSH circular drop-in cartridge (curved R = 34.0 mm + 4-bounce labyrinth
+    + true 88° SK23 arc slot + top/bottom compliant PETG click-detent spring arms!).
+    Printed flat (X = vertical build axis) so flex beams have continuous perimeter loops!
+    """
     r_hub = P.mod2_od_mm / 2.0
     xh = P.cart_x_half_mm            # 4.2
     zh = P.cart_z_half_mm            # 28.0
     yf = P.cart_y_far_mm             # -22.5
     step = P.cart_labyrinth_step_mm  # 1.6
+    z_lab = zh + step                # 29.6
 
     with BuildPart() as bp:
         with Locations(Pos(0.0, (yf + 36.0) / 2.0, 0.0)):
             Box(2 * xh, 36.0 - yf, 2 * zh)
         with Locations(Pos(0.0, (yf - step + 36.0) / 2.0, 0.0)):
-            Box(4.0, 36.0 - (yf - step), 2 * (zh + step))
+            Box(4.0, 36.0 - (yf - step), 2 * z_lab)
         with Locations(Pos(0.0, 32.75, 0.0)):
-            Box(12.4, 6.5, 2 * (zh + step))
+            Box(12.4, 6.5, 2 * z_lab)
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_hub, height=16.0, mode=Mode.INTERSECT)
+
+        # Top & bottom compliant PETG click-detent bumps (+0.75 mm rounded ramp on labyrinth crest at Y = +8.0)
+        # + 13.5 mm horizontal flex-relief slot underneath (buried inside solid Mod 2 walls -> 100% light-tight!)
+        for sign_z in (1.0, -1.0):
+            with Locations(Pos(0.0, 8.0, sign_z * (z_lab - 0.75)) * Rot(0, 90, 0)):
+                Cylinder(radius=1.50, height=4.0)
+            # Cantilever flex relief slot (Y = -4.5 .. +10.2, 1.2 mm tall, cleanly outside Ø37.05 SK23 pocket!)
+            with Locations(Pos(0.0, 2.85, sign_z * 26.2)):
+                Box(2 * xh + 1.0, 14.7, 1.2, mode=Mode.SUBTRACT)
+            # Free tip vertical cut at Y = +10.2 so the 14.7 mm beam flexes freely as a true leaf spring!
+            with Locations(Pos(0.0, 10.2, sign_z * 28.0)):
+                Box(2 * xh + 1.0, 1.2, 4.8, mode=Mode.SUBTRACT)
+
         # Subtle finger pull-notch cleanly above top end of 88° lever arc!
         with Locations(Pos(0.0, 21.2, 26.8)):
             Box(7.0, 2.4, 3.0, mode=Mode.SUBTRACT)
@@ -348,7 +366,7 @@ def build_module_2_aperture_hub_and_cartridges():
     with BuildPart() as bp:
         bp.part = hub_core
 
-        pad_z_top = -30.2  # Clears expanded Z = +/-29.6 mm SK23 cartridge labyrinth with zero overlap!
+        pad_z_top = -31.2  # Clears expanded Z = +/-29.6 mm SK23 labyrinth + 0.75 mm click-detent dimple!
         pad_h = pad_z_top - P.tripod_pad_z_bottom_mm
         pad_z_mid = (pad_z_top + P.tripod_pad_z_bottom_mm) / 2.0
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, pad_z_mid)):
@@ -376,13 +394,16 @@ def build_module_2_aperture_hub_and_cartridges():
         with Locations(Pos(-33.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=28.2, height=6.5, mode=Mode.SUBTRACT)
 
-        # Flush curved drop-in labyrinth slot (+Y entry)
+        # Flush curved drop-in labyrinth slot (+Y entry) + matching top/bottom click-detent receiving dimples!
         with Locations(Pos(0.0, (yf + 36.0) / 2.0, 0.0)):
             Box(2 * xh, 36.0 - yf, 2 * zh, mode=Mode.SUBTRACT)
         with Locations(Pos(0.0, (yf - step + 36.0) / 2.0, 0.0)):
             Box(4.0, 36.0 - (yf - step), 2 * (zh + step), mode=Mode.SUBTRACT)
         with Locations(Pos(0.0, 32.75, 0.0)):
             Box(12.4, 6.5, 2 * (zh + step), mode=Mode.SUBTRACT)
+        for sign_z in (1.0, -1.0):
+            with Locations(Pos(0.0, 8.0, sign_z * (zh + step - 0.75)) * Rot(0, 90, 0)):
+                Cylinder(radius=1.50, height=4.0, mode=Mode.SUBTRACT)
 
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, P.tripod_pad_z_bottom_mm + P.tripod_bushing_len_mm / 2.0)):
             Cylinder(radius=P.tripod_bushing_od_mm / 2.0, height=P.tripod_bushing_len_mm + 0.1, mode=Mode.SUBTRACT)
