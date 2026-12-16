@@ -103,6 +103,7 @@ Remember our locked Rev 6 layout: the `NP-FZ100` drops **vertically straight dow
 ## BATCH 2 — Parts Arriving in Transit *(Measure Upon Delivery)*
 
 ### 5. All-Metal `SK23` Mechanical Iris (`Ø 1.5–23 mm`) *(Module 2 — 1-Piece Print-Pause Cartridge)*
+> **Visual How-To Diagram:** [`docs/photos/batch2/sk23_measurement_howto.png`](./photos/batch2/sk23_measurement_howto.png) *(Arrived 2026-12-16!)*
 
 - **Exact Outer Diameter (OD):** Average of 2–3 axes (nominal `~37.0 mm`).
 - **Body Axial Thickness:** Caliper front face to rear face (nominal `~7.0 mm`; note if either side has a raised step/lip).
@@ -138,7 +139,7 @@ Remember our locked Rev 6 layout: the `NP-FZ100` drops **vertically straight dow
 
 *(We will position the exact PCB card guides and Top Lid trimpot calibration holes from these numbers!)*
 
-- **Hosyond `ZK-5KX` Buck-Boost Module:**
+- **Hosyond `ZK-5KX` Buck-Boost Module:** *(Arrived 2026-12-16 — Visual How-To Diagram: [`docs/photos/batch2/zk5kx_measurement_howto.png`](./photos/batch2/zk5kx_measurement_howto.png))*
   - **Front Bezel Outer Size (`W × H`)** and **Bezel Thickness**
   - **Snap-In Panel Cutout Required (`W × H`)** *(measure body behind bezel + snap-tab latch width)*
   - **Total Body Depth Behind Bezel** — measure ALL THE WAY to the very back of the rear PCB, heatsink, mini fan, and **green screw-terminal block** (plus note whether the screw terminals face straight back or up/down so we leave wire bend clearance!).
