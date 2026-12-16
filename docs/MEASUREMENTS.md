@@ -43,15 +43,17 @@
 
 ---
 
-## 3. All-Metal `SK23` Mechanical Iris — Ø 1.5–23 mm (Module 2) *(On Arrival)*
+## 3. All-Metal `SK23` Mechanical Iris — Ø 1.5–23 mm (Module 2) *(Batch 2 — VERIFIED 2026-12-16!)*
+
+> **Reference photos & guide:** [`sk23_closed_top_ortho_ruler.jpg`](./photos/batch2/sk23_closed_top_ortho_ruler.jpg), [`sk23_open_top_ortho_ruler.jpg`](./photos/batch2/sk23_open_top_ortho_ruler.jpg), [`sk23_measurement_howto.png`](./photos/batch2/sk23_measurement_howto.png)
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Selected mechanism | `All-metal SK23 iris (1.5–23 mm, permanent mount in Module 2)` | 12–14 steel blades; max spot `6.6 cm @ 35 cm` to `48.8 cm @ 2.0 m`, zero lux/`f/` loss |
-| Exact outer diameter (OD) | `TBD` | Nominal `~37.0 mm` — caliper across 2–3 axes |
-| Body axial thickness | `TBD` | Nominal `~5.5–7.0 mm` — caliper body thickness (excluding handle protrusion if stepped) |
-| Actuation lever geometry & travel arc | `TBD` | Pin diameter/thread (removable?), radial overhang past OD, axial offset, and full open-to-closed sweep angle (`deg`) |
-| Blade plane axial offset | `TBD` | Distance from front/rear iris housing face to actual blade plane (focal datum) |
+| Selected mechanism | **All-metal `SK23` iris (`1.52–23.51 mm` verified; 12 steel blades, 1-piece print-pause cartridge)** | Removable threaded lever pin = **ZERO nozzle-crash risk** during Bambu A1 print-pause! |
+| Exact outer diameter (OD) | **`37.05 mm`** *(caliper `37.0–37.1 mm`)* | Verified circular (`1560 × 1560 px` in closed photo) |
+| Body axial thickness | **`7.0 mm`** | Caliper verified (`7.0 mm` total ring thickness) |
+| Actuation lever geometry & travel arc | **Removable threaded pin (`Ø 2.28 mm`, `7.84 mm` overhang past rim); Exact sweep = `85.3°`** | **Two HUGE catches from photos:** (1) **`85.3°` sweep** (`1.52 mm` → `23.51 mm`) requires a `~92°` curved arc slot in Cartridge A & Module 2 (nearly 2× wider than our Rev 8 placeholder!); (2) factory `7.84 mm` pin ends at `R = 26.4 mm` (inside `R = 34.0 mm` Mod 2 barrel) → add a **printed slip-on thumb extension sleeve** (or longer screw in tapped hole) reaching `R ≈ 43 mm`! |
+| Blade plane & pin axial offset | `~3.5 mm centered (quick depth check pending)` | Verify front face → steel blades & front face → pin center with caliper depth tail (nominally centered in `7.0 mm` ring) |
 
 ---
 
@@ -70,7 +72,7 @@
 | COB emission surface height above heatsink base | `TBD` | *(On arrival)* COB is `13.5 × 13.5 × 1.7 mm` + thermal adhesive |
 | Optimal COB → condenser distance | `TBD` | *(On arrival)* Bench test with COB powered behind condenser (flatter face toward COB) until `SK23` fills uniformly without hotspots |
 | Wire routing & NTC cable exit side | `TBD` | *(On arrival)* Note side/clearance for COB + NTC + fan leads |
-| Hosyond `ZK-5KX` bezel OD, snap-in panel cutout (`W × H`) & rear depth | `TBD` | *(On arrival)* Include rear screw-terminal block & wire bend radius |
+| Hosyond `ZK-5KX` bezel OD, snap-in panel cutout (`W × H`) & rear depth | **Bezel `79.1 × 42.7 × 2.3 mm`; Rear cutout `71.45 × 38.85 mm`; Depth `46.3 mm`** *(VERIFIED 2026-12-16!)* | Photos ([`front`](./photos/batch2/zk5kx_front_bezel_ortho_ruler.jpg), [`side`](./photos/batch2/zk5kx_side_profile_ortho_ruler.jpg), [`rear`](./photos/batch2/zk5kx_rear_fan_terminals_ortho.jpg)): **HUGE catch — cutout is `71.4–71.5 × 38.8–38.9 mm` (`3.5 mm` narrower than generic `75 mm` datasheet!)**. Side (`±Y`) spring clips (`11.9 mm` tall) have 3 ratchet teeth at **`1.15 / 2.23 / 3.31 mm`** behind bezel (locks dead-on our `3.2 mm` PETG rear wall!). Gray shell = `23.7 mm` deep; total depth to `30×30 mm` 5 V top-mounted mini-fan screw heads = **`46.3 mm`**. Blue 4-pin screw terminal block (`16.1 mm` wide) sits at **bottom (`-Z`)**, `23.5–30.5 mm` behind bezel, with wires exiting **straight DOWN (`-Z`)** → wire outside first, feed through cutout, snap in, leaving `≥ 5–6 mm` wire-bend clearance under rear body! |
 | `LM2577` step-up PCB (`L × W × H`) & mounting holes | `TBD` | *(On arrival)* Measure PCB footprint, trimpot access height, and corner hole spacing |
 | Trimmed NTC + `IRLZ24N` fan controller protoboard (`L × W × H`) | `TBD` | *(After soldering)* Measure finished trimmed perfboard including `100 µF` cap & TO-220 height |
 
