@@ -78,12 +78,15 @@
 
 ---
 
-## 5. Fasteners & Thread Hardware — Modules 1, 2, 3A *(Unblocked Now — Batch 1)*
+## 5. Fasteners & Thread Hardware — Modules 1, 2, 3A *(Zero-`M3` Combo Locked 2026-12-17: `15× M2` + `2× M4`!)*
+
+> **Reference photo:** [`brass_inserts_m2_m4_kit.jpg`](./photos/batch1/brass_inserts_m2_m4_kit.jpg) *(330-pc Brass Hot Melt Nut Kit verified 2026-12-17)*
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| `M3` brass heat-set insert (`knurl OD × length`, pilot step `OD` if any) | `TBD` | Caliper outer knurl diameter, unknurled pilot nose diameter, and total length |
-| `M3` socket-head cap screw (`head OD × head height`, threaded length) | `TBD` | Needed for press-fit 3D-printed thumb knobs (focus lock, lens clamp, rear bayonet lock) and `SK23` / condenser retainer screws |
+| Brass **`M2`** heat-set inserts *(15× used: condenser 3, fan shroud 4, tray-to-cage 4, canopy lid 4)* | **`M2 × 4.0 × Ø 3.2 mm`** *(VERIFIED from kit; 30 pcs in box!)* | Final PETG pilot hole target: **`Ø 2.85–2.90 mm` (`-0.30 mm` undersize) × `5.0 mm` deep** (`+1.0 mm` melt relief; held at nominal `3.2 mm` until Phase 4 test bar!) |
+| Brass **`M4`** heat-set inserts *(2× used: Focus lock `1`, PL ring lock `1`)* | **`M4 × 6.0 × Ø 6.0 mm`** (Focus lock) & **`M4 × 4.0 × Ø 6.0 mm`** (PL ring lock) *(VERIFIED; 10 pcs each!)* | Final PETG pilot hole target: **`Ø 5.55–5.65 mm` (`-0.40 mm` undersize) × `L + 1.0 mm` deep** (`7.0 mm` / `5.0 mm`; held at nominal `6.0 mm` until Phase 4!) |
+| **`M2` & `M4`** socket-head cap screws (`head OD × head H`, available lengths) | `TBD` *(verify lengths on hand: `M2 × 6–10 mm` & `M4 × 14–20 mm`)* | Caliper `M4` screw head `OD × H` for press-fit 3D-printed thumb knobs (focus lock + PL ring lock) and confirm `M2` lengths for lid/shroud/condenser/tray |
 | `1/4"-20` tripod mount hardware (`3/8"-to-1/4"` camera bushing vs. `1/4"-20` hex nut) | `TBD` | Specify which part you found + caliper OD / across-flats × height/length |
 
 ---

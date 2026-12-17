@@ -58,6 +58,8 @@ class ConceptParams:
     tol_npfz100_chute_total_mm: float = 0.0    # Final target: +0.40 mm total (+0.20 mm/wall)
     tol_npfz100_meltin_slot_mm: float = 0.0    # Heat-set melt-in: 0.00 to -0.05 mm vs real blade thickness!
     tol_heatsink_rib_slide_mm: float = 0.0     # Final target: +0.35 mm corner slide-in
+    tol_m2_insert_undersize_mm: float = 0.0    # Final target: -0.30 mm (Ø 2.90 mm PETG pilot for 3.2 mm knurl OD!)
+    tol_m4_insert_undersize_mm: float = 0.0    # Final target: -0.40 mm (Ø 5.60 mm PETG pilot for 6.0 mm knurl OD!)
 
     # Condenser zero-rattle axial clamp take-up gap (outer M3 flange sits 0.80 mm behind seat shoulder!)
     condenser_clamp_takeup_gap_mm: float = 0.80
@@ -215,12 +217,19 @@ class ConceptParams:
     ntc_pcb_thick_y_mm: float = 13.0
     ntc_pcb_height_z_mm: float = 24.0
 
-    # Fasteners (PLACEHOLDERS until final Batch 1 caliper readings; main power switch removed — switchless ZK-5KX SW + top-pull NP-FZ100!)
-    m3_insert_od_mm: float = 4.6
-    m3_insert_len_mm: float = 5.0
-    thumb_knob_od_mm: float = 13.0
-    thumb_knob_len_mm: float = 8.0
-    pl_lock_knob_od_mm: float = 11.0      # Compact Ø 11 x 7 mm knob clears both Tripod (-42) & Tray (+35) across 0..+45°!
+    # [VERIFIED REAL] Fasteners (15x M2 + 2x M4 = ZERO M3s used! Verified from Brass Hot Melt Nut Kit photo 2026-12-17!)
+    # M2x4x3.2 (30 pcs in kit): Condenser (3), Fan shroud (4), Tray-to-cage (4), Canopy lid (4) = 15 pcs!
+    m2_insert_od_mm: float = 3.2
+    m2_insert_len_mm: float = 4.0
+    m2_clearance_dia_mm: float = 2.3
+    # M4x6x6 (10 pcs) -> Mod 1A Focus Lock | M4x4x6 (10 pcs) -> Mod 2 PL Ring Lock = 2 pcs!
+    m4_insert_od_mm: float = 6.0
+    m4_focus_insert_len_mm: float = 6.0
+    m4_pl_insert_len_mm: float = 4.0
+    m4_clearance_dia_mm: float = 4.3
+    thumb_knob_od_mm: float = 15.0            # Beefy Ø 15 x 8.5 mm M4 focus lock thumb knob!
+    thumb_knob_len_mm: float = 8.5
+    pl_lock_knob_od_mm: float = 12.0          # Compact Ø 12 x 7 mm M4 PL lock knob (clears Tripod -42 & Tray +35 @ +45°!)
     pl_lock_knob_len_mm: float = 7.0
 
 

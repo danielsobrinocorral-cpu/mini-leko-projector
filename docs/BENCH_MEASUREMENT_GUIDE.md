@@ -1,7 +1,7 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
-> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 11b Concept Mockup (Switchless)** into exact, Bambu Lab A1-printable CAD parts and test slices.  
-> **Progress (2026-12-17):** **5 of 8 hardware groups COMPLETED & VERIFIED** (`Reflecta 90 mm` — *optional 10s caliper on stepped collar under knurled head*, `Ø 37.90 mm Condenser`, `NP-FZ100`, `SK23`, `ZK-5KX`; main power switch **eliminated**!). Remaining: Batch 1 Item #4 (M3 inserts/SHCS + `1/4"-20` tripod hardware + DIY thin brass blade stock) + Batch 2 Items #6–7 (cut heatsink/fan/COB `20–45 mm` bench sweep, `LM2577`, soldered `NTC` PCB).  
+> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 12 Concept Mockup (Zero-`M3` + Switchless)** into exact, Bambu Lab A1-printable CAD parts and test slices.  
+> **Progress (2026-12-17):** **Brass `M2 × 4 × 3.2` & `M4 × 4/6 × 6` inserts VERIFIED!** Remaining Batch 1: `M2`/`M4` screw head/length check, `1/4"-20` tripod hardware, `2.8 mm` brass Faston blade check (optional Reflecta stepped-collar check) + Batch 2: cut heatsink/fan/COB `20–45 mm` bench sweep, `LM2577`, soldered `NTC` PCB.  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
 ---
@@ -81,19 +81,15 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-### 4. Fasteners & `1/4"-20` Tripod Hardware *(Modules 1, 2, 3A — Main Power Switch Omitted!)*
+### 4. Fasteners & `1/4"-20` Tripod Hardware *(Zero-`M3` Combo Locked: `15× M2` + `2× M4`; Switch Omitted!)*
 
-- **Brass `M3` Heat-Set Inserts:**
-  - **Outer Knurl Diameter (OD)**
-  - **Unknurled Pilot Nose OD** *(if it has a smaller smooth tip at the bottom)*
-  - **Total Length**
-- **`M3` Socket-Head Cap Screws (SHCS):**
-  - **Head OD** and **Head Height** *(for press-fit printed thumb knobs & lid counterbores)*
-  - **Available Threaded Lengths** you have on hand (e.g., `8 mm`, `10 mm`, `12 mm`, `16 mm`, `20 mm`).
+- **Brass Heat-Set Inserts:** ✅ **VERIFIED (2026-12-17)** from kit photo ([`brass_inserts_m2_m4_kit.jpg`](./photos/batch1/brass_inserts_m2_m4_kit.jpg)): `15× M2 × 4 × Ø 3.2 mm` (PETG pilot `Ø 2.90 × 5.0 mm`) + `1× M4 × 6 × Ø 6.0 mm` (focus lock) + `1× M4 × 4 × Ø 6.0 mm` (PL ring lock, PETG pilot `Ø 5.60`).
+- **`M2` & `M4` Socket-Head Cap Screws (SHCS):**
+  - **Confirm available lengths:** `M2` (`6–10 mm`) and `M4` (`14–20 mm` for the 2 thumb knobs).
+  - **Caliper `M4` Head OD & Head Height** *(for press-fit 3D-printed focus & PL-ring thumb knobs)*.
 - **`1/4"-20` Tripod Hardware (From Your Spare Photo Hardware Box):**
   - Tell me **which part** you're using: a **`3/8"-16 to 1/4"-20` brass reducer bushing** OR a **`1/4"-20` steel hex nut** (or heat-set insert).
   - Caliper its **Outer Diameter** *(or **Across-Flats width** if hex nut)* and **Total Height/Length**.
-- *(Main power switch **SKIPPED** per 2026-12-17 switchless decision — toggle COB via `ZK-5KX SW`, pull `NP-FZ100` out for `0.00 mA` off!)*
 
 ---
 

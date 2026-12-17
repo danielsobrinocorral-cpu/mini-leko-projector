@@ -132,28 +132,28 @@ def _make_npfz100_prism(x_c, y_c, z_bot, height, full_step=True):
 
 
 def _make_focus_thumb_knob(label_prefix, x_pos, z_center):
-    """Sole ergonomic M3 knurled thumb knob + brass insert on Module 1A focus lock."""
+    """Sole ergonomic M4 knurled thumb knob + REAL M4x6x6 brass insert on Module 1A focus lock."""
     with BuildPart() as knob_bp:
-        with Locations(Pos(x_pos, -12.5, z_center) * Rot(90, 0, 0)):
-            Cylinder(radius=P.thumb_knob_od_mm / 2.0, height=P.thumb_knob_len_mm)
+        with Locations(Pos(x_pos, -13.25, z_center) * Rot(90, 0, 0)):
+            Cylinder(radius=P.thumb_knob_od_mm / 2.0, height=P.thumb_knob_len_mm)  # Y = -17.5 .. -9.0
             for a in range(0, 360, 45):
                 rad = math.radians(a)
                 fx = (P.thumb_knob_od_mm / 2.0 + 0.25) * math.cos(rad)
                 fy = (P.thumb_knob_od_mm / 2.0 + 0.25) * math.sin(rad)
                 with Locations(Pos(fx, fy, 0)):
                     Cylinder(radius=1.1, height=P.thumb_knob_len_mm + 0.2, mode=Mode.SUBTRACT)
-        with Locations(Pos(x_pos, -1.0, z_center) * Rot(90, 0, 0)):
-            Cylinder(radius=1.50, height=15.0)
+        with Locations(Pos(x_pos, -0.5, z_center) * Rot(90, 0, 0)):
+            Cylinder(radius=2.00, height=17.0)                                    # M4 shank Y = -9.0 .. +8.0
     knob = knob_bp.part
-    knob.label = f"{label_prefix}_M3_ThumbKnob"
+    knob.label = f"{label_prefix}_M4_ThumbKnob"
     knob.color = Color(0.85, 0.45, 0.14)
 
     with BuildPart() as ins_bp:
-        with Locations(Pos(x_pos, 4.0, z_center) * Rot(90, 0, 0)):
-            Cylinder(radius=P.m3_insert_od_mm / 2.0, height=P.m3_insert_len_mm)
-            Cylinder(radius=1.50, height=P.m3_insert_len_mm + 0.2, mode=Mode.SUBTRACT)
+        with Locations(Pos(x_pos, 5.0, z_center) * Rot(90, 0, 0)):                # M4x6x6 seated Y = +2.0 .. +8.0
+            Cylinder(radius=P.m4_insert_od_mm / 2.0, height=P.m4_focus_insert_len_mm)
+            Cylinder(radius=2.00, height=P.m4_focus_insert_len_mm + 0.2, mode=Mode.SUBTRACT)
     ins = ins_bp.part
-    ins.label = f"{label_prefix}_Brass_M3_Insert"
+    ins.label = f"{label_prefix}_Brass_M4x6x6_Insert"
     ins.color = Color(0.83, 0.68, 0.22)
     return [knob, ins]
 
@@ -182,22 +182,23 @@ def build_module_1a_outer_barrel():
     body = _revolve_x_profile(pts)
 
     clamp_x_mid = P.mod1a_x_front_mm - P.mod1a_clamp_len_mm / 2.0  # 76.0 (clamp X = 68.0..84.0)
-    bolt_z = r_out + 5.5
+    bolt_z = r_out + 7.0  # 39.0 -> Ø 15 mm M4 thumb knob clears R = 32.0 mm barrel by +0.79 mm!
 
     with BuildPart() as bp:
         bp.part = body
-        with Locations(Pos(clamp_x_mid, 0.0, r_out + 4.0)):
-            Box(P.mod1a_clamp_len_mm, 17.0, 14.0)
+        with Locations(Pos(clamp_x_mid, 0.0, r_out + 5.5)):
+            Box(P.mod1a_clamp_len_mm, 18.0, 16.0)
         # Anti-rotation bottom key rib (X = 34..78 mm; stays engaged inside Mod 1B keyway across entire 42 mm stroke!)
         with Locations(Pos(56.0, 0.0, -(r_bore - P.mod1b_key_depth_mm / 2.0))):
             Box(44.0, P.mod1b_key_width_mm - 0.4, P.mod1b_key_depth_mm)
         # Light-tight axial top split strictly over X = 68.0..84.0 (Mod1B solid barrel ALWAYS sits underneath across full stroke!)
         with Locations(Pos(clamp_x_mid + 0.5, 0.0, r_out)):
-            Box(P.mod1a_clamp_len_mm + 1.0, 2.0, 24.0, mode=Mode.SUBTRACT)
+            Box(P.mod1a_clamp_len_mm + 1.0, 2.0, 28.0, mode=Mode.SUBTRACT)
+        # M4 clearance bore + REAL M4x6x6 brass insert pocket (Y = +2.0 .. +8.0 -> >=1.4 mm wall everywhere!)
         with Locations(Pos(clamp_x_mid, 0.0, bolt_z) * Rot(90, 0, 0)):
-            Cylinder(radius=1.65, height=19.0, mode=Mode.SUBTRACT)
-        with Locations(Pos(clamp_x_mid, 4.0, bolt_z) * Rot(90, 0, 0)):
-            Cylinder(radius=P.m3_insert_od_mm / 2.0, height=5.0, mode=Mode.SUBTRACT)
+            Cylinder(radius=P.m4_clearance_dia_mm / 2.0, height=20.0, mode=Mode.SUBTRACT)
+        with Locations(Pos(clamp_x_mid, 5.0, bolt_z) * Rot(90, 0, 0)):
+            Cylinder(radius=(P.m4_insert_od_mm + P.tol_m4_insert_undersize_mm) / 2.0, height=P.m4_focus_insert_len_mm, mode=Mode.SUBTRACT)
 
     part = bp.part
     part.label = "Mod1A_Outer_Optical_Barrel_42mmStroke_PETG"
@@ -437,12 +438,13 @@ def build_module_2_aperture_hub_and_cartridges():
         ret_bore_len = P.condenser_x_rear_rim_mm - (-26.0)
         with Locations(Pos(-26.0 + ret_bore_len / 2.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_retainer_od, height=ret_bore_len, mode=Mode.SUBTRACT)
-        # 3x M3 BRASS-INSERT PILOT HOLES cut directly into Module 2 condenser shoulder at R = 23.2 mm!
-        with Locations(Pos(P.condenser_x_rear_rim_mm + 2.5, 0.0, 0.0) * Rot(0, 90, 0)):
+        # 3x REAL M2x4x3.2 BRASS-INSERT PILOT HOLES in Module 2 condenser shoulder at R = 23.2 mm!
+        # (+2.65 mm solid PETG wall separating every hot brass insert from Ø 37.90 mm glass bore!)
+        with Locations(Pos(P.condenser_x_rear_rim_mm + 2.2, 0.0, 0.0) * Rot(0, 90, 0)):
             for deg in (30, 150, 270):
                 rad = math.radians(deg)
                 with Locations(Pos(r_ret_bolt * math.cos(rad), r_ret_bolt * math.sin(rad), 0.0)):
-                    Cylinder(radius=P.m3_insert_od_mm / 2.0, height=5.2, mode=Mode.SUBTRACT)
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=P.m2_insert_len_mm + 0.5, mode=Mode.SUBTRACT)
         with Locations(Pos(-28.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_spigot_in, height=4.1, mode=Mode.SUBTRACT)
 
@@ -486,21 +488,21 @@ def build_module_2_aperture_hub_and_cartridges():
         # Right (+Y) compact low-profile finger-turn wing (R_tip = 43.0, Z = +/-4.5 -> +1.4 mm clear of Tray @ +45°!)
         with Locations(Pos(-30.0, r_pl_out + 2.0, 0.0)):
             Box(7.0, 5.0, 9.0)
-        # Left (-Y) M3 lock boss centered at X = -28.6 mm (aligned directly over Mod 2 R=35.2 thrust lug!)
-        with Locations(Pos(-28.6, -(r_pl_out + 2.0), 0.0)):
-            Box(7.2, 5.0, 10.0)
+        # Left (-Y) M4x4x6 lock boss centered at X = -29.4 mm (8.8 mm wide X=-33.8..-25.0 -> 1.4 mm walls around Ø6.0 insert!)
+        with Locations(Pos(-29.4, -(r_pl_out + 2.0), 0.0)):
+            Box(8.8, 5.0, 11.0)
         # Subtle knurl flutes around outer collar (skipping wings)
         for deg in range(15, 360, 15):
-            if abs((deg % 180) - 0) < 14 or abs((deg % 180) - 180) < 14:
+            if abs((deg % 180) - 0) < 16 or abs((deg % 180) - 180) < 16:
                 continue
             rad = math.radians(deg)
             with Locations(Pos(-30.5, (r_pl_out + 0.35) * math.cos(rad), (r_pl_out + 0.35) * math.sin(rad)) * Rot(0, 90, 0)):
                 Cylinder(radius=0.85, height=9.0, mode=Mode.SUBTRACT)
-        # M3 brass-insert bore & radial through-hole on left (-Y) boss at X = -28.6 mm -> screw presses directly on Mod 2!
-        with Locations(Pos(-28.6, -40.5, 0.0) * Rot(90, 0, 0)):
-            Cylinder(radius=P.m3_insert_od_mm / 2.0, height=5.2, mode=Mode.SUBTRACT)
-        with Locations(Pos(-28.6, -37.0, 0.0) * Rot(90, 0, 0)):
-            Cylinder(radius=1.60, height=5.0, mode=Mode.SUBTRACT)
+        # REAL M4x4x6 brass-insert bore (flush at Y=-43..-39) & full radial M4 through-hole at X = -29.4 mm!
+        with Locations(Pos(-29.4, -41.0, 0.0) * Rot(90, 0, 0)):
+            Cylinder(radius=(P.m4_insert_od_mm + P.tol_m4_insert_undersize_mm) / 2.0, height=P.m4_pl_insert_len_mm + 0.2, mode=Mode.SUBTRACT)
+        with Locations(Pos(-29.4, -39.0, 0.0) * Rot(90, 0, 0)):
+            Cylinder(radius=P.m4_clearance_dia_mm / 2.0, height=9.0, mode=Mode.SUBTRACT)
     pl_ring = pl_bp.part
     pl_ring.label = "Mod2_Part2E_CinemaPL_BreechLock_Ring_0degTwist_PETG"
     pl_ring.color = Color(0.28, 0.33, 0.40)
@@ -584,27 +586,27 @@ def build_module_2_aperture_hub_and_cartridges():
             for deg in (30, 150, 270):
                 rad = math.radians(deg)
                 with Locations(Pos(r_ret_bolt * math.cos(rad), r_ret_bolt * math.sin(rad), 0.0)):
-                    Cylinder(radius=1.6, height=ret_len + 0.5, mode=Mode.SUBTRACT)
+                    Cylinder(radius=P.m2_clearance_dia_mm / 2.0, height=ret_len + 0.5, mode=Mode.SUBTRACT)
     retainer = ret_bp.part
     retainer.label = "Mod2_Condenser_ZeroRattle_TangentialClampRing_R23_2_PETG"
     retainer.color = Color(0.32, 0.35, 0.40)
 
-    # C1: Compact Captive M3 Cinema PL Lock Thumb Knob & Brass Insert at X = -28.6 mm (screw tip clamps Mod 2 @ Y = -35.2!)
+    # C1 + Rev 12: Compact Captive M4 Cinema PL Lock Thumb Knob & REAL M4x4x6 Insert at X = -29.4 mm (clamps Mod 2 @ Y=-35.2!)
     with BuildPart() as lock_knob_bp:
-        with Locations(Pos(-28.6, -46.5, 0.0) * Rot(90, 0, 0)):
+        with Locations(Pos(-29.4, -46.5, 0.0) * Rot(90, 0, 0)):
             Cylinder(radius=P.pl_lock_knob_od_mm / 2.0, height=P.pl_lock_knob_len_mm)  # Y = -50.0 .. -43.0
-        with Locations(Pos(-28.6, -39.1, 0.0) * Rot(90, 0, 0)):
-            Cylinder(radius=1.50, height=7.8)                                          # Y = -43.0 .. -35.2 (touches Mod 2!)
+        with Locations(Pos(-29.4, -39.1, 0.0) * Rot(90, 0, 0)):
+            Cylinder(radius=2.00, height=7.8)                                          # M4 shank Y = -43.0 .. -35.2!
     lock_knob = lock_knob_bp.part
-    lock_knob.label = "Mod2_PLRingLock_M3_ThumbKnob"
+    lock_knob.label = "Mod2_PLRingLock_M4_ThumbKnob"
     lock_knob.color = Color(0.85, 0.45, 0.14)
 
     with BuildPart() as lock_ins_bp:
-        with Locations(Pos(-28.6, -40.5, 0.0) * Rot(90, 0, 0)):
-            Cylinder(radius=P.m3_insert_od_mm / 2.0, height=5.0)
-            Cylinder(radius=1.50, height=5.5, mode=Mode.SUBTRACT)
+        with Locations(Pos(-29.4, -41.0, 0.0) * Rot(90, 0, 0)):
+            Cylinder(radius=P.m4_insert_od_mm / 2.0, height=P.m4_pl_insert_len_mm)     # M4x4x6 flush Y = -43.0 .. -39.0
+            Cylinder(radius=2.00, height=P.m4_pl_insert_len_mm + 0.5, mode=Mode.SUBTRACT)
     lock_ins = lock_ins_bp.part
-    lock_ins.label = "Mod2_PLRingLock_Brass_M3_Insert"
+    lock_ins.label = "Mod2_PLRingLock_Brass_M4x4x6_Insert"
     lock_ins.color = Color(0.83, 0.68, 0.22)
 
     return [hub, pl_ring, cart_sk23, sk23_ext, retainer, lock_knob, lock_ins], cart_gobo
@@ -712,8 +714,9 @@ def build_module_3a_buildable_subassembly():
             for sign_y in (1.0, -1.0):
                 with Locations(Pos(px, sign_y * 23.0, 32.5)):
                     Box(plen, 10.0, 5.0)
-                with Locations(Pos(px, sign_y * 23.0, 32.5)):
-                    Cylinder(radius=P.m3_insert_od_mm / 2.0, height=5.1, mode=Mode.SUBTRACT)
+                # 4x REAL M2x4x3.2 brass inserts joining Dorsal Tray to Heatsink Cage!
+                with Locations(Pos(px, sign_y * 23.0, 32.8)):
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=P.m2_insert_len_mm + 0.5, mode=Mode.SUBTRACT)
         # Central wire pass-through chimney (X = -48..-37, Z = 28..35)
         with Locations(Pos(-42.5, 0.0, 32.5)):
             Box(11.0, 26.0, 5.0)
@@ -733,8 +736,8 @@ def build_module_3a_buildable_subassembly():
                     Box(rib_len_x, 2.4, 5.6)
                 with Locations(Pos(hs_x_front + 1.2, sign_y * 23.5, sign_z * 23.5)):
                     Box(2.4, 6.0, 6.0)
-                with Locations(Pos(-88.5, sign_y * 26.2, sign_z * 26.5) * Rot(0, 90, 0)):
-                    Cylinder(radius=2.3, height=5.5, mode=Mode.SUBTRACT)
+                with Locations(Pos(-88.8, sign_y * 26.2, sign_z * 26.5) * Rot(0, 90, 0)):
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=P.m2_insert_len_mm + 0.5, mode=Mode.SUBTRACT)
 
         # C2: TRUE 2-BOUNCE OPEN V-CHEVRON LIGHT-TRAP VENT CHANNELS on +/-Y (102 mm² total open air, 0 straight-ray leaks!)
         for sign_y in (1.0, -1.0):
@@ -788,7 +791,7 @@ def build_module_3a_buildable_subassembly():
         for sign_y in (1.0, -1.0):
             for sign_z in (1.0, -1.0):
                 with Locations(Pos(shroud_x_mid, sign_y * 26.2, sign_z * 26.5) * Rot(0, 90, 0)):
-                    Cylinder(radius=1.65, height=shroud_t + 1.0, mode=Mode.SUBTRACT)
+                    Cylinder(radius=P.m2_clearance_dia_mm / 2.0, height=shroud_t + 1.0, mode=Mode.SUBTRACT)
     fan_shroud = shroud_bp.part
     fan_shroud.label = "Mod3A_Part2_BoltOn_RearFan_SafetyShroud_PETG"
     fan_shroud.color = Color(0.32, 0.36, 0.42)
@@ -833,11 +836,11 @@ def build_module_3a_buildable_subassembly():
             for gy in range(-30, 34, 8):
                 with Locations(Pos(vx, gy, 36.6)):
                     Box(8.0, 4.5, 4.5, mode=Mode.SUBTRACT)
-        # 4x M3 bolt-down clearance bores through Dorsal Tray floor into Heatsink Cage brass inserts!
+        # 4x M2 bolt-down clearance bores through Dorsal Tray floor into Heatsink Cage M2x4x3.2 inserts!
         for px in (-87.0, -42.5):
             for sign_y in (1.0, -1.0):
                 with Locations(Pos(px, sign_y * 23.0, 36.6)):
-                    Cylinder(radius=1.65, height=4.5, mode=Mode.SUBTRACT)
+                    Cylinder(radius=P.m2_clearance_dia_mm / 2.0, height=4.5, mode=Mode.SUBTRACT)
         with Locations(Pos(-42.5, 0.0, 36.6)):
             Box(8.0, 16.0, 4.5, mode=Mode.SUBTRACT)
         with Locations(Pos(-36.5, 18.0, 68.5)):
@@ -908,16 +911,16 @@ def build_module_3a_buildable_subassembly():
                 extrude(amount=8.0)  # X = +21.5 .. +29.5
             tray_bp.part = tray_bp.part + fboss_bp.part
 
-        # Cut the 4 M3 brass-insert pilot holes dead-centered in the 4 solid corner bosses!
-        for lx, ly, lz in [(-84.5, -39.75, 80.75), (-84.5, 39.75, 80.75), (25.5, -39.25, 71.25), (25.5, 39.25, 71.25)]:
+        # Cut the 4 REAL M2x4x3.2 brass-insert pilot holes dead-centered in the 4 solid corner bosses (>2.15 mm walls!)
+        for lx, ly, lz in [(-84.5, -39.75, 81.25), (-84.5, 39.75, 81.25), (25.5, -39.25, 71.75), (25.5, 39.25, 71.75)]:
             with Locations(Pos(lx, ly, lz)):
-                Cylinder(radius=2.3, height=5.6, mode=Mode.SUBTRACT)
+                Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=P.m2_insert_len_mm + 0.6, mode=Mode.SUBTRACT)
 
     dorsal_tray = tray_bp.part
     dorsal_tray.label = "Mod3A_Part3A_OpenTop_DorsalTray_RealZK_BeveledFZ100_PETG"
     dorsal_tray.color = Color(0.22, 0.25, 0.29)
 
-    # --- PART 3A-3B: REMOVABLE 4-SCREW M3 TOP CANOPY LID (w/ Matching Beveled NP-FZ100 Pass-Through!) ---
+    # --- PART 3A-3B: REMOVABLE 4-SCREW M2 TOP CANOPY LID (w/ Matching Beveled NP-FZ100 Pass-Through!) ---
     with BuildPart() as lid_bp:
         lid_bp.part = outer_env & lid_zone
         lid_bp.part = lid_bp.part - chute_lid_cut
@@ -929,10 +932,10 @@ def build_module_3a_buildable_subassembly():
                 Box(4.5, 28.0, 7.0, mode=Mode.SUBTRACT)
         for lx, ly, lz in [(-84.5, -39.75, 85.5), (-84.5, 39.75, 85.5), (25.5, -39.25, 76.5), (25.5, 39.25, 76.5)]:
             with Locations(Pos(lx, ly, lz)):
-                Cylinder(radius=1.65, height=8.0, mode=Mode.SUBTRACT)
+                Cylinder(radius=P.m2_clearance_dia_mm / 2.0, height=8.0, mode=Mode.SUBTRACT)
 
     top_lid = lid_bp.part
-    top_lid.label = "Mod3A_Part3B_Removable_4xM3_CanopyTopLid_PETG"
+    top_lid.label = "Mod3A_Part3B_Removable_4xM2_CanopyTopLid_PETG"
     top_lid.color = Color(0.30, 0.34, 0.40)
 
     return [cob_cage, fan_shroud, dorsal_tray, top_lid]
