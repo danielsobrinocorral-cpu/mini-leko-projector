@@ -14,11 +14,11 @@
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
 | Barrel outer diameter (OD) | **`42.2–42.3 mm`** *(nominal `42.25 mm`)* | Smooth `Ø 42.25 mm` rear cylinder (`~67.5 mm` long) with recessed helical focusing grooves (not raised ribs) |
-| Front knurled rim (OD × length) | **`Ø 62.0 mm × 15.5 mm`** | Large factory knurled front head (+ `~1.5–2 mm` stepped collar underneath); serves as natural front push-pull grip |
+| Front knurled rim (OD × length) | **`Ø 62.0 mm × 15.5 mm`** *(+ `~1.5–2.0 mm` wider stepped collar underneath — **caliper OD & height before final print!**)* | Large factory knurled front head serving as natural front push-pull grip; side photo shows a wider stepped collar beneath it that may trim smooth `Ø 42.25` length from `67.5` to `~65.5 mm` |
 | Barrel total length | **`~83.0 mm`** | End-to-end (narrow rear barrel rim to big front rim; verified via caliper & ortho ruler) |
 | Barrel retaining/guide features | **Recessed helical focusing grooves (`~19.2 mm` pitch)** | Two recessed spiral tracks on lower `~30 mm` of `Ø 42.25 mm` barrel — slides cleanly into smooth bore and allows hidden axial lock/pin or light adhesive |
 | Rear glass recess depth | **`~27.7 mm`** | Rear optical element recessed `~27.7 mm` inside narrow rear barrel rim (generous safe clearance for Module 1B rear seating shoulder) |
-| Empirical flange-to-focal-plane distance at ∞ | **`~35.8 mm`** *(derived from `2.0 m`; sun reading `~30 mm`)* | Right-way-around optical fit ($f = 90\text{ mm}$, front principal plane $\delta_H \approx 30\text{ mm}$ behind `Ø 62 mm` front rim → $D_\infty \approx 40 - 4.2 = 35.8\text{ mm}$) |
+| Empirical flange-to-focal-plane distance at ∞ | **`~35.8 mm`** *(derived from `2.0 m`; sun reading `~30 mm` — **quick distant-skyline re-check recommended!**)* | Right-way-around optical fit ($f = 90\text{ mm}$, $\delta_H \approx 30\text{ mm}$ → $D_\infty \approx 35.8\text{ mm}$); note `5.8 mm` gap vs handheld sun `~30 mm` reading — if true $D_\infty \approx 30\text{ mm}$, inward margin at `30.0 mm` would be `0 mm` |
 | Empirical distance at ~2.0 m throw | **`~40.0 mm`** | Right-way-around re-check (2026-12-16): big `Ø 62 mm` front facing lamp at `2.0 m` → narrow rear rim to sharp white card |
 | Empirical distance at ~0.50 m throw | **`~55.0 mm`** | Right-way-around re-check (`+15 mm` vs `2.0 m`, matching thin-lens `+14.2 mm` to `< 1 mm`!) |
 | Empirical distance at ~0.35 m throw | **`~60.0–64.0 mm`** *(bench reading `~60 mm`)* | Right-way-around re-check (`+20 mm` measured vs `+23.8 mm` thin-lens theoretical; well within handheld ruler tolerance) |
@@ -37,7 +37,7 @@
 | Center thickness | **`13.00 mm`** *(photo cross-check: `13.01 mm`!)* | Caliper `13.0 mm` agrees with OD-calibrated photo (`4.77 + 0.91 + 7.33 = 13.01 mm`) to **`0.01 mm`**! |
 | Flatter face (rear → COB) | **Sag `4.77 mm` \| `R_flat = 40.1 mm`** *(RMS `0.036 mm`)* | Circle-fit directly on `DSC04683.JPG` (top face in photo); mounts **REARWARD facing the 12.4 W COB** |
 | Steeper face (front → `SK23` iris) | **Sag `7.33 mm` \| `R_steep = 28.1 mm`** | Mounts **FORWARD facing the `SK23` iris**! **Critical clearance catch:** protrudes `7.33 mm` forward of the equatorial rim → Module 2 seat must sit **`~9.0–9.5 mm`** behind the `SK23` rear face so glass apex clears steel blades safely! |
-| Empirical & derived focal length (`f`) | **`~23–28 mm` BFL** *(sun-to-card; thick-lens `EFL ≈ 33.8 mm`, `BFL ≈ 28.3 mm` @ $n=1.52$)* | Lensmaker's thick-lens calculation ($R_1 = 28.1\text{ mm}$, $R_2 = -40.1\text{ mm}$, $t = 13.0\text{ mm}$) matches bench sun-to-card `23–28 mm` dead-on (`~f/0.89` high-NA condenser!). Final COB spacing gets bench-tuned in Batch 2 |
+| Empirical & derived focal length (`f`) | **`~23–28 mm` sun bench** *(exact $n=1.52$: **`EFL = 33.99 mm`**, paraxial **`BFL = 28.61 mm`**, min-RMS best focus **`17.84 mm`** behind rear vertex / `23.06 mm` from rim center)* | Extreme **`f/0.90`** thick singlet ($R_1 = 28.16$, $R_2 = -40.06$, $t = 13.00$) has **`16.8 mm` spherical aberration** (explaining `23–28 mm` rim-to-card bench test!) and **marginal-ray TIR if flipped**. Final COB spacing (`20–45 mm`) MUST be bench-tuned in Batch 2 |
 | Orientation verified | **YES (2026-12-16)** | Flatter face (`sag 4.77 mm`, `R 40.1 mm`) rearward toward COB; steeper face (`sag 7.33 mm`, `R 28.1 mm`) forward toward `SK23` iris |
 | Condenser-to-iris axial offset | **`≥ 1.5–2.0 mm` air gap from steeper dome apex to `SK23` rear** *(final datum once `SK23` blade offset is measured)* | Equatorial seat sits `~9.0–9.5 mm` behind `SK23` rear face (accounting for `7.33 mm` front dome sag) |
 
@@ -52,7 +52,7 @@
 | Selected mechanism | **All-metal `SK23` iris (`1.52–23.51 mm` verified; 12 steel blades, 1-piece print-pause cartridge)** | Removable threaded lever pin = **ZERO nozzle-crash risk** during Bambu A1 print-pause! |
 | Exact outer diameter (OD) | **`37.05 mm`** *(caliper `37.0–37.1 mm`)* | Verified circular (`1560 × 1560 px` in closed photo) |
 | Body axial thickness | **`7.0 mm`** | Caliper verified (`7.0 mm` total ring thickness) |
-| Actuation lever geometry & travel arc | **Removable threaded pin (`Ø 2.28 mm`, `7.84 mm` overhang past rim); Exact sweep = `85.3°`** | **Two HUGE catches from photos:** (1) **`85.3°` sweep** (`1.52 mm` → `23.51 mm`) requires a `~92°` curved arc slot in Cartridge A & Module 2 (nearly 2× wider than our Rev 8 placeholder!); (2) factory `7.84 mm` pin ends at `R = 26.4 mm` (inside `R = 34.0 mm` Mod 2 barrel) → add a **printed slip-on thumb extension sleeve** (or longer screw in tapped hole) reaching `R ≈ 43 mm`! |
+| Actuation lever geometry & travel arc | **Removable threaded pin (`Ø 2.28 mm`, `7.84 mm` overhang past rim); Exact sweep = `85.3°` (`±42.65°`)** | **Two HUGE catches from photos:** (1) **`85.3°` sweep** (`1.52 mm` → `23.51 mm`) + `Ø 4.8 mm` thick-walled printed extension stem (`1.26 mm` wall) requires a **`104°` (`±52°`)** curved arc slot in Cartridge A (verified `0.000 mm³` interference across `-44°..+44°` in Rev 11!); (2) factory `7.84 mm` pin ends at `R = 26.4 mm` (inside `R = 34.0 mm` Mod 2 barrel) → slip-on printed thumb sleeve reaches `R = 42.5 mm` |
 | Blade plane & pin axial offset | `~3.5 mm centered (quick depth check pending)` | Verify front face → steel blades & front face → pin center with caliper depth tail (nominally centered in `7.0 mm` ring) |
 
 ---
@@ -90,7 +90,7 @@
 
 ## 6. Godox iT32 Flash (Module 3B) *[DEFERRED TO MILESTONE 2]*
 
-> **Status (2026-12-13):** All Module 3B / Godox iT32 measurements, bench tests, and CAD are skipped until Milestone 1 (`Modules 1 + 2 + 3A` COB projector) is printed and working. Module 2 keeps the standardized hybrid rear bayonet flange ready for Milestone 2.
+> **Status (2026-12-13):** All Module 3B / Godox iT32 measurements, bench tests, and CAD are skipped until Milestone 1 (`Modules 1 + 2 + 3A` COB projector) is printed and working. Module 2 keeps the standardized `0°`-twist Cinema PL breech-lock rear flange ready for Milestone 2.
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|

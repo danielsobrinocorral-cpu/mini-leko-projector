@@ -1,7 +1,7 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
-> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our validated **Rev 10 Concept Mockup** into exact, Bambu Lab A1-printable CAD parts and test slices.  
-> **Progress (2026-12-16):** **5 of 8 hardware groups COMPLETED & VERIFIED** (`Reflecta 90 mm`, `Ø 37.90 mm Condenser`, `NP-FZ100`, `SK23`, `ZK-5KX`). Remaining: Batch 1 Item #4 (fasteners/switch) + Batch 2 Items #6–7 (cut heatsink/fan/COB bench test, `LM2577`, soldered `NTC` PCB).  
+> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 11 Concept Mockup** into exact, Bambu Lab A1-printable CAD parts and test slices.  
+> **Progress (2026-12-17):** **5 of 8 hardware groups COMPLETED & VERIFIED** (`Reflecta 90 mm` — *plus quick `D_∞` skyline & stepped-collar re-check recommended*, `Ø 37.90 mm Condenser`, `NP-FZ100`, `SK23`, `ZK-5KX`). Remaining: Batch 1 Item #4 (fasteners/switch) + Batch 2 Items #6–7 (cut heatsink/fan/COB `20–45 mm` bench sweep, `LM2577`, soldered `NTC` PCB).  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
 ---

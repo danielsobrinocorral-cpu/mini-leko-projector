@@ -1,6 +1,8 @@
-# Independent Full Repository, Math & CAD Audit (2026-12-16)
+# Independent Full Repository, Math & CAD Audit (2026-12-16) — ✅ ALL ITEMS RESOLVED IN REV 11 (2026-12-17)
 
-> **Scope:** Zero-trust audit of every calculation, optical/electrical/thermal assumption, cross-document claim, Excel BOM formula, raw measurement photo, and **Rev 10** 3D CAD geometry ([`scripts/params_concept.py`](../scripts/params_concept.py), [`scripts/build_concept_mockup.py`](../scripts/build_concept_mockup.py), [`cad/CONCEPT_MOCKUP_milestone1_assembled.step`](../cad/CONCEPT_MOCKUP_milestone1_assembled.step)).  
+> **Resolution Status (2026-12-17):** **100% of CAD defects (`C1–C7`, `M1–M3`) and cross-document/BOM discrepancies (§4) have been fixed in Rev 11** and independently re-verified via OpenCASCADE `gemcad_check_step` (`34/34` valid closed solids, `0` interferences `0.0 mm³`, `0` floating parts, **zero `< 1.20 mm` wall violations across all 13 printed PETG parts**), kinematic sweeps, 2D BFS airflow + 123-ray light-leak checks, and formula audits. See **§5** below for exact before/after proof!
+>
+> **Original Scope (2026-12-16):** Zero-trust audit of every calculation, optical/electrical/thermal assumption, cross-document claim, Excel BOM formula, raw measurement photo, and **Rev 10** 3D CAD geometry ([`scripts/params_concept.py`](../scripts/params_concept.py), [`scripts/build_concept_mockup.py`](../scripts/build_concept_mockup.py), [`cad/CONCEPT_MOCKUP_milestone1_assembled.step`](../cad/CONCEPT_MOCKUP_milestone1_assembled.step)).  
 > **Method:** Every equation was independently re-derived from raw measured inputs in Python (`numpy`/`scipy`, exact Snell ray-tracing, beam bending, OpenCASCADE B-Rep/kinematic/point-in-solid/DFM checks via `build123d` & `gemcad_check_step`). Nothing from prior docs was accepted on faith.
 
 ---
@@ -108,3 +110,26 @@
    - `params_concept.py` line 116 says `26 mm` overlap at full-OUT; actual Rev 10 overlap is **`24.5 mm`**.
    - `params_concept.py` line 21 says vents at `X = -68..-52 mm`; `build_concept_mockup.py` line 806–807 puts them at `X = -74..-54 mm`.
    - `CONTEXT.md` lines 3, 62–83 state `>82%` shroud open area, CoM dead-on tripod screw, and all 4 audit fixes complete — needs update to reflect this independent audit.
+
+---
+
+## 5. Rev 11 Verified Resolution Scorecard (2026-12-17)
+
+Every finding in §§3–4 was fixed in [`scripts/params_concept.py`](../scripts/params_concept.py), [`scripts/build_concept_mockup.py`](../scripts/build_concept_mockup.py), [`cad/CONCEPT_MOCKUP_milestone1_{assembled,cutaway,exploded}.step`](../cad/CONCEPT_MOCKUP_milestone1_assembled.step), [`docs/ENGINEERING_PLAN.md`](./ENGINEERING_PLAN.md), [`docs/MEASUREMENTS.md`](./MEASUREMENTS.md), [`docs/BENCH_MEASUREMENT_GUIDE.md`](./BENCH_MEASUREMENT_GUIDE.md), [`docs/Mini_Leko_BOM_Materials.xlsx`](./Mini_Leko_BOM_Materials.xlsx), [`AGENTS.md`](../AGENTS.md), and [`CONTEXT.md`](../CONTEXT.md), and independently re-verified:
+
+| Audit ID | Rev 10 Failure | Rev 11 Independently Verified Result | Status |
+|---|---|---|---|
+| **Static B-Rep & DFM** | `34/34` valid, `0` overlaps, but 5 PETG parts `< 1.2 mm` wall (`0.20–1.09 mm`) | **`34/34` valid closed solids, `0` overlaps (`0.0 mm³`), `1` connected component, ZERO `< 1.20 mm` wall violations across all 13 printed PETG parts!** | **✅ VERIFIED** |
+| **C1 — Cinema PL Ring** | `105.5 mm³` unlock block @ `±45°`; captivity drops to `17.6 mm³` @ `60°`; M3 knob hits Tray (`67.9 mm³`) / tripod (`-44.5 mm`) & floats `4 mm` in air | **`0.00 mm³` unlock @ `+40°/+45°`** (`263.2 / 210.6 mm³` captivity preserved!); **`0.00 mm³` service removal @ `+72°`**; **`0.00 mm³` Tray & Tripod clearance (`Z >= -39.2 mm` vs `-42.0 mm`)**; M3 screw tip clamps Mod 2 thrust lug directly at `X = -28.6, Y = -35.2 mm`! | **✅ VERIFIED** |
+| **C2 — COB Chevron Vents** | 100% sealed solid (`Y = 34` wall + `Y = 21..24` blockage) | **`102 mm²` 2-bounce V-chevron channels:** 2D point-in-solid BFS (`Y = 19 → 40`) = **`OPEN!`**, straight-ray light-leak check = **`0/123 rays`**! | **✅ VERIFIED** |
+| **C3 — Dorsal Tray Bosses & Wall** | All 4 lid inserts blown out (`5/12–9/12` solid); `0.20 mm` battery divider | **`12/12` solid PETG ring points around ALL 4 Top-Lid M3 inserts** (`45°` support-free corner bosses, `1.45–1.95 mm` walls) + **`2.20 mm` battery-to-PCB divider** (`87.0 mm` canopy)! | **✅ VERIFIED** |
+| **C4 & C7 — Cartridge A & `SK23` Sweep** | Lever jams @ `±34°` (`254.5 mm³` @ `±42.65°`); `0.70 mm` walls; overhanging bed trim; rotating-ring seize risk; `0.76 mm` sleeve; `62.3 MPa` detent stress | **`0.000 mm³` interference across full `-44°..+44°` sweep!** `10.4 mm` cartridge (`1.70 mm` walls), **100% flush `-X` flat bed face (`X = -5.20`)**, `0.40 mm` rotating-ring clearance relief, `Ø 4.8 mm` sleeve (`1.26 mm` wall), **`8.9 MPa` (`5.6×` FoS)** low-stress `0.45 mm` PETG detent arms! | **✅ VERIFIED** |
+| **C5 — Condenser Retainer & Bevels** | M3 SHCS heads hit bore (`-0.35 mm`); sharp corner-only glass contact | `Ø 53.6 mm` retainer / `Ø 54.4 mm` spigot = **`+0.85 mm` M3 SHCS head clearance** & **`+0.40 mm` extraction clearance**; true tangential dome bevels (`39.7°` front, `26.7°` rear @ `r = 18.0 mm`)! | **✅ VERIFIED** |
+| **C6 — Focus Clamp, Overlap & Baffles** | `0/16 mm` grip @ `35 cm` macro; `24.5 mm` overlap; open `2.4×34 mm` light-leak slot; only `2` baffles; `0.40 mm` stop lip | **`16.0/16.0 mm` continuous clamp grip across ENTIRE `42 mm` stroke**, **`26.5 mm` full-OUT overlap**, external-only light-tight flex groove (`1.5 mm` inner barrier), **`4` true `45°` macro baffles**, `2.4 mm` solid lens stop! | **✅ VERIFIED** |
+| **M1 — Fan Shroud Open Area** | `59.6%` open (claimed `>82%`) | Streamlined 4-spoke + 1-ring finger-safe grille = **`82.2%` full bore / `84.9%` active blade annulus open!** | **✅ VERIFIED** |
+| **M2 / M3 / §4 — Docs & BOM Sync** | Stale BOM (`15` inserts, `0.35 kg`, `SK23`/`ZK-5KX` in transit), stale `ENGINEERING_PLAN.md`, `MEASUREMENTS.md`, `AGENTS.md`, `CONTEXT.md` | All docs & `Mini_Leko_BOM_Materials.xlsx` synced (`20` M3 inserts/screws, `0.48 kg` PETG, `SK23`/`ZK-5KX` marked arrived, exact `33.99 mm` EFL / `16.8 mm` LSA, honest CoM & `14.3×23 mm` pad, `55.93 €` intact)! | **✅ VERIFIED** |
+
+> **Remaining Physical Bench Gates (User Action Only — Cannot Be Solved in CAD Alone):**
+> 1. Quick distant-skyline (`> 50 m`) re-check of Reflecta `D_∞` (`~30 mm` sun vs `35.8 mm` fit) + caliper the `~1.5–2.0 mm` stepped collar beneath the `Ø 62 mm` knurled head.
+> 2. Batch 1 calipers on `M3` inserts/SHCS, `1/4"-20` hardware, `5 A` switch, and thin brass blade stock.
+> 3. Mandatory Batch 2 bench sweep (`20–45 mm` `COB → condenser`) + real brightness/thermal check once Conectrol parts arrive!
