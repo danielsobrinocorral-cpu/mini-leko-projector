@@ -129,7 +129,7 @@ Every finding in §§3–4 was fixed in [`scripts/params_concept.py`](../scripts
 | **M1 — Fan Shroud Open Area** | `59.6%` open (claimed `>82%`) | Streamlined 4-spoke + 1-ring finger-safe grille = **`82.2%` full bore / `84.9%` active blade annulus open!** | **✅ VERIFIED** |
 | **M2 / M3 / §4 — Docs & BOM Sync** | Stale BOM (`15` inserts, `0.35 kg`, `SK23`/`ZK-5KX` in transit), stale `ENGINEERING_PLAN.md`, `MEASUREMENTS.md`, `AGENTS.md`, `CONTEXT.md` | All docs & `Mini_Leko_BOM_Materials.xlsx` synced (`20` M3 inserts/screws, `0.48 kg` PETG, `SK23`/`ZK-5KX` marked arrived, exact `33.99 mm` EFL / `16.8 mm` LSA, honest CoM & `14.3×23 mm` pad, `55.93 €` intact)! | **✅ VERIFIED** |
 
-> **Remaining Physical Bench Gates (User Action Only — Cannot Be Solved in CAD Alone):**
-> 1. Quick distant-skyline (`> 50 m`) re-check of Reflecta `D_∞` (`~30 mm` sun vs `35.8 mm` fit) + caliper the `~1.5–2.0 mm` stepped collar beneath the `Ø 62 mm` knurled head.
-> 2. Batch 1 calipers on `M3` inserts/SHCS, `1/4"-20` hardware, `5 A` switch, and thin brass blade stock.
+> **Remaining Physical Bench Gates (User Action Only — Updated 2026-12-17 Switchless Rev 11b):**
+> 1. Optional 10-second caliper check on the `~1.5–2.0 mm` stepped collar directly under Reflecta's `Ø 62 mm` knurled head (`D_∞` skyline re-check skipped — `40 mm @ 2.0 m` already leaves `10 mm` inward headroom to `30.0 mm`!).
+> 2. Batch 1 calipers on `M3` inserts/SHCS, `1/4"-20` hardware, and thin brass blade stock *(main power switch omitted — `33/33` valid closed solids!)*.
 > 3. Mandatory Batch 2 bench sweep (`20–45 mm` `COB → condenser`) + real brightness/thermal check once Conectrol parts arrive!

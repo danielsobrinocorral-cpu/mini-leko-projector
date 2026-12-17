@@ -858,11 +858,9 @@ def build_module_3a_buildable_subassembly():
                 Box(6.35, P.batt_blade_thick_y_mm, 2.30, mode=Mode.SUBTRACT)
 
         # C3: Forward-Right Electronics Bay shifted to Y = +0.40..+40.30 -> solid 2.20 mm divider wall to NP-FZ100 chute!
+        # (Switchless design: solid unbroken +Y outer wall; toggle COB via ZK-5KX SW button, pull NP-FZ100 out for 0 mA off!)
         with Locations(Pos(-3.0, 20.35, 59.0)):
             Box(62.0, 39.9, 31.0, mode=Mode.SUBTRACT)
-        # Main Power Switch cutout cleanly positioned at X = 14.5, Z = 55.0 (clear of PCBs & front-right lid insert boss!)
-        with Locations(Pos(14.5, wy_half - w / 2.0, 55.0)):
-            Box(P.switch_cutout_x_mm, w + 2.0, P.switch_cutout_z_mm, mode=Mode.SUBTRACT)
 
         # Molded vertical slide-in PCB card-guide rails on bay floor (shifted +1.5 mm in +Y for 2.2 mm divider!)
         for gy, gx_mid, glen in [
@@ -1192,17 +1190,6 @@ def build_hardware_proxies():
     ntc_pcb.color = Color(0.15, 0.38, 0.68)
     proxies.append(ntc_pcb)
 
-    # 11. [PLACEHOLDER] Main Power Rocker Switch (X = 14.5, Z = 55.0 -> clear of front-right boss & PCBs!)
-    with BuildPart() as sw_bp:
-        with Locations(Pos(14.5, wy_half - 4.5, 55.0)):
-            Box(P.switch_cutout_x_mm, 9.0, P.switch_cutout_z_mm)
-        with Locations(Pos(14.5, wy_half + 1.8, 55.0)):
-            Box(P.switch_cutout_x_mm + 2.0, 3.6, P.switch_cutout_z_mm + 2.0)
-    sw = sw_bp.part
-    sw.label = "HW_PLACEHOLDER_Main_Power_Rocker_Switch"
-    sw.color = Color(0.80, 0.16, 0.16)
-    proxies.append(sw)
-
     return proxies
 
 
@@ -1259,7 +1246,6 @@ def build_concept_assembly(exploded=False):
         "HW_REAL_NP_FZ100_NegBlade_Silver": (-64, 0, 22),
         "HW_PLACEHOLDER_LM2577_VerticalSlideIn_Boost_PCB": (-64, 0, 52),
         "HW_PLACEHOLDER_NTC_IRLZ24N_VerticalSlideIn_Fan_PCB": (-64, 0, 52),
-        "HW_PLACEHOLDER_Main_Power_Rocker_Switch": (-64, 18, 22),
     }
     for pr in hw_proxies:
         dx, dy, dz = proxy_shifts.get(pr.label, (0, 0, 0))

@@ -215,10 +215,7 @@ class ConceptParams:
     ntc_pcb_thick_y_mm: float = 13.0
     ntc_pcb_height_z_mm: float = 24.0
 
-    # Main power switch & fasteners (PLACEHOLDERS until final Batch 1 caliper readings)
-    switch_cutout_x_mm: float = 13.0
-    switch_cutout_z_mm: float = 19.0
-
+    # Fasteners (PLACEHOLDERS until final Batch 1 caliper readings; main power switch removed — switchless ZK-5KX SW + top-pull NP-FZ100!)
     m3_insert_od_mm: float = 4.6
     m3_insert_len_mm: float = 5.0
     thumb_knob_od_mm: float = 13.0

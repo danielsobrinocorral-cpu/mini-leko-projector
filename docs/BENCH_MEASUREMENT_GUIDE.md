@@ -1,7 +1,7 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
-> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 11 Concept Mockup** into exact, Bambu Lab A1-printable CAD parts and test slices.  
-> **Progress (2026-12-17):** **5 of 8 hardware groups COMPLETED & VERIFIED** (`Reflecta 90 mm` — *plus quick `D_∞` skyline & stepped-collar re-check recommended*, `Ø 37.90 mm Condenser`, `NP-FZ100`, `SK23`, `ZK-5KX`). Remaining: Batch 1 Item #4 (fasteners/switch) + Batch 2 Items #6–7 (cut heatsink/fan/COB `20–45 mm` bench sweep, `LM2577`, soldered `NTC` PCB).  
+> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 11b Concept Mockup (Switchless)** into exact, Bambu Lab A1-printable CAD parts and test slices.  
+> **Progress (2026-12-17):** **5 of 8 hardware groups COMPLETED & VERIFIED** (`Reflecta 90 mm` — *optional 10s caliper on stepped collar under knurled head*, `Ø 37.90 mm Condenser`, `NP-FZ100`, `SK23`, `ZK-5KX`; main power switch **eliminated**!). Remaining: Batch 1 Item #4 (M3 inserts/SHCS + `1/4"-20` tripod hardware + DIY thin brass blade stock) + Batch 2 Items #6–7 (cut heatsink/fan/COB `20–45 mm` bench sweep, `LM2577`, soldered `NTC` PCB).  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
 ---
@@ -81,7 +81,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-### 4. Fasteners, `1/4"-20` Tripod Hardware & Main Power Switch *(Modules 1, 2, 3A)*
+### 4. Fasteners & `1/4"-20` Tripod Hardware *(Modules 1, 2, 3A — Main Power Switch Omitted!)*
 
 - **Brass `M3` Heat-Set Inserts:**
   - **Outer Knurl Diameter (OD)**
@@ -93,11 +93,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 - **`1/4"-20` Tripod Hardware (From Your Spare Photo Hardware Box):**
   - Tell me **which part** you're using: a **`3/8"-16 to 1/4"-20` brass reducer bushing** OR a **`1/4"-20` steel hex nut** (or heat-set insert).
   - Caliper its **Outer Diameter** *(or **Across-Flats width** if hex nut)* and **Total Height/Length**.
-- **Main Power Switch (`5 A` confirmed owned — Rocker or Toggle):**
-  - **Type:** Rectangular snap-in rocker OR round threaded toggle.
-  - **Panel Cutout Size:** Body width × height behind the bezel *(or thread OD if round toggle)*.
-  - **Outer Bezel Size** (`W × H` or `OD`).
-  - **Total Rear Depth Behind Bezel** *(INCLUDING the bottom solder/spade terminals + ~6 mm bend allowance for wires!)*.
+- *(Main power switch **SKIPPED** per 2026-12-17 switchless decision — toggle COB via `ZK-5KX SW`, pull `NP-FZ100` out for `0.00 mA` off!)*
 
 ---
 
@@ -173,11 +169,10 @@ Sony NP-FZ100 & DIY Spades:
 - Keying chamfer/step side note: ___
 - DIY spade blade W x thick x exposed length: ___ x ___ x ___ mm
 
-Fasteners & Switch:
+Fasteners:
 - Brass M3 insert (knurl OD x pilot OD x len): ___ x ___ x ___ mm
 - M3 SHCS (head OD x head H | available lengths): ___ x ___ mm | ___
 - 1/4"-20 hardware type (bushing or hex nut) & OD/AF x H: ___ | ___ x ___ mm
-- Main power switch (type, cutout W x H, bezel, rear depth w/ terminals): ___
 
 === BATCH 2 (ON ARRIVAL — LEAVE BLANK UNTIL DELIVERED) ===
 SK23 Iris:
