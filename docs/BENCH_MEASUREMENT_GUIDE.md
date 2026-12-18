@@ -81,12 +81,12 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-### 4. Fasteners & `1/4"-20` Tripod Hardware *(Zero-`M3` Combo Locked: `15× M2` + `2× M4`; Switch Omitted!)*
+### 4. Fasteners & `1/4"-20` Tripod Hardware *(Zero-`M3` Combo Locked: `11× M2 × 8 mm` + `2× M4` + `2+2` Original Fan Screws; Switch Omitted!)*
 
-- **Brass Heat-Set Inserts:** ✅ **VERIFIED (2026-12-17)** from kit photo ([`brass_inserts_m2_m4_kit.jpg`](./photos/batch1/brass_inserts_m2_m4_kit.jpg)): `15× M2 × 4 × Ø 3.2 mm` (PETG pilot `Ø 2.90 × 5.0 mm`) + `1× M4 × 6 × Ø 6.0 mm` (focus lock) + `1× M4 × 4 × Ø 6.0 mm` (PL ring lock, PETG pilot `Ø 5.60`).
-- **`M2` & `M4` Socket-Head Cap Screws (SHCS):**
-  - **Confirm available lengths:** `M2` (`6–10 mm`) and `M4` (`14–20 mm` for the 2 thumb knobs).
-  - **Caliper `M4` Head OD & Head Height** *(for press-fit 3D-printed focus & PL-ring thumb knobs)*.
+- **Brass Heat-Set Inserts:** ✅ **VERIFIED (2026-12-17)** from kit photo ([`brass_inserts_m2_m4_kit.jpg`](./photos/batch1/brass_inserts_m2_m4_kit.jpg)): `11× M2 × 4 × Ø 3.2 mm` active (condenser `3`, tray-to-cage `4`, top lid `4`; PETG pilot `Ø 2.90 × 5.0 mm`) + `1× M4 × 6 × Ø 6.0 mm` (focus lock) + `1× M4 × 4 × Ø 6.0 mm` (PL ring lock, PETG pilot `Ø 5.60`).
+- **`M2 × 8 mm` & `M4` (`M4 × 16` + `M4 × 10`) Screws:**
+  - **Caliper `M2 × 8 mm` Head Type (`DIN 912` Allen vs. `DIN 7985` Phillips), Head `OD × Height`** *(to confirm clean fit inside our `Ø 4.6 × 2.0 mm` flush counterbores)*.
+  - **Caliper `M4` Head Type (`DIN 933` Hex vs. `DIN 912` Allen), Head `OD / Across-Flats × Height`** *(for press-fit 3D-printed focus & PL-ring thumb knobs)*.
 - **`1/4"-20` Tripod Hardware (From Your Spare Photo Hardware Box):**
   - Tell me **which part** you're using: a **`3/8"-16 to 1/4"-20` brass reducer bushing** OR a **`1/4"-20` steel hex nut** (or heat-set insert).
   - Caliper its **Outer Diameter** *(or **Across-Flats width** if hex nut)* and **Total Height/Length**.
@@ -115,7 +115,9 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 - **Cut Heatsink Block (`Width × Height × Total Depth`):** Measure all 3 outer axes after cutting to `~50 × 50 × 25 mm`.
 - **Base Plate Thickness:** Thickness of the solid aluminum base under the fins.
 - **Fin Direction & Channel Clearances:** Confirm fin orientation (for our Rev 6 **horizontal fins**, air exits left & right `±Y`) and note if there is any step/notch on the base face where the Pentium III clip used to sit.
-- **50 mm 12 V Fan:** Exact outer square size (`~50 × 50 mm`), **thickness** (`10 mm`, `15 mm`, or `20 mm`?), **mounting hole spacing** (center-to-center), and **wire exit corner**.
+- **50 mm 12 V Fan & Original Mounting Screws *(for 2-Screw Shroud + 2-Screw Fan Mount!)*:**
+  - Exact outer square size (`~50 × 50 mm`), **thickness** (`10 mm`, `15 mm`, or `20 mm`?), **4-hole mounting spacing** (center-to-center, `~40 × 40 mm`), and **wire exit corner**.
+  - **Original Fan-to-Heatsink Screws (NEW — CRITICAL for Rear Shroud!):** Measure **thread OD**, **total screw length (under head)**, **head OD × head height**, and **how many mm of spare thread** stick past the fan flange into the heatsink fins — we will bolt the rear safety shroud directly onto **2 diagonal original fan screws** (while the other **2** hold the fan directly to the heatsink)!
 - **COB Height Above Heatsink Base:** Once bonded with thermal adhesive, measure total height from the **rear of the heatsink fins** to the **yellow COB emitter face** (or confirm `heatsink_depth + 1.7 mm + ~0.3 mm adhesive`).
 
 #### 6B. Optical Bench Test — Optimal `COB → Condenser` Distance & Brightness/Thermal Gate *(5 Minutes — MANDATORY BEFORE PRINTING!)*
@@ -166,23 +168,22 @@ Sony NP-FZ100 & DIY Spades:
 - DIY spade blade W x thick x exposed length: ___ x ___ x ___ mm
 
 Fasteners:
-- Brass M3 insert (knurl OD x pilot OD x len): ___ x ___ x ___ mm
-- M3 SHCS (head OD x head H | available lengths): ___ x ___ mm | ___
+- M2x8 screws (head type Allen/Phillips & head OD x H): ___ | ___ x ___ mm
+- M4x16 & M4x10 screws (head type Hex/Allen & OD/AF x H): ___ | ___ x ___ mm
 - 1/4"-20 hardware type (bushing or hex nut) & OD/AF x H: ___ | ___ x ___ mm
 
 === BATCH 2 (ON ARRIVAL — LEAVE BLANK UNTIL DELIVERED) ===
-SK23 Iris:
-- OD x thickness: ___ x ___ mm | front face to blades: ___ mm
-- Lever pin dia / overhang / axial offset / removable?: ___ mm / ___ mm / ___ mm / ___
-- Full sweep angle (open -> closed): ___ deg
+DIY NP-FZ100 Brass Contacts (Conectrol 2.8 mm Hembra Laton):
+- Flat brass sheet thickness x trimmed blade width: ___ x ___ mm
 
-Cut Heatsink + 50 mm Fan + COB:
+Cut Heatsink + 50 mm Fan + Original Fan Screws + COB:
 - Cut heatsink W x H x D (base thick): ___ x ___ x ___ mm (___ mm)
-- 50 mm fan size x thick (hole spacing): ___ x ___ x ___ mm (___ mm)
+- 50 mm fan size x thick (4-hole C-to-C spacing, wire corner): ___ x ___ x ___ mm (___ mm, ___)
+- Original fan screws (thread OD x length, head OD x H, extra bite into fins): ___ x ___ mm | ___ x ___ mm | ___ mm
+- COB emitter height from heatsink rear (or adhesive+COB height): ___ mm
 - Optimal COB emitter -> condenser (rim or apex?): ___ mm (measured to ___)
 
 Module 3A Electronics:
-- ZK-5KX bezel (W x H) / cutout (W x H) / rear depth incl. terminals: ___ / ___ / ___ mm
-- LM2577 L x W x H (+ trimpot pos): ___ x ___ x ___ mm (___)
-- Trimmed NTC/IRLZ24N PCB L x W x H (+ 3296Y pos): ___ x ___ x ___ mm (___)
+- LM2577 L x W x H (+ trimpot pos & screw direction): ___ x ___ x ___ mm (___)
+- Trimmed NTC/IRLZ24N PCB L x W x H (+ 3296Y pos & screw direction): ___ x ___ x ___ mm (___)
 ```

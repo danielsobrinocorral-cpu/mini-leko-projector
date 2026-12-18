@@ -721,9 +721,9 @@ def build_module_3a_buildable_subassembly():
             for sign_y in (1.0, -1.0):
                 with Locations(Pos(px, sign_y * 23.0, 32.5)):
                     Box(plen, 10.0, 5.0)
-                # 4x REAL M2x4x3.2 inserts (6.0 mm blind relief Z=35..29 -> 1.20 mm bottom margin for M2x8 mm screws!)
-                with Locations(Pos(px, sign_y * 23.0, 32.0)):
-                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=6.1, mode=Mode.SUBTRACT)
+                # 4x REAL M2x4x3.2 inserts (7.0 mm blind relief Z=35..28.0 -> 1.0 mm bottom margin for 1.2 mm counterbored M2x8!)
+                with Locations(Pos(px, sign_y * 23.0, 31.55)):
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=7.1, mode=Mode.SUBTRACT)
         # Central wire pass-through chimney (X = -48..-37, Z = 28..35)
         with Locations(Pos(-42.5, 0.0, 32.5)):
             Box(11.0, 26.0, 5.0)
@@ -844,11 +844,13 @@ def build_module_3a_buildable_subassembly():
             for gy in range(-30, 34, 8):
                 with Locations(Pos(vx, gy, 36.6)):
                     Box(8.0, 4.5, 4.5, mode=Mode.SUBTRACT)
-        # 4x M2 bolt-down clearance bores through Dorsal Tray floor into Heatsink Cage M2x4x3.2 inserts!
+        # 4x M2 bolt-down clearance bores + 1.2 mm counterbores (Ø 4.6, Z=37.0..38.2 -> 2.0 mm floor, Allen head only 0.8 mm proud!)
         for px in (-87.0, -42.5):
             for sign_y in (1.0, -1.0):
                 with Locations(Pos(px, sign_y * 23.0, 36.6)):
                     Cylinder(radius=P.m2_clearance_dia_mm / 2.0, height=4.5, mode=Mode.SUBTRACT)
+                with Locations(Pos(px, sign_y * 23.0, 37.65)):
+                    Cylinder(radius=2.30, height=1.3, mode=Mode.SUBTRACT)
         with Locations(Pos(-42.5, 0.0, 36.6)):
             Box(8.0, 16.0, 4.5, mode=Mode.SUBTRACT)
         with Locations(Pos(-36.5, 18.0, 68.5)):
@@ -902,9 +904,9 @@ def build_module_3a_buildable_subassembly():
                 extrude(amount=9.0)  # X = -89.0 .. -80.0
             tray_bp.part = tray_bp.part + rboss_bp.part
 
-            # Front bosses: X = +21.5..+29.5, Y = +/-35.0..+/-43.5, Z = 65.5..74.0 (45° support-free underside chamfer!)
+            # Front bosses: X = +18.5..+26.5 (centered on flat Z=79 roof at X=22.5!), Y = +/-35.0..+/-43.5, Z = 66.0..74.0
             with BuildPart(mode=Mode.PRIVATE) as fboss_bp:
-                with BuildSketch(Plane.YZ.offset(21.5)):
+                with BuildSketch(Plane.YZ.offset(18.5)):
                     with BuildLine():
                         pts_fb = [
                             (sign_y * 43.5, 60.5),
@@ -916,19 +918,24 @@ def build_module_3a_buildable_subassembly():
                         for i in range(len(pts_fb)):
                             Line(pts_fb[i], pts_fb[(i + 1) % len(pts_fb)])
                     make_face()
-                extrude(amount=8.0)  # X = +21.5 .. +29.5
+                extrude(amount=8.0)  # X = +18.5 .. +26.5
             tray_bp.part = tray_bp.part + fboss_bp.part
 
-        # Cut the 4 REAL M2x4x3.2 brass-insert pilot holes (5.2 mm deep -> 1.2-1.7 mm bottom margin for M2x8 mm screws!)
-        for lx, ly, lz in [(-84.5, -39.75, 80.9), (-84.5, 39.75, 80.9), (25.5, -39.25, 71.4), (25.5, 39.25, 71.4)]:
+        # Cut the 4 REAL M2x4x3.2 brass-insert pilot holes (7.2 mm rear / 6.6 mm front blind relief for 2.0 mm flush-counterbored M2x8!)
+        for lx, ly, lz, lh in [
+            (-84.5, -39.75, 79.95, 7.3),
+            (-84.5, 39.75, 79.95, 7.3),
+            (22.5, -39.25, 70.75, 6.7),
+            (22.5, 39.25, 70.75, 6.7),
+        ]:
             with Locations(Pos(lx, ly, lz)):
-                Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=5.3, mode=Mode.SUBTRACT)
+                Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=lh, mode=Mode.SUBTRACT)
 
     dorsal_tray = tray_bp.part
     dorsal_tray.label = "Mod3A_Part3A_OpenTop_DorsalTray_RealZK_BeveledFZ100_PETG"
     dorsal_tray.color = Color(0.22, 0.25, 0.29)
 
-    # --- PART 3A-3B: REMOVABLE 4-SCREW M2 TOP CANOPY LID (w/ Matching Beveled NP-FZ100 Pass-Through!) ---
+    # --- PART 3A-3B: REMOVABLE 4-SCREW M2 TOP CANOPY LID (100% Flush Ø 4.6 x 2.0 mm M2 Allen/Phillips Counterbores!) ---
     with BuildPart() as lid_bp:
         lid_bp.part = outer_env & lid_zone
         lid_bp.part = lid_bp.part - chute_lid_cut
@@ -938,9 +945,16 @@ def build_module_3a_buildable_subassembly():
         for gx in (-26.0, -16.0, -6.0, 4.0):
             with Locations(Pos(gx, 19.0, 76.5)):
                 Box(4.5, 28.0, 7.0, mode=Mode.SUBTRACT)
-        for lx, ly, lz in [(-84.5, -39.75, 85.5), (-84.5, 39.75, 85.5), (25.5, -39.25, 76.5), (25.5, 39.25, 76.5)]:
+        for lx, ly, lz, cb_z in [
+            (-84.5, -39.75, 85.5, 86.6),   # Rear flat roof Z=87.5 -> counterbore Z=85.5..87.7 (2.0 mm deep, 100% flush M2 Allen!)
+            (-84.5, 39.75, 85.5, 86.6),
+            (22.5, -39.25, 76.5, 78.1),    # Front flat roof Z=79.0 -> counterbore Z=77.0..79.2 (2.0 mm deep, 100% flush M2 Allen!)
+            (22.5, 39.25, 76.5, 78.1),
+        ]:
             with Locations(Pos(lx, ly, lz)):
                 Cylinder(radius=P.m2_clearance_dia_mm / 2.0, height=8.0, mode=Mode.SUBTRACT)
+            with Locations(Pos(lx, ly, cb_z)):
+                Cylinder(radius=2.30, height=2.2, mode=Mode.SUBTRACT)
 
     top_lid = lid_bp.part
     top_lid.label = "Mod3A_Part3B_Removable_4xM2_CanopyTopLid_PETG"
