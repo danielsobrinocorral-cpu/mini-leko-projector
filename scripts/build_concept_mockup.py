@@ -438,13 +438,13 @@ def build_module_2_aperture_hub_and_cartridges():
         ret_bore_len = P.condenser_x_rear_rim_mm - (-26.0)
         with Locations(Pos(-26.0 + ret_bore_len / 2.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_retainer_od, height=ret_bore_len, mode=Mode.SUBTRACT)
-        # 3x REAL M2x4x3.2 BRASS-INSERT PILOT HOLES in Module 2 condenser shoulder at R = 23.2 mm!
+        # 3x REAL M2x4x3.2 BRASS-INSERT PILOT HOLES (5.0 mm deep X=-15.24..-10.24 -> 1.06 mm bottom margin for M2x8!)
         # (+2.65 mm solid PETG wall separating every hot brass insert from Ø 37.90 mm glass bore!)
-        with Locations(Pos(P.condenser_x_rear_rim_mm + 2.2, 0.0, 0.0) * Rot(0, 90, 0)):
+        with Locations(Pos(P.condenser_x_rear_rim_mm + 2.5, 0.0, 0.0) * Rot(0, 90, 0)):
             for deg in (30, 150, 270):
                 rad = math.radians(deg)
                 with Locations(Pos(r_ret_bolt * math.cos(rad), r_ret_bolt * math.sin(rad), 0.0)):
-                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=P.m2_insert_len_mm + 0.5, mode=Mode.SUBTRACT)
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=5.1, mode=Mode.SUBTRACT)
         with Locations(Pos(-28.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_spigot_in, height=4.1, mode=Mode.SUBTRACT)
 
@@ -587,6 +587,13 @@ def build_module_2_aperture_hub_and_cartridges():
                 rad = math.radians(deg)
                 with Locations(Pos(r_ret_bolt * math.cos(rad), r_ret_bolt * math.sin(rad), 0.0)):
                     Cylinder(radius=P.m2_clearance_dia_mm / 2.0, height=ret_len + 0.5, mode=Mode.SUBTRACT)
+        # 2.2 mm deep Ø 4.6 mm counterbores on rear face (X=-21.50..-19.30) so M2x8 mm screws engage 3.94 mm (98.5%)
+        # cleanly in the M2x4x3.2 inserts (unifying ALL 15 M2 screws in the projector to ONE length: M2 x 8 mm!)
+        with Locations(Pos(P.condenser_retainer_x_rear_mm + 1.1, 0.0, 0.0) * Rot(0, 90, 0)):
+            for deg in (30, 150, 270):
+                rad = math.radians(deg)
+                with Locations(Pos(r_ret_bolt * math.cos(rad), r_ret_bolt * math.sin(rad), 0.0)):
+                    Cylinder(radius=2.30, height=2.3, mode=Mode.SUBTRACT)
     retainer = ret_bp.part
     retainer.label = "Mod2_Condenser_ZeroRattle_TangentialClampRing_R23_2_PETG"
     retainer.color = Color(0.32, 0.35, 0.40)
@@ -714,9 +721,9 @@ def build_module_3a_buildable_subassembly():
             for sign_y in (1.0, -1.0):
                 with Locations(Pos(px, sign_y * 23.0, 32.5)):
                     Box(plen, 10.0, 5.0)
-                # 4x REAL M2x4x3.2 brass inserts joining Dorsal Tray to Heatsink Cage!
-                with Locations(Pos(px, sign_y * 23.0, 32.8)):
-                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=P.m2_insert_len_mm + 0.5, mode=Mode.SUBTRACT)
+                # 4x REAL M2x4x3.2 inserts (6.0 mm blind relief Z=35..29 -> 1.20 mm bottom margin for M2x8 mm screws!)
+                with Locations(Pos(px, sign_y * 23.0, 32.0)):
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=6.1, mode=Mode.SUBTRACT)
         # Central wire pass-through chimney (X = -48..-37, Z = 28..35)
         with Locations(Pos(-42.5, 0.0, 32.5)):
             Box(11.0, 26.0, 5.0)
@@ -736,8 +743,9 @@ def build_module_3a_buildable_subassembly():
                     Box(rib_len_x, 2.4, 5.6)
                 with Locations(Pos(hs_x_front + 1.2, sign_y * 23.5, sign_z * 23.5)):
                     Box(2.4, 6.0, 6.0)
-                with Locations(Pos(-88.8, sign_y * 26.2, sign_z * 26.5) * Rot(0, 90, 0)):
-                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=P.m2_insert_len_mm + 0.5, mode=Mode.SUBTRACT)
+                # 4x REAL M2x4x3.2 rear shroud inserts (5.2 mm blind relief X=-91..-85.8 -> 1.20 mm margin for M2x8!)
+                with Locations(Pos(-88.4, sign_y * 26.2, sign_z * 26.5) * Rot(0, 90, 0)):
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=5.3, mode=Mode.SUBTRACT)
 
         # C2: TRUE 2-BOUNCE OPEN V-CHEVRON LIGHT-TRAP VENT CHANNELS on +/-Y (102 mm² total open air, 0 straight-ray leaks!)
         for sign_y in (1.0, -1.0):
@@ -911,10 +919,10 @@ def build_module_3a_buildable_subassembly():
                 extrude(amount=8.0)  # X = +21.5 .. +29.5
             tray_bp.part = tray_bp.part + fboss_bp.part
 
-        # Cut the 4 REAL M2x4x3.2 brass-insert pilot holes dead-centered in the 4 solid corner bosses (>2.15 mm walls!)
-        for lx, ly, lz in [(-84.5, -39.75, 81.25), (-84.5, 39.75, 81.25), (25.5, -39.25, 71.75), (25.5, 39.25, 71.75)]:
+        # Cut the 4 REAL M2x4x3.2 brass-insert pilot holes (5.2 mm deep -> 1.2-1.7 mm bottom margin for M2x8 mm screws!)
+        for lx, ly, lz in [(-84.5, -39.75, 80.9), (-84.5, 39.75, 80.9), (25.5, -39.25, 71.4), (25.5, 39.25, 71.4)]:
             with Locations(Pos(lx, ly, lz)):
-                Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=P.m2_insert_len_mm + 0.6, mode=Mode.SUBTRACT)
+                Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=5.3, mode=Mode.SUBTRACT)
 
     dorsal_tray = tray_bp.part
     dorsal_tray.label = "Mod3A_Part3A_OpenTop_DorsalTray_RealZK_BeveledFZ100_PETG"
