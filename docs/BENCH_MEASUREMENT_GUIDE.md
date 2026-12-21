@@ -1,7 +1,7 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
-> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 12 Concept Mockup (Zero-`M3` + Switchless)** into exact, Bambu Lab A1-printable CAD parts and test slices.  
-> **Progress (2026-12-17):** **Brass `M2 × 4 × 3.2` & `M4 × 4/6 × 6` inserts VERIFIED!** Remaining Batch 1: `M2`/`M4` screw head/length check, `1/4"-20` tripod hardware, `2.8 mm` brass Faston blade check (optional Reflecta stepped-collar check) + Batch 2: cut heatsink/fan/COB `20–45 mm` bench sweep, `LM2577`, soldered `NTC` PCB.  
+> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 13b Concept Mockup (Zero-`M3` + Switchless + Uncut Heatsink + No Fan Shroud)** into exact, Bambu Lab A1-printable CAD parts and test slices.  
+> **Progress (2026-12-21):** **Batch 1 optics/`NP-FZ100`/brass inserts + `SK23` + `ZK-5KX` + Uncut Pentium III Heatsink / 4 Brass Pins / COB Offset (`Ø 9.3 mm` LES) + `LM2577 = 15.3 V` Source-Follower Perfboard ALL VERIFIED!** Remaining: `M2`/`M4` screw head/length check, `1/4"-20` tripod hardware, `2.8 mm` brass Faston blade thickness, **mandatory COB `20–45 mm` optical bench sweep**, `LM2577` PCB size, hand-soldered bakelite perfboard `L×W×H` (optional Reflecta stepped-collar / `SK23` depth check).  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
 ---
@@ -9,7 +9,7 @@
 ## General Measurement Rules (Fast & Accurate)
 
 1. **Units:** Record all lengths in **millimeters (`mm`)** to `0.1 mm` (e.g., `42.4 mm`), angles in **degrees (`°`)**.
-2. **2–3 Readings Averaged:** On cylinders/lenses (`Reflecta 90 mm`, `Ø 37.5 mm` condenser, `SK23`), rotate the part ~60° and take 2–3 readings across different axes so we catch any ovality or taper.
+2. **2–3 Readings Averaged:** On cylinders/lenses (`Reflecta 90 mm`, `Ø 37.90 mm` condenser, `SK23`), rotate the part ~60° and take 2–3 readings across different axes so we catch any ovality or taper.
 3. **Never Guess Optical Distances:** Optical focus distances (`Reflecta` focal plane, condenser focal length, `COB → condenser` spacing) MUST come from the quick white-card bench tests below — do not estimate from ruler guesses.
 4. **Photos Only When Needed:** Only take an orthographic photo *(camera ~1.5 m away, zoomed in, perpendicular to the part, with a mm ruler flat beside it)* if a part has an unusual contour, irregular mounting holes, or tricky button/trimpot layout.
 5. **When Done:** Fill in the **Quick Copy-Paste Reply Sheet** at the bottom of this file (or edit [`docs/MEASUREMENTS.md`](./MEASUREMENTS.md) directly) and send it back in chat — even partial Batch 1 numbers are enough to start printing the first 3–4 mm fit-check test slices!
@@ -72,7 +72,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 - **Battery Outer Body (`Width × Thickness × Length`):** Verify your actual battery with calipers (including any molded side rib/step or label thickness so the snug drop-in chute glides cleanly without jamming!).
 - **Terminal End Face (`(+)` and `(−)` Contact Slots):**
-  Hold the battery looking straight at the bottom contact end, with the **`(+)` slot on the left** and **`(−)` slot on the right** (note which side has the angled/chamfered corner or step so we key the chute to prevent backwards insertion!):
+  Looking straight DOWN into the vertical chute (or straight at the bottom contact end) with the **flat belly wall closest to you** and the **beveled wall away from you**: **`(−)` is on the LEFT** and **`(+)` is on the RIGHT** (note which side has the angled/chamfered corner or step so we key the chute to prevent backwards insertion!):
   1. **Slot Centerline Offset from Front/Back Edge** (distance from the battery's flat side wall to the centerline of the slots).
   2. **Distance of `(+)` Slot Center from Left Edge** and **`(−)` Slot Center from Left Edge** (or center-to-center spacing between `(+)` and `(−)`!).
   3. **Individual Slot Width** and **Slot Length (along thickness)**, plus **Depth from bottom plastic face down to the internal metal contact tabs** (use the caliper depth tail!).
@@ -81,7 +81,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-### 4. Fasteners & `1/4"-20` Tripod Hardware *(Zero-`M3` Combo Locked: `11× M2 × 8 mm` + `2× M4` + `2+2` Original Fan Screws; Switch Omitted!)*
+### 4. Fasteners & `1/4"-20` Tripod Hardware *(Zero-`M3` Combo Locked: `11× M2 × 8 mm` + `2× M4`; Fan Shroud & Switch Omitted!)*
 
 - **Brass Heat-Set Inserts:** ✅ **VERIFIED (2026-12-17)** from kit photo ([`brass_inserts_m2_m4_kit.jpg`](./photos/batch1/brass_inserts_m2_m4_kit.jpg)): `11× M2 × 4 × Ø 3.2 mm` active (condenser `3`, tray-to-cage `4`, top lid `4`; PETG pilot `Ø 2.90 × 5.0 mm`) + `1× M4 × 6 × Ø 6.0 mm` (focus lock) + `1× M4 × 4 × Ø 6.0 mm` (PL ring lock, PETG pilot `Ø 5.60`).
 - **`M2 × 8 mm` & `M4` (`M4 × 16` + `M4 × 10`) Screws:**
@@ -109,16 +109,13 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-### 6. Post-Cut Pentium III Heatsink + 50 mm Fan + 12.4 W COB *(Module 3A)*
+### 6. Uncut Pentium III Heatsink + 4 Brass Pins + 50 mm Fan + 12.4 W COB *(Module 3A — Dimensions VERIFIED 2026-12-21; Optical Sweep Pending!)*
 
-#### 6A. Caliper Dimensions *(After Cutting Heatsink Wings Flush)*
-- **Cut Heatsink Block (`Width × Height × Total Depth`):** Measure all 3 outer axes after cutting to `~50 × 50 × 25 mm`.
-- **Base Plate Thickness:** Thickness of the solid aluminum base under the fins.
-- **Fin Direction & Channel Clearances:** Confirm fin orientation (for our Rev 6 **horizontal fins**, air exits left & right `±Y`) and note if there is any step/notch on the base face where the Pentium III clip used to sit.
-- **50 mm 12 V Fan & Original Mounting Screws *(for 2-Screw Shroud + 2-Screw Fan Mount!)*:**
-  - Exact outer square size (`~50 × 50 mm`), **thickness** (`10 mm`, `15 mm`, or `20 mm`?), **4-hole mounting spacing** (center-to-center, `~40 × 40 mm`), and **wire exit corner**.
-  - **Original Fan-to-Heatsink Screws (NEW — CRITICAL for Rear Shroud!):** Measure **thread OD**, **total screw length (under head)**, **head OD × head height**, and **how many mm of spare thread** stick past the fan flange into the heatsink fins — we will bolt the rear safety shroud directly onto **2 diagonal original fan screws** (while the other **2** hold the fan directly to the heatsink)!
-- **COB Height Above Heatsink Base:** Once bonded with thermal adhesive, measure total height from the **rear of the heatsink fins** to the **yellow COB emitter face** (or confirm `heatsink_depth + 1.7 mm + ~0.3 mm adhesive`).
+#### 6A. Caliper Dimensions *(✅ COMPLETED 2026-12-21 — Uncut, Rear Fan Shroud SKIPPED!)*
+- **Uncut Heatsink:** `60.9 mm` center walls (`56.4 mm` fan pocket) | `103.4 mm` finned wings | `134.3 mm` tabs × **`47.3 mm` tall** × **`29.5 mm` deep** (`4.0 mm` baseplate). Fin channels run **vertical (`±Z`)** under the fan + angled `±Y` wings.
+- **50 mm Fan:** Sits **`0.9 mm` recessed flush** inside the `29.5 mm` walls on `18.6 mm` center fin tops. **Rear fan safety shroud SKIPPED** (no `2+2` fan-screw shroud check needed).
+- **4 Brass Pins & Glued COB:** `4× Ø 2.40 × 15.3 mm` @ `48.00 × 33.90 mm` C2C (`50.4 × 36.3 mm` outer); glued `Ø 9.3 mm` LES offset **`-0.25 mm Y / -1.68 mm Z`** (compensated in Module 3A Rev 13b).
+- **NTC Placement:** Center fin-valley floor directly under fan hub (`STARS-922` windbreak).
 
 #### 6B. Optical Bench Test — Optimal `COB → Condenser` Distance & Brightness/Thermal Gate *(5 Minutes — MANDATORY BEFORE PRINTING!)*
 *Do this AFTER the COB is mounted on the heatsink + fan (and program **`ZK-5KX` `LVP = 6.6 V`** first if running on `NP-FZ100`!)*:
@@ -136,11 +133,11 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 *(We will position the exact PCB card guides and Top Lid trimpot calibration holes from these numbers!)*
 
 - **Hosyond `ZK-5KX` Buck-Boost Module:** ✅ COMPLETED (2026-12-16 — Visual How-To Diagram: [`docs/photos/batch2/zk5kx_measurement_howto.png`](./photos/batch2/zk5kx_measurement_howto.png); verified `79.1 × 42.7 × 2.3 mm` bezel, `71.45 × 38.85 mm` cutout, `46.3 mm` depth to top `30×30 mm` mini fan, **blue bottom-exit 4-pin screw terminal block**).
-- **`LM2577` Step-Up PCB:**
+- **`LM2577` Step-Up PCB *(calibrated to **`15.3 V`** 2026-12-21!)*:**
   - **Board Footprint (`L × W`)** and **Max Component Height** (inductor/cap/trimpot height from bottom of solder pins to tallest part).
   - **Mounting Hole Spacing** (if present) and **Trimpot Screw Position** (`X, Y` from one corner + which way the brass screw faces!).
-- **Finished Trimmed `NTC + IRLZ24N` Fan Controller Protoboard *(After Soldering)*:**
-  - **Trimmed Perfboard Size (`L × W`)** and **Max Component Height** (including the `100 µF / 50 V` capacitor, `TO-220 IRLZ24N` MOSFET height, and bottom solder-pin protrusion).
+- **Hand-Soldered `NTC + IRLZ24N` Bakelite Perfboard *(Built & Working; EasyEDA Custom PCB Cancelled!)*:**
+  - **Finished Perfboard Size (`L × W`)** and **Max Component Height** (including the `100 µF / 50 V` capacitor, `TO-220 IRLZ24N` MOSFET height, and bottom solder-pin protrusion).
   - **`3296Y 10k` Trimpot Screw Position** (`X, Y` from one corner + which way the adjustment screw faces!).
 
 ---
@@ -176,14 +173,11 @@ Fasteners:
 DIY NP-FZ100 Brass Contacts (Conectrol 2.8 mm Hembra Laton):
 - Flat brass sheet thickness x trimmed blade width: ___ x ___ mm
 
-Cut Heatsink + 50 mm Fan + Original Fan Screws + COB:
-- Cut heatsink W x H x D (base thick): ___ x ___ x ___ mm (___ mm)
-- 50 mm fan size x thick (4-hole C-to-C spacing, wire corner): ___ x ___ x ___ mm (___ mm, ___)
-- Original fan screws (thread OD x length, head OD x H, extra bite into fins): ___ x ___ mm | ___ x ___ mm | ___ mm
-- COB emitter height from heatsink rear (or adhesive+COB height): ___ mm
+Uncut Heatsink + 4 Brass Pins + Fan + COB (DIMENSIONS VERIFIED 2026-12-21; Optical Sweep Pending!):
 - Optimal COB emitter -> condenser (rim or apex?): ___ mm (measured to ___)
+- Brightness & heatsink temp check (0.5 / 1.0 / 2.0 m): ___
 
-Module 3A Electronics:
+Module 3A Electronics (LM2577 calibrated @ 15.3 V; keeping hand-soldered bakelite perfboard!):
 - LM2577 L x W x H (+ trimpot pos & screw direction): ___ x ___ x ___ mm (___)
-- Trimmed NTC/IRLZ24N PCB L x W x H (+ 3296Y pos & screw direction): ___ x ___ x ___ mm (___)
+- Bakelite perfboard NTC/IRLZ24N L x W x H (+ 3296Y pos & screw direction): ___ x ___ x ___ mm (___)
 ```

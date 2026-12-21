@@ -195,7 +195,7 @@ Forensic extraction of verified Solid Edge COM behaviors, signatures, units, and
 
 ## 5. Remaining COM & Geometric Blockers Identified Across 3 Cold-Subagent Audit Cycles
 
-The following specialized Solid Edge COM & B-Rep capabilities remain unverified / unimplemented after the 3 autonomous cold-audited fix cycles and explain the 14 remaining `FAIL` parts under `docs/TEACHER_RUBRIC.md`:
+The following specialized Solid Edge COM & B-Rep capabilities remain unverified / unimplemented after the 3 autonomous cold-audited fix cycles *(historical note from the prior Solid Edge drafting project; the referenced rubric file is not part of this repository)*:
 
 | Blocker | Affected Parts | Missing COM / Geometric Capability |
 |---|---|---|

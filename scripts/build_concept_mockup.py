@@ -1,22 +1,14 @@
 """
-CONCEPT MOCKUP GENERATOR (Rev 11 — ALL 7 AUDIT BLOCKERS C1-C7 + M1-M3 RESOLVED!)
+CONCEPT MOCKUP GENERATOR (Rev 13b — REAL Uncut Pentium III Heatsink + 4 Brass Pins + Zero-M3 + No Fan Shroud!)
 Milestone 1 Mini Leko Projector
 
-REV 11 FIXES (All mating tolerances held at EXACT NOMINAL 0.00 mm until Phase 4 test-slice pass!):
-  C1. Cinema PL Breech-Lock Ring (Mod2_Part2E): exact circular-sector lugs -> 0.0 mm³ overlap at +40°/+45° unlock,
-      stays 100% captive (20-25°x3) across 0°..+45°, service disassembly at +72°, compact Ø 11x7 mm M3 lock knob
-      clears Tripod (-42) & Dorsal Tray (+35) across 0°..+45° AND screw tip physically clamps Mod2 thrust lug @ X=-28.6!
-  C2. Mod3A_Part1 Working 2-Bounce V-Chevron Vents: 100% open airflow (102 mm²) verified by BFS + 0 straight-ray leaks!
-  C3. Mod3A_Part3A Dorsal Tray: 87.0 mm wide + 4 solid inward corner bosses (12/12 PETG perimeter around all 4 Top-Lid
-      M3 inserts w/ 45° support-free chamfers) + solid 2.20 mm NP-FZ100-to-PCB divider wall!
-  C4/C7. Cartridge A (SK23) & Lever Sleeve: 10.4 mm thick (1.70 mm walls), flush -X flat print-bed face, 0.40 mm axial
-      relief over SK23 rotating ring (prevents print-pause seizure), 104° (+/-52°) arc slot + Ø 4.8 mm sleeve (1.26 mm
-      wall) clearing full +/-42.65° sweep w/ zero pinch-arm collision, low-stress 0.45 mm PETG detent arms (8.9 MPa)!
-  C5. Mod2 Condenser Retainer: Ø 54.4 mm spigot & Ø 53.6 mm retainer (+0.85 mm M3 SHCS head clearance!) + true tangential
-      dome cradle bevels contacting glass at r = 18.0 mm (front 39.7°, rear 26.7°)!
-  C6. Mod1A <-> Mod1B: continuous r = 27.0 mm sliding OD (16/16 mm clamp grip everywhere!), Mod1A X=84.0 (26.5 mm full-OUT
-      overlap!), external-only flex groove (light-tight), 4 true 45° macro baffles (Mod2 + 3x Mod1B) & 2.6 mm lens stop!
-  M1. Fan Safety Shroud: streamlined 4-spoke + 1-ring finger-safe grille -> >80% bore / ~86% active blade annulus open!
+REV 13b (2026-12-21 — Full Audit Fixes):
+  - ALL 9 active tol_* knobs from params_concept.py wired directly into geometry (held at 0.00 mm nominal until Phase 4!).
+  - Solid 1.40 mm closed PETG front wall ahead of the 4 brass-pin sockets (cob_x_emit_mm = -51.0 mm, X = -37.4..-36.0 mm).
+  - Solid 1.30 mm PETG bottom floor beneath the rear Dorsal-Tray M2 insert pockets (boss pad Z = 27.0..30.0 mm, +0.32 mm clear above fan).
+  - Cleaned up localized thin corners on Mod3A_Part3A belly chamfer & Mod2_Part2E PL ring lock boss.
+  - Reverted +Y card-guide rails to placeholder for user's hand-soldered cut ~18x12 bakelite perfboard (EasyEDA PCB cancelled!).
+  - Zero-M3 fasteners: 11x M2 x 8 mm (condenser 3, tray 4, lid 4) + 2x M4 (focus 6x6, PL lock 4x6); fan shroud skipped!
 """
 
 import math
@@ -87,13 +79,16 @@ def _make_radial_sectors(x_start, height_x, r_in, r_out, sectors_deg):
     return bp.part
 
 
-def _make_npfz100_prism(x_c, y_c, z_bot, height, full_step=True):
-    """Build exact reverse-polarity-proof Neewer/Sony NP-FZ100 vertical prism (long side along +Z)."""
-    tx = P.batt_thick_x_mm / 2.0        # 11.35
-    wy = P.batt_width_y_mm / 2.0        # 19.25
-    bev = P.batt_bevel_mm               # 6.10
-    sx = P.batt_belly_step_x_mm         # 5.10
-    by = P.batt_belly_width_y_mm / 2.0  # 15.05
+def _make_npfz100_prism(x_c, y_c, z_bot, height, full_step=True, clearance_total=0.0):
+    """Build exact reverse-polarity-proof Neewer/Sony NP-FZ100 vertical prism (long side along +Z).
+    Pass clearance_total=P.tol_npfz100_chute_total_mm on cutout prisms only (never on battery hardware proxy!).
+    """
+    half_clr = clearance_total / 2.0
+    tx = P.batt_thick_x_mm / 2.0 + half_clr   # 11.35 (+ half_clr)
+    wy = P.batt_width_y_mm / 2.0 + half_clr   # 19.25 (+ half_clr)
+    bev = P.batt_bevel_mm                     # 6.10
+    sx = P.batt_belly_step_x_mm               # 5.10
+    by = P.batt_belly_width_y_mm / 2.0 + half_clr  # 15.05 (+ half_clr)
 
     x_belly = x_c - tx
     x_back = x_c + tx
@@ -159,30 +154,32 @@ def _make_focus_thumb_knob(label_prefix, x_pos, z_center):
 
 
 def build_module_1a_outer_barrel():
-    """Module 1A (Rev 11 / C6): Outer sleeve (X=10..84 mm -> 26.5 mm full-OUT overlap!) + light-tight top M3 focus lock."""
-    r_out = P.mod1a_od_mm / 2.0          # 32.0
-    r_bore = P.mod1a_bore_mm / 2.0       # 27.0
-    r_spigot = P.mod2_front_spigot_od_mm / 2.0  # 29.0
+    """Module 1A (Rev 13b): Outer sleeve (X=10..84 mm -> 26.5 mm full-OUT overlap!) + light-tight top M4 focus lock."""
+    r_out = P.mod1a_od_mm / 2.0                                         # 32.0
+    r_bore = (P.mod1a_bore_mm + P.tol_sliding_tube_dia_mm) / 2.0        # 27.0 (+ tol_sliding_tube_dia_mm/2)
+    r_spigot = P.mod2_front_spigot_od_mm / 2.0                          # 29.0
+    x_rear = P.mod1a_x_rear_mm                                          # 10.0
+    x_spig_end = x_rear + P.mod2_front_spigot_len_mm                    # 15.0
 
-    # External-only circumferential flex groove at X = 65.5..68.0 (leaves 1.5 mm unbroken inner light barrier R=27..28.5!)
+    # External-only circumferential flex groove at X = 65.5..68.0 (leaves 1.5 mm unbroken inner light barrier!)
     pts = [
-        (10.0, r_spigot),
-        (15.0, r_spigot),
-        (15.0, r_bore),
+        (x_rear, r_spigot),
+        (x_spig_end, r_spigot),
+        (x_spig_end, r_bore),
         (P.mod1a_x_front_mm, r_bore),
         (P.mod1a_x_front_mm, r_out),
         (68.0, r_out),
         (67.5, r_bore + 1.5),
         (65.5, r_bore + 1.5),
         (65.0, r_out),
-        (16.0, r_out),
-        (15.0, P.mod2_od_mm / 2.0),
-        (10.0, P.mod2_od_mm / 2.0),
+        (x_spig_end + 1.0, r_out),
+        (x_spig_end, P.mod2_od_mm / 2.0),
+        (x_rear, P.mod2_od_mm / 2.0),
     ]
     body = _revolve_x_profile(pts)
 
     clamp_x_mid = P.mod1a_x_front_mm - P.mod1a_clamp_len_mm / 2.0  # 76.0 (clamp X = 68.0..84.0)
-    bolt_z = r_out + 7.0  # 39.0 -> Ø 15 mm M4 thumb knob clears R = 32.0 mm barrel by +0.79 mm!
+    bolt_z = r_out + 7.0  # 39.0 -> Ø 15 mm M4 thumb knob clears R = 32.0 mm barrel by +0.76 mm!
 
     with BuildPart() as bp:
         bp.part = body
@@ -208,18 +205,18 @@ def build_module_1a_outer_barrel():
 
 def build_module_1b_sliding_tube():
     """
-    Module 1B (Rev 11 / C6):
+    Module 1B (Rev 13b):
       - Continuous r = 27.0 mm sliding OD (X = 33.5..104.0 mm) -> 16/16 mm full clamp grip across ENTIRE 42 mm stroke!
-      - 3x 45° knife-edge macro baffles (+ 1x in Mod2 = 4 total!) + 45° V-groove micro-ribs + solid 2.6 mm rear lens stop!
-      - Permanent Ø 42.25 mm bore (X = 48.0..115.5 mm) seating flush behind factory Ø 62.0 mm knurled head!
+      - 3x 45° knife-edge macro baffles (+ 1x in Mod2 = 4 total!) + 45° V-groove micro-ribs + solid 2.40 mm rear lens stop!
+      - Permanent Ø 42.25 mm bore (+ tol_reflecta_bore_dia_mm) seating flush behind factory Ø 62.0 mm knurled head!
     """
-    r_land = P.mod1a_bore_mm / 2.0       # 27.0
-    r_lens = P.reflecta_od_mm / 2.0      # 21.125
-    r_stop = r_lens - 2.0                # 19.125 (2.0 mm rear axial barrel stop lip)
+    r_land = P.mod1a_bore_mm / 2.0                                      # 27.0
+    r_lens = (P.reflecta_od_mm + P.tol_reflecta_bore_dia_mm) / 2.0      # 21.125 (+ tol_reflecta_bore_dia_mm/2)
+    r_stop = P.reflecta_od_mm / 2.0 - 2.0                               # 19.125 (2.0 mm radial rear axial stop lip)
     r_sleeve = 25.0
 
     pts = [
-        # 3x true 45° knife-edge macro baffles + V-grooves (X = 33.5 .. 45.4 mm) + solid 2.6 mm stop wall (45.4..48.0)!
+        # 3x true 45° knife-edge macro baffles + V-grooves (X = 33.5 .. 45.6 mm) + solid 2.40 mm stop wall (45.6..48.0)!
         (P.mod1b_x_rear_mm, 20.8),
         # Baffle 1 (r = 15.6 mm -> +1.82 to +2.96 mm clear of optical ray cone!)
         (34.0, 20.8),
@@ -272,7 +269,7 @@ def build_module_1b_sliding_tube():
 
 def _build_flush_circular_cartridge(with_lever_slot=False):
     """
-    Rev 11 (C4/C7) Pro-telephoto FLUSH circular drop-in cartridge:
+    Rev 13b Pro-telephoto FLUSH circular drop-in cartridge:
       - 10.4 mm thick (1.70 mm front/rear walls > 1.2 mm min), FLUSH -X print-bed face for flat Bambu A1 printing!
       - True 104° (+/-52°) radial arc slot clearing Ø 4.8 mm SK23 extension stem across full 85.3° (+/-42.65°) sweep!
       - Low-stress compliant PETG detent arms (L=16.0 mm, h=1.60 mm, 0.45 mm bump -> 8.9 MPa / 5.6x FoS!) with
@@ -339,19 +336,20 @@ def _build_flush_circular_cartridge(with_lever_slot=False):
 
 def build_module_2_aperture_hub_and_cartridges():
     """
-    Module 2 (Rev 11 — C1, C4, C5, C6, C7 Fixed!):
+    Module 2 (Rev 13b):
       - Pure circular Ø 68 mm hub + flush circular 10.4 mm labyrinth bay at X = 0.0 + Baffle #0 at X = 12..14.8 mm
-      - True tangential spherical-dome cradle lips on Ø 37.90 mm condenser + Ø 53.6 mm retainer (+0.85 mm M3 SHCS clearance!)
+      - True tangential spherical-dome cradle lips on Ø 37.90 mm condenser + Ø 53.6 mm retainer (+1.70 mm M2 SHCS clearance!)
       - Exact circular-sector Cinema PL Breech-Lock Ring (Part 2E): 0.0 mm³ unlock @ +40°/+45°, 100% captive across 0°..+45°,
-        service disassembly @ +72°, compact Ø 11x7 mm M3 lock clamping directly onto Mod 2 thrust lug @ X = -28.6 mm!
+        service disassembly @ +72°, compact Ø 12x7 mm M4 lock clamping directly onto Mod 2 thrust lug @ Y = -35.2 mm!
     """
     r_hub = P.mod2_od_mm / 2.0                       # 34.0
     r_front_spigot = P.mod2_front_spigot_od_mm / 2.0  # 29.0
     r_pl_out = P.flange_od_mm / 2.0                  # 38.5
     r_spigot_in = P.flange_spigot_dia_mm / 2.0       # 27.2
     r_cond = P.condenser_od_mm / 2.0                 # 18.95
+    r_cond_bore = (P.condenser_od_mm + P.tol_condenser_od_dia_mm) / 2.0  # 18.95 (+ radial relief)
     r_clear = P.condenser_clear_dia_mm / 2.0         # 17.40
-    r_retainer_od = P.condenser_retainer_od_mm / 2.0  # 26.80 (+0.85 mm radial clearance for M3 SHCS heads!)
+    r_retainer_od = P.condenser_retainer_od_mm / 2.0  # 26.80 (+1.70 mm radial clearance for M2 SHCS heads!)
     r_ret_bolt = P.condenser_retainer_bolt_r_mm       # 23.20
     r_journal = 32.50
     r_thrust = 35.20
@@ -359,6 +357,11 @@ def build_module_2_aperture_hub_and_cartridges():
     zh = P.cart_z_half_mm                            # 28.0
     yf = P.cart_y_far_mm                             # -22.5
     step = P.cart_labyrinth_step_mm                  # 1.6
+    slot_clr = P.tol_cartridge_slot_side_mm          # + clearance per side on cartridge slot cutouts
+    x_mod2_front = P.mod2_x_front_mm                 # 10.0
+    x_mod2_rear = P.mod2_x_rear_mm                   # -30.0
+    x_spigot_end = x_mod2_front + P.mod2_front_spigot_len_mm  # 15.0
+    x_spig_in_end = x_mod2_rear + P.flange_spigot_depth_mm    # -26.0
 
     # True tangential front cradle bevel contacting R_front = 28.16 mm dome at r_seat = 18.00 mm (slope = 0.8312, 39.7°)!
     R_front = (r_cond**2 + P.condenser_sag_front_mm**2) / (2.0 * P.condenser_sag_front_mm)
@@ -369,25 +372,25 @@ def build_module_2_aperture_hub_and_cartridges():
     x_front_lip_out = x_front_seat - slope_front * (r_cond - r_seat)                          # -14.294 (clear of -14.33 corner!)
 
     pts = [
-        (-30.0, r_spigot_in),
-        (-26.0, r_spigot_in),
-        (-26.0, r_retainer_od),
+        (x_mod2_rear, r_spigot_in),
+        (x_spig_in_end, r_spigot_in),
+        (x_spig_in_end, r_retainer_od),
         (P.condenser_x_rear_rim_mm, r_retainer_od),
-        (P.condenser_x_rear_rim_mm, r_cond),
-        (x_front_lip_out, r_cond),
+        (P.condenser_x_rear_rim_mm, r_cond_bore),
+        (x_front_lip_out, r_cond_bore),
         (x_front_lip_in, r_clear),
         (-xh, r_clear),
         # Front bore + Baffle #0 (45° knife-edge at X = 12.0..14.8, r = 14.8 -> +2.28 mm clear of ray cone!)
         (11.5, 17.4),
         (13.0, 14.8),
         (13.5, 14.8),
-        (15.0, 16.5),
-        (15.0, r_front_spigot),
-        (10.0, r_front_spigot),
-        (10.0, r_hub),
+        (x_spigot_end, 16.5),
+        (x_spigot_end, r_front_spigot),
+        (x_mod2_front, r_front_spigot),
+        (x_mod2_front, r_hub),
         (-25.0, r_hub),
         (-25.0, r_journal),
-        (-30.0, r_journal),
+        (x_mod2_rear, r_journal),
     ]
     hub_core = _revolve_x_profile(pts)
 
@@ -438,33 +441,34 @@ def build_module_2_aperture_hub_and_cartridges():
         ret_bore_len = P.condenser_x_rear_rim_mm - (-26.0)
         with Locations(Pos(-26.0 + ret_bore_len / 2.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_retainer_od, height=ret_bore_len, mode=Mode.SUBTRACT)
-        # 3x REAL M2x4x3.2 BRASS-INSERT PILOT HOLES (5.0 mm deep X=-15.24..-10.24 -> 1.06 mm bottom margin for M2x8!)
+        # 3x REAL M2x4x3.2 BRASS-INSERT PILOT HOLES (L+1.0 mm = 5.0 mm deep -> 1.06 mm bottom margin for M2x8!)
         # (+2.65 mm solid PETG wall separating every hot brass insert from Ø 37.90 mm glass bore!)
-        with Locations(Pos(P.condenser_x_rear_rim_mm + 2.5, 0.0, 0.0) * Rot(0, 90, 0)):
+        m2_pilot_depth = P.m2_insert_len_mm + 1.1  # 5.1 mm blind relief
+        with Locations(Pos(P.condenser_x_rear_rim_mm + m2_pilot_depth / 2.0 - 0.05, 0.0, 0.0) * Rot(0, 90, 0)):
             for deg in (30, 150, 270):
                 rad = math.radians(deg)
                 with Locations(Pos(r_ret_bolt * math.cos(rad), r_ret_bolt * math.sin(rad), 0.0)):
-                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=5.1, mode=Mode.SUBTRACT)
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=m2_pilot_depth, mode=Mode.SUBTRACT)
         with Locations(Pos(-28.0, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=r_spigot_in, height=4.1, mode=Mode.SUBTRACT)
+            Cylinder(radius=r_spigot_in, height=P.flange_spigot_depth_mm + 0.1, mode=Mode.SUBTRACT)
 
-        # Flush curved drop-in labyrinth slot (+Y entry, 10.4 mm thick) + 0.45 mm detent dimples + pinch pockets!
-        with Locations(Pos(0.0, (yf + 36.0) / 2.0, 0.0)):
-            Box(2 * xh, 36.0 - yf, 2 * zh, mode=Mode.SUBTRACT)
-        with Locations(Pos(0.0, (yf - step + 36.0) / 2.0, 0.0)):
-            Box(4.4, 36.0 - (yf - step), 2 * (zh + step), mode=Mode.SUBTRACT)
+        # Flush curved drop-in labyrinth slot (+Y entry, 10.4 mm thick + slot_clr/side) + detent dimples + pinch pockets!
+        with Locations(Pos(0.0, (yf - slot_clr + 36.0) / 2.0, 0.0)):
+            Box(2 * (xh + slot_clr), 36.0 - (yf - slot_clr), 2 * (zh + slot_clr), mode=Mode.SUBTRACT)
+        with Locations(Pos(0.0, (yf - step - slot_clr + 36.0) / 2.0, 0.0)):
+            Box(4.4 + 2 * slot_clr, 36.0 - (yf - step - slot_clr), 2 * (zh + step + slot_clr), mode=Mode.SUBTRACT)
         # Match flush -X outer curved barrel trim (X = -5.2..+6.8)
         with Locations(Pos(0.8, 32.75, 0.0)):
-            Box(2 * xh + 1.6, 6.5, 50.8, mode=Mode.SUBTRACT)
+            Box(2 * (xh + slot_clr) + 1.6, 6.5, 50.8 + 2 * slot_clr, mode=Mode.SUBTRACT)
         for sign_z in (1.0, -1.0):
             # Receiving dimple for +0.45 mm detent bump at Y = +8.0
             with Locations(Pos(0.0, 8.0, sign_z * (zh + step - 0.45)) * Rot(0, 90, 0)):
-                Cylinder(radius=0.90, height=4.4, mode=Mode.SUBTRACT)
+                Cylinder(radius=0.90, height=4.4 + 2 * slot_clr, mode=Mode.SUBTRACT)
             # Clear rectangular leaf-spring arm & pinch-release finger pockets (Y = -8.0..+24.5, Z = +/-28.0..35.0)
             with Locations(Pos(0.0, 7.5, sign_z * 28.8)):
-                Box(2 * xh, 31.0, 1.60, mode=Mode.SUBTRACT)
+                Box(2 * (xh + slot_clr), 31.0, 1.60 + 2 * slot_clr, mode=Mode.SUBTRACT)
             with Locations(Pos(0.0, 18.5, sign_z * 31.8)):
-                Box(2 * xh, 11.5, 6.2, mode=Mode.SUBTRACT)
+                Box(2 * (xh + slot_clr), 11.5, 6.2 + 2 * slot_clr, mode=Mode.SUBTRACT)
 
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, P.tripod_pad_z_bottom_mm + P.tripod_bushing_len_mm / 2.0)):
             Cylinder(radius=P.tripod_bushing_od_mm / 2.0, height=P.tripod_bushing_len_mm + 0.1, mode=Mode.SUBTRACT)
@@ -475,22 +479,23 @@ def build_module_2_aperture_hub_and_cartridges():
 
     # C1: PART 2E — CINEMA PL / CANON FD CAPTIVE ROTATING BREECH-LOCK RING (X = -36.0..-25.0, Ø 77.0 mm!)
     # 0° = LOCKED | +40°..+45° = MODULE 3A UNLOCKED (0.0 mm³ overlap, 20-25°x3 STILL CAPTIVE!) | +72° = SERVICE REMOVAL!
+    x_pl_rear = P.flange_bayonet_x_rear_mm  # -36.0
     with BuildPart() as pl_bp:
-        with Locations(Pos(-30.5, 0.0, 0.0) * Rot(0, 90, 0)):
+        with Locations(Pos(x_pl_rear + 5.5, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_pl_out, height=11.0)
             Cylinder(radius=r_thrust, height=11.4, mode=Mode.SUBTRACT)
         # Front captive capture hooks (X = -27.2..-25.0, R = 32.5..35.5): EXACT 3 x 36° @ [0..36°, 120..156°, 240..276°]
         fhooks = _make_radial_sectors(-27.2, 2.2, r_journal, r_thrust + 0.3, [(0.0, 36.0), (120.0, 36.0), (240.0, 36.0)])
         pl_bp.part = pl_bp.part + fhooks
         # Rear breech-lock clamping lugs (X = -36.0..-33.2, R = 28.2..35.5): EXACT 3 x 36° @ [-18..18°, 102..138°, 222..258°]
-        rlugs = _make_radial_sectors(-36.0, 2.8, 28.2, r_thrust + 0.3, [(-18.0, 36.0), (102.0, 36.0), (222.0, 36.0)])
+        rlugs = _make_radial_sectors(x_pl_rear, 2.8, 28.2, r_thrust + 0.3, [(-18.0, 36.0), (102.0, 36.0), (222.0, 36.0)])
         pl_bp.part = pl_bp.part + rlugs
         # Right (+Y) compact low-profile finger-turn wing (R_tip = 43.0, Z = +/-4.5 -> +1.4 mm clear of Tray @ +45°!)
         with Locations(Pos(-30.0, r_pl_out + 2.0, 0.0)):
             Box(7.0, 5.0, 9.0)
-        # Left (-Y) M4x4x6 lock boss centered at X = -29.4 mm (8.8 mm wide X=-33.8..-25.0 -> 1.4 mm walls around Ø6.0 insert!)
-        with Locations(Pos(-29.4, -(r_pl_out + 2.0), 0.0)):
-            Box(8.8, 5.0, 11.0)
+        # Left (-Y) M4x4x6 lock boss centered at X = -29.4 mm (8.8 mm wide X=-33.8..-25.0 -> cleanly merged into collar cylinder!)
+        with Locations(Pos(-29.4, -(r_thrust + (43.0 - r_thrust) / 2.0), 0.0)):
+            Box(8.8, 43.0 - r_thrust, 11.0)
         # Subtle knurl flutes around outer collar (skipping wings)
         for deg in range(15, 360, 15):
             if abs((deg % 180) - 0) < 16 or abs((deg % 180) - 180) < 16:
@@ -559,7 +564,7 @@ def build_module_2_aperture_hub_and_cartridges():
     cart_gobo.label = "Mod2_CartridgeB_FlushCircular_3DP_Gobo_PETG"
     cart_gobo.color = Color(0.45, 0.35, 0.58)
 
-    # C5: Zero-Rattle Bolted Tangential-Bevel Condenser Retaining Ring (Ø 53.6 mm -> +0.85 mm M3 SHCS head clearance!)
+    # C5: Zero-Rattle Bolted Tangential-Bevel Condenser Retaining Ring (Ø 53.6 mm -> +1.70 mm M2 SHCS head clearance!)
     R_rear = (r_cond**2 + P.condenser_sag_rear_mm**2) / (2.0 * P.condenser_sag_rear_mm)
     x_rear_apex = P.condenser_x_rear_rim_mm - P.condenser_sag_rear_mm  # -20.01
     x_rear_seat = x_rear_apex + R_rear - math.sqrt(R_rear**2 - r_seat**2)  # -15.738
@@ -588,7 +593,7 @@ def build_module_2_aperture_hub_and_cartridges():
                 with Locations(Pos(r_ret_bolt * math.cos(rad), r_ret_bolt * math.sin(rad), 0.0)):
                     Cylinder(radius=P.m2_clearance_dia_mm / 2.0, height=ret_len + 0.5, mode=Mode.SUBTRACT)
         # 2.2 mm deep Ø 4.6 mm counterbores on rear face (X=-21.50..-19.30) so M2x8 mm screws engage 3.94 mm (98.5%)
-        # cleanly in the M2x4x3.2 inserts (unifying ALL 15 M2 screws in the projector to ONE length: M2 x 8 mm!)
+        # cleanly in the M2x4x3.2 inserts (unifying ALL 11 active M2 screws in the projector to ONE length: M2 x 8 mm!)
         with Locations(Pos(P.condenser_retainer_x_rear_mm + 1.1, 0.0, 0.0) * Rot(0, 90, 0)):
             for deg in (30, 150, 270):
                 rad = math.radians(deg)
@@ -622,19 +627,23 @@ def build_module_2_aperture_hub_and_cartridges():
 def _make_canopy_outer_envelope():
     """Shared outer sculpted 87.0 mm dorsal canopy solid (clean stepped roofline, zero broken chamfer notches!)."""
     wy_half = P.canopy_width_y_mm / 2.0  # 43.5
+    x_rear = P.canopy_x_rear_mm          # -95.0
+    x_bh = P.canopy_x_bulkhead_mm        # -36.5
+    x_front = P.canopy_x_front_mm        # 32.0
+    z_rbot = P.canopy_z_rear_bottom_mm   # 35.0
     with BuildPart() as env_bp:
         with BuildSketch(Plane.XZ):
             with BuildLine():
                 pts_xz = [
-                    (P.canopy_x_rear_mm, 35.0),
-                    (-36.5, 35.0),
-                    (-36.5, 39.5),
-                    (32.0, 39.5),
-                    (32.0, 72.0),
-                    (25.0, P.canopy_z_front_top_mm),
-                    (-31.5, P.canopy_z_front_top_mm),
-                    (-36.5, P.canopy_z_rear_top_mm),
-                    (P.canopy_x_rear_mm, P.canopy_z_rear_top_mm),
+                    (x_rear, z_rbot),
+                    (x_bh, z_rbot),
+                    (x_bh, 39.5),
+                    (x_front, 39.5),
+                    (x_front, 72.0),
+                    (x_front - 7.0, P.canopy_z_front_top_mm),
+                    (x_bh + 5.0, P.canopy_z_front_top_mm),
+                    (x_bh, P.canopy_z_rear_top_mm),
+                    (x_rear, P.canopy_z_rear_top_mm),
                 ]
                 for i in range(len(pts_xz)):
                     Line(pts_xz[i], pts_xz[(i + 1) % len(pts_xz)])
@@ -645,30 +654,31 @@ def _make_canopy_outer_envelope():
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=P.canopy_belly_radius_mm, height=74.0, mode=Mode.SUBTRACT)
         for sign_y in (1.0, -1.0):
-            with Locations(Pos(-2.0, sign_y * (wy_half - 0.2), 39.5) * Rot(sign_y * 32.0, 0, 0)):
+            # Kept at Z=34.0 so the 32° underside chamfer clears both inner bay corners (Y=±40.3, Z=43.0) with >=2.22 mm solid PETG!
+            with Locations(Pos(-2.0, sign_y * (wy_half - 0.2), 34.0) * Rot(sign_y * 32.0, 0, 0)):
                 Box(72.0, 12.0, 14.0, mode=Mode.SUBTRACT)
     return env_bp.part
 
 
 def build_module_3a_buildable_subassembly():
     """
-    Module 3A (Rev 13 — REAL Uncut Pentium III Heatsink + 4 Brass Pin Sockets + Pixel-Math COB Offset + NO Fan Shroud!):
+    Module 3A (Rev 13b — REAL Uncut Pentium III Heatsink + 4 Brass Pin Sockets + COB Offset + NO Fan Shroud!):
       1. Part 3A-1 (4-Pin Open-Airflow Heatsink Mount + Dorsal Gantry):
          - Exact 32° PL ears + TRUE 2-bounce open V-chevron vents (102 mm², 0 light leaks!)
          - 4 precision Ø 2.4 x 15.3 mm brass-pin retention sockets shifted (+0.25 mm Y, +1.68 mm Z) so the glued COB's
-           Ø 9.3 mm yellow LES sits DEAD-CENTER on the optical axis (Y=0, Z=0)!
+           Ø 9.3 mm yellow LES sits DEAD-CENTER on the optical axis (Y=0, Z=0), w/ 1.40 mm solid PETG front wall!
          - 1.5 mm air-gap thermal standoffs + concentric light-seal lip + twin overhead gantry rails (Z=30..35 mm,
-           +3.3 mm clear above 50 mm fan!) carrying the 4x M2 Dorsal Tray bolt pads while leaving +/-Y wings, -Z bottom,
-           +Z fin exhausts, and rear -X fan intake 100% OPEN!
+           +3.3 mm clear above 50 mm fan!) carrying the 4x M2 Dorsal Tray bolt pads (1.50 mm solid bottom floor!)
+           while leaving +/-Y wings, -Z bottom, +Z fin exhausts, and rear -X fan intake 100% OPEN!
          - Rear Fan Safety Shroud SKIPPED per user (2026-12-21)!
       2. Part 3A-3A (Open-Top Dorsal Electronics Tray): 87.0 mm wide, 2.20 mm battery-to-PCB divider, 4 solid corner bosses,
-         updated 24.0 mm card-guide slot for custom EasyEDA Pro fan PCB!
+         placeholder 48.0 mm card-guide slot for user's hand-soldered cut 18x12 bakelite perfboard!
       3. Part 3A-3B (Removable 4xM2 Flush-Counterbored Top Canopy Lid).
     """
     r_spigot = P.flange_spigot_dia_mm / 2.0      # 27.2
     r_cham = P.mod3a_chamber_od_mm / 2.0         # 34.0
-    hs_x_front = P.cob_x_emit_mm - P.cob_thick_mm  # -51.7 (COB emit = -50.0, 30.0 mm gap to condenser apex!)
-    cham_x_rear = hs_x_front + P.hs_air_gap_mm     # -50.2 (1.5 mm thermal air gap behind chamber rear face!)
+    hs_x_front = P.cob_x_emit_mm - P.cob_thick_mm  # -52.7 (COB emit = -51.0, 31.0 mm gap to condenser apex!)
+    cham_x_rear = hs_x_front + P.hs_air_gap_mm     # -51.2 (1.5 mm thermal air gap behind chamber rear face!)
 
     # =========================================================================
     # PART 3A-1: 4-PIN OPEN-AIRFLOW COB CHAMBER & OVERHEAD DORSAL GANTRY
@@ -730,29 +740,30 @@ def build_module_3a_buildable_subassembly():
         with Locations(Pos(-87.0, 0.0, 32.5)):
             Box(8.0, 56.0, 5.0)
 
-        # 4x REAL M2x4x3.2 Dorsal-Tray tie-down insert pockets (X = -87.0 & -42.5, Y = +/-23.0, 7.0 mm blind relief!)
-        # Note: at X = -87.0, add downward boss pad (Z = 27.5..30.0, 8.0 x 10.0 mm) behind fan (X_fan_rear = -81.2 -> +1.8 mm clear!)
+        # 4x REAL M2x4x3.2 Dorsal-Tray tie-down insert pockets (X = -87.0 & -42.5, Y = +/-23.0, 6.8 mm blind relief!)
+        # Rear downward boss pad extends Z = 27.0..30.0 (3.0 mm thick -> 1.30 mm solid bottom PETG floor under Z=28.3..35.1 pilot,
+        # +0.32 mm clear above recessed fan Z_top=26.68 mm during -X extraction, and 0.70 mm bottoming margin below M2x8 tip @ Z=29.0!)
         for sign_y in (1.0, -1.0):
-            with Locations(Pos(-87.0, sign_y * 23.0, 28.75)):
-                Box(8.0, 10.0, 2.5)
+            with Locations(Pos(-87.0, sign_y * 23.0, 28.50)):
+                Box(8.0, 10.0, 3.0)
         for px in (-87.0, -42.5):
             for sign_y in (1.0, -1.0):
-                with Locations(Pos(px, sign_y * 23.0, 31.55)):
-                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=7.1, mode=Mode.SUBTRACT)
+                with Locations(Pos(px, sign_y * 23.0, 31.70)):
+                    Cylinder(radius=(P.m2_insert_od_mm + P.tol_m2_insert_undersize_mm) / 2.0, height=6.8, mode=Mode.SUBTRACT)
 
         # Central wire pass-through chimney (X = -48..-37, Z = 28..35)
         with Locations(Pos(-42.5, 0.0, 32.5)):
             Box(11.0, 26.0, 5.0)
         with Locations(Pos(-42.5, 0.0, 31.0)):
             Box(7.0, 16.0, 10.0, mode=Mode.SUBTRACT)
-        # COB + NTC Wire Chase opening out the rear of the chimney behind the COB baseplate (X = -51.7..-44.0)
-        with Locations(Pos(-48.0, 0.0, 26.0)):
-            Box(8.0, 10.0, 12.0, mode=Mode.SUBTRACT)
+        # COB + NTC Wire Chase opening out the rear of the chimney behind the COB baseplate (X = -52.7..-44.0)
+        with Locations(Pos(-48.5, 0.0, 26.0)):
+            Box(9.0, 10.0, 12.0, mode=Mode.SUBTRACT)
 
-        # 4 PRECISION Ø 2.4 x 15.3 mm BRASS-PIN RETENTION SOCKETS (X = -51.7 .. -36.4 mm, +0.4 mm closed front wall to PL ring!)
+        # 4 PRECISION Ø 2.4 x 15.3 mm BRASS-PIN RETENTION SOCKETS (+ tol_heatsink_pin_dia_mm; 1.40 mm solid wall to PL ring!)
         for py, pz in pin_coords_yz:
             with Locations(Pos(hs_x_front + P.hs_pin_len_x_mm / 2.0, py, pz) * Rot(0, 90, 0)):
-                Cylinder(radius=P.hs_pin_od_mm / 2.0, height=P.hs_pin_len_x_mm + 0.1, mode=Mode.SUBTRACT)
+                Cylinder(radius=(P.hs_pin_od_mm + P.tol_heatsink_pin_dia_mm) / 2.0, height=P.hs_pin_len_x_mm + 0.1, mode=Mode.SUBTRACT)
 
         # C2: TRUE 2-BOUNCE OPEN V-CHEVRON LIGHT-TRAP VENT CHANNELS on +/-Y (102 mm² total open air, 0 straight-ray leaks!)
         for sign_y in (1.0, -1.0):
@@ -778,7 +789,7 @@ def build_module_3a_buildable_subassembly():
     cob_cage.color = Color(0.20, 0.22, 0.26)
 
     # =========================================================================
-    # PART 3A-3A & 3A-3B: OPEN-TOP DORSAL TRAY + REMOVABLE 4xM3 TOP LID (C3 FIXED!)
+    # PART 3A-3A & 3A-3B: OPEN-TOP DORSAL TRAY + REMOVABLE 4xM2 TOP LID (C3 FIXED!)
     # =========================================================================
     w = P.canopy_wall_mm                 # 3.2
     wy_half = P.canopy_width_y_mm / 2.0  # 43.5
@@ -794,8 +805,8 @@ def build_module_3a_buildable_subassembly():
     # Battery vertical top-drop-in chute center (Y = -40.30 .. -1.80 -> 3.20 mm outer -Y wall & 2.20 mm divider to PCB bay!)
     batt_x_mid = 0.0
     batt_y_mid = -21.05
-    chute_tray_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 43.0, 33.0, full_step=False)
-    chute_lid_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 72.0, 16.0, full_step=False)
+    chute_tray_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 43.0, 33.0, full_step=False, clearance_total=P.tol_npfz100_chute_total_mm)
+    chute_lid_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 72.0, 16.0, full_step=False, clearance_total=P.tol_npfz100_chute_total_mm)
 
     # --- PART 3A-3A: OPEN-TOP DORSAL CHASSIS TRAY ---
     with BuildPart() as tray_bp:
@@ -832,28 +843,29 @@ def build_module_3a_buildable_subassembly():
         # Forward-Left: REAL BEVELED VERTICAL TOP-DROP-IN NP-FZ100 CHUTE (reverse-polarity-proof!)
         tray_bp.part = tray_bp.part - chute_tray_cut
         # Open-top wiring & thin-blade solder access pockets behind (-34..-14) & ahead (+14..+28) of vertical chute
-        with Locations(Pos(-24.0, batt_y_mid, 59.5)):
-            Box(19.5, 36.0, 31.0, mode=Mode.SUBTRACT)
-        with Locations(Pos(21.0, batt_y_mid, 59.5)):
-            Box(14.0, 36.0, 31.0, mode=Mode.SUBTRACT)
+        # Narrowed slightly on -Y side (31.0 mm wide, floor Z=44.5) so 32° belly chamfer stays >= 1.5 mm thick everywhere!
+        with Locations(Pos(-24.0, batt_y_mid, 60.0)):
+            Box(19.5, 31.0, 31.0, mode=Mode.SUBTRACT)
+        with Locations(Pos(21.0, batt_y_mid, 60.0)):
+            Box(14.0, 31.0, 31.0, mode=Mode.SUBTRACT)
         # Exact-width HEAT-SET / MELT-IN bottom contact blade retention slits at REAL +/-2.50 mm (5.0 mm C-to-C)
         pin_x = batt_x_mid - P.batt_thick_x_mm / 2.0 + P.batt_pin_x_from_belly_mm  # -9.95 mm
         for sign_p in (-1.0, 1.0):
             py = batt_y_mid + sign_p * (P.batt_pin_spacing_y_mm / 2.0)  # -23.55 (+) and -18.55 (-)
             with Locations(Pos(pin_x - 2.05, py, 41.85)):
-                Box(6.35, P.batt_blade_thick_y_mm, 2.30, mode=Mode.SUBTRACT)
+                Box(6.35, P.batt_blade_thick_y_mm + P.tol_npfz100_meltin_slot_mm, 2.30, mode=Mode.SUBTRACT)
 
         # C3: Forward-Right Electronics Bay shifted to Y = +0.40..+40.30 -> solid 2.20 mm divider wall to NP-FZ100 chute!
         # (Switchless design: solid unbroken +Y outer wall; toggle COB via ZK-5KX SW button, pull NP-FZ100 out for 0 mA off!)
         with Locations(Pos(-3.0, 20.35, 59.0)):
             Box(62.0, 39.9, 31.0, mode=Mode.SUBTRACT)
 
-        # Molded vertical slide-in PCB card-guide rails on bay floor (24.0 mm rail for REAL custom EasyEDA Pro PCB!)
+        # Molded vertical slide-in PCB card-guide rails on bay floor (placeholder for hand-soldered 18x12 bakelite perfboard!)
         for gy, gx_mid, glen in [
-            (1.9, -10.0, 46.0),
-            (17.1, -10.0, 46.0),
-            (20.4, -18.0, P.ntc_pcb_len_x_mm),
-            (35.6, -18.0, P.ntc_pcb_len_x_mm),
+            (1.9, -10.0, P.lm2577_len_x_mm),
+            (17.1, -10.0, P.lm2577_len_x_mm),
+            (20.4, -10.0, P.ntc_pcb_len_x_mm),
+            (37.6, -10.0, P.ntc_pcb_len_x_mm),
         ]:
             with Locations(Pos(gx_mid, gy, 46.0)):
                 Box(glen, 2.0, 5.0)
@@ -1053,7 +1065,7 @@ def build_hardware_proxies():
         for sign_y in (-1.0, 1.0):
             y_in = hy + sign_y * (P.hs_center_block_y_mm / 2.0)
             y_out = hy + sign_y * (P.hs_finned_width_y_mm / 2.0)
-            # Wing base web (X = -51.7..-55.7) + 4 stepped/swept fin ribs mimicking real Slot-1 sloped wings
+            # Wing base web (X = -52.7..-56.7) tapered solid wedge mimicking real Slot-1 sloped wings
             with BuildSketch(Plane.XY.offset(hz - P.hs_height_z_mm / 2.0)):
                 with BuildLine():
                     pts_w = [
@@ -1216,7 +1228,7 @@ def build_hardware_proxies():
         bl.color = col
         proxies.append(bl)
 
-    # 10. [PLACEHOLDER] Side-by-Side VERTICAL Card-Guide PCBs (shifted +1.5 mm in +Y for 2.2 mm divider!)
+    # 10. [PLACEHOLDER] Side-by-Side VERTICAL Card-Guide Boards (LM2577 + Hand-Soldered Cut Bakelite Perfboard!)
     with BuildPart() as lm_bp:
         with Locations(Pos(-10.0, 9.5, 43.5 + P.lm2577_height_z_mm / 2.0)):
             Box(P.lm2577_len_x_mm, P.lm2577_thick_y_mm, P.lm2577_height_z_mm)
@@ -1226,18 +1238,18 @@ def build_hardware_proxies():
     proxies.append(lm_pcb)
 
     with BuildPart() as ntc_bp:
-        with Locations(Pos(-18.0, 28.0, 43.5 + P.ntc_pcb_height_z_mm / 2.0)):
+        with Locations(Pos(-10.0, 29.0, 43.5 + P.ntc_pcb_height_z_mm / 2.0)):
             Box(P.ntc_pcb_len_x_mm, P.ntc_pcb_thick_y_mm, P.ntc_pcb_height_z_mm)
     ntc_pcb = ntc_bp.part
-    ntc_pcb.label = "HW_REAL_EasyEDA_Fan_And_BatterySplit_PCB_24x23_75mm"
-    ntc_pcb.color = Color(0.10, 0.11, 0.13)
+    ntc_pcb.label = "HW_PLACEHOLDER_Bakelite_Perfboard_Fan_And_BatterySplit"
+    ntc_pcb.color = Color(0.55, 0.34, 0.16)
     proxies.append(ntc_pcb)
 
     return proxies
 
 
 def build_concept_assembly(exploded=False):
-    """Assemble Milestone 1 Rev 13 (REAL Uncut Heatsink + 4 Brass Pins + COB Offset + Custom PCB + NO Fan Shroud!)."""
+    """Assemble Milestone 1 Rev 13b (Full Audit Fixes + Uncut Heatsink + 4 Brass Pins + Bakelite Perfboard + NO Shroud!)."""
     mod1a_parts = build_module_1a_outer_barrel()
     mod1b_parts = build_module_1b_sliding_tube()
     mod2_parts, cart_gobo = build_module_2_aperture_hub_and_cartridges()
@@ -1246,7 +1258,7 @@ def build_concept_assembly(exploded=False):
 
     if not exploded:
         all_parts = mod2_parts + mod1a_parts + mod1b_parts + mod3a_parts + hw_proxies
-        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v13_RealHeatsink_NoShroud", children=all_parts)
+        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v13b_FullAuditFix", children=all_parts)
 
     shifted = []
 
@@ -1288,13 +1300,13 @@ def build_concept_assembly(exploded=False):
         "HW_REAL_NP_FZ100_PosBlade_RedCopper": (-64, 0, 22),
         "HW_REAL_NP_FZ100_NegBlade_Silver": (-64, 0, 22),
         "HW_PLACEHOLDER_LM2577_VerticalSlideIn_Boost_PCB": (-64, 0, 52),
-        "HW_REAL_EasyEDA_Fan_And_BatterySplit_PCB_24x23_75mm": (-64, 0, 52),
+        "HW_PLACEHOLDER_Bakelite_Perfboard_Fan_And_BatterySplit": (-64, 0, 52),
     }
     for pr in hw_proxies:
         dx, dy, dz = proxy_shifts.get(pr.label, (0, 0, 0))
         _shift([pr], dx, dy, dz)
 
-    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v13_RealHeatsink_NoShroud_EXPLODED", children=shifted)
+    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v13b_FullAuditFix_EXPLODED", children=shifted)
 
 
 result = build_concept_assembly(exploded=False)
