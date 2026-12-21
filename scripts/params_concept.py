@@ -145,31 +145,51 @@ class ConceptParams:
     mod1b_key_depth_mm: float = 2.0
 
     # ------------------------------------------------------------------
-    # Module 3A: Buildable COB Head + Open-Top Dorsal Tray + Removable Lid + Bolt-On Shroud
+    # Module 3A (Rev 13): REAL Uncut Pentium III Heatsink + 4 Brass Pins + Pixel-Math COB Offset + NO Fan Shroud!
     # ------------------------------------------------------------------
-    # COB->condenser distance (PLACEHOLDER until Batch 2 bench test; 20-45 mm bench sweep mandatory!)
-    cob_x_emit_mm: float = -47.0          # Preserves 27.0 mm air gap to condenser rear apex (-20.01 mm)
+    # COB->condenser distance (PLACEHOLDER until Batch 2 optical bench sweep; 20-45 mm mandatory!)
+    # Set to X = -50.0 mm (30.0 mm air gap to condenser rear apex -20.01 mm) so uncut 15.3 mm brass pins
+    # end at X = -36.4 mm (+0.4 mm clear behind Cinema PL ring rear face X = -36.0 mm!).
+    cob_x_emit_mm: float = -50.0          # Preserves 30.0 mm air gap to condenser rear apex (-20.01 mm)
     cob_size_mm: float = 13.5
     cob_thick_mm: float = 1.7
-    cob_les_dia_mm: float = 10.5
+    cob_les_dia_mm: float = 9.3           # [VERIFIED REAL] Sub-pixel measured yellow phosphor LES Ø 9.3 mm!
     mod3a_chamber_od_mm: float = 68.0
 
-    # Cut Pentium III heatsink (PLACEHOLDER until Batch 2 arrival) — HORIZONTAL FINS (+/-Y OPEN!)
-    hs_width_y_mm: float = 50.0
-    hs_height_z_mm: float = 50.0
-    hs_depth_x_mm: float = 25.0           # X = -73.7 .. -48.7
-    hs_base_thick_mm: float = 6.0
-    hs_fin_count: int = 11
+    # [VERIFIED REAL] Uncut Pentium III Slot 1 Heatsink (4 caliper ortho photos + sub-pixel metrology 2026-12-21!)
+    # Orientation looking at COB face (-X): Red (+) wire on LEFT (+Y), Black (-) wire on RIGHT (-Y), wings horizontal (+/-Y),
+    # fin channels VERTICAL (+/-Z)! Heatsink & 4 brass pins shifted by (+0.25 mm Y, +1.68 mm Z) so the glued COB's
+    # yellow LES sits DEAD-CENTER on the optical axis (Y = 0.00, Z = 0.00)!
+    hs_center_block_y_mm: float = 60.9    # Outer-to-outer across the 2 tall walls flanking the 50 mm fan pocket
+    hs_fan_pocket_y_mm: float = 56.4      # Inner clear width between the 2 tall walls
+    hs_finned_width_y_mm: float = 103.4   # Across outer angled fin wings (left + right wings kept uncut per user!)
+    hs_total_tabs_y_mm: float = 134.3     # Tip-to-tip including thin flat Slot-1 end tabs
+    hs_height_z_mm: float = 47.3          # [VERIFIED REAL] Coplanar flat baseplate height (p1=47.28, p2=47.30 mm!)
+    hs_depth_x_mm: float = 29.5           # [VERIFIED REAL] Caliper 29.5 mm (COB face to tall wall top; 50 mm fan sits FLUSH inside!)
+    hs_base_thick_mm: float = 4.0         # [VERIFIED REAL] Solid black aluminum baseplate thickness
+    hs_center_fin_top_x_mm: float = 18.6  # [VERIFIED REAL] Center fin tops where 50x50x10 mm fan seats recessed flush!
+    hs_fin_count: int = 9
     hs_fin_thick_mm: float = 1.6
-    hs_air_gap_mm: float = 1.8
+    hs_air_gap_mm: float = 1.5            # Thermal standoff gap between Mod3A chamber rear & hot aluminum baseplate
 
+    # [VERIFIED REAL] 4 Factory Brass Retention Pins (caliper 50.4 x 36.3 mm outer, Ø 2.4 mm -> 48.0 x 33.9 mm C2C, 15.3 mm long!)
+    hs_pin_od_mm: float = 2.40
+    hs_pin_len_x_mm: float = 15.30        # Protrudes forward from COB baseplate (X = -51.7 -> -36.4 mm, clears PL ring!)
+    hs_pin_c2c_y_mm: float = 48.00        # 50.4 - 2.4 = 48.00 mm horizontal C2C
+    hs_pin_c2c_z_mm: float = 33.90        # 36.3 - 2.4 = 33.90 mm vertical C2C
+
+    # [VERIFIED REAL] Exact Sub-Pixel Glued COB Offset Compensation (3-photo zero-parallax convergence!)
+    # Measured COB LES offset relative to 4-pin / baseplate center: -0.25 mm in Y (toward -Y black wire), -1.68 mm in Z (down).
+    # Therefore heatsink + 4 pin sockets shift by (+0.25 mm Y, +1.68 mm Z) so COB LES lands at EXACT (0.00, 0.00)!
+    hs_offset_y_mm: float = 0.25
+    hs_offset_z_mm: float = 1.68
+
+    # 50 x 50 x 10 mm Axial Fan (recessed FLUSH inside 29.5 mm heatsink walls; Fan Shroud SKIPPED per user 2026-12-21!)
     fan_size_mm: float = 50.0
-    fan_thick_mm: float = 10.0            # X = -83.7 .. -73.7
+    fan_thick_mm: float = 10.0            # Seated on center fins (18.6..28.6 mm inside 29.5 mm walls -> 0.9 mm recessed!)
     fan_bore_dia_mm: float = 46.0
 
-    # Bolt-on Rear Fan Safety Shroud Plate (X = -95.0..-91.0 mm; bolts to open rear cage via 4x M3!)
-    rear_flush_x_mm: float = -95.0
-    fan_shroud_thick_mm: float = 4.0      # X = -95.0 .. -91.0 mm
+    rear_flush_x_mm: float = -95.0        # Dorsal tray ZK-5KX rear face stays flush at X = -95.0 mm
     hs_cage_z_outer_mm: float = 30.0
 
     # Sculpted 87.0 mm Wide Dorsal Canopy — SPLIT into Open-Top Tray + Removable 4xM3 Top Lid!
@@ -208,17 +228,17 @@ class ConceptParams:
     batt_blade_width_x_mm: float = 2.20   # Fits inside 3.5 mm terminal recess height
     batt_blade_protrusion_z_mm: float = 3.40  # Protrudes cleanly past 2.3 mm gold fork center!
 
-    # Side-by-side VERTICAL card-guide PCBs (PLACEHOLDERS until Batch 2 arrival)
+    # Side-by-side VERTICAL card-guide PCBs (LM2577 placeholder; NTC Fan PCB = REAL 23.75 x 24.00 mm EasyEDA Pro PCB!)
     lm2577_len_x_mm: float = 46.0
     lm2577_thick_y_mm: float = 13.0
     lm2577_height_z_mm: float = 26.0
 
-    ntc_pcb_len_x_mm: float = 30.0
-    ntc_pcb_thick_y_mm: float = 13.0
-    ntc_pcb_height_z_mm: float = 24.0
+    ntc_pcb_len_x_mm: float = 24.0        # [VERIFIED REAL] Custom EasyEDA Pro 2-layer PCB (24.00 x 23.75 mm, 0 DRC errors!)
+    ntc_pcb_thick_y_mm: float = 13.0      # Envelope incl. vertical IRLZ24N TO-220 + 100 uF cap
+    ntc_pcb_height_z_mm: float = 23.75
 
-    # [VERIFIED REAL] Fasteners (15x M2 + 2x M4 = ZERO M3s used! Verified from Brass Hot Melt Nut Kit photo 2026-12-17!)
-    # M2x4x3.2 (30 pcs in kit): Condenser (3), Fan shroud (4), Tray-to-cage (4), Canopy lid (4) = 15 pcs!
+    # [VERIFIED REAL] Fasteners (11x M2 + 2x M4 = ZERO M3s used! Fan shroud skipped -> 4 M2s removed!)
+    # M2x4x3.2 (30 pcs in kit): Condenser (3), Tray-to-cage (4), Canopy lid (4) = 11 pcs!
     m2_insert_od_mm: float = 3.2
     m2_insert_len_mm: float = 4.0
     m2_clearance_dia_mm: float = 2.3
