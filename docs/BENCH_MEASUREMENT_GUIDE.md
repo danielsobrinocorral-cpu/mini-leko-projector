@@ -1,7 +1,7 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
 > **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 13b Concept Mockup (Zero-`M3` + Switchless + Uncut Heatsink + No Fan Shroud)** into exact, Bambu Lab A1-printable CAD parts and test slices.  
-> **Progress (2026-12-21):** **Batch 1 optics/`NP-FZ100`/brass inserts + `SK23` + `ZK-5KX` + Uncut Pentium III Heatsink / 4 Brass Pins / COB Offset (`Ø 9.3 mm` LES) + `LM2577 = 15.3 V` Source-Follower Perfboard ALL VERIFIED!** Remaining: `M2`/`M4` screw head/length check, `1/4"-20` tripod hardware, `2.8 mm` brass Faston blade thickness, **mandatory COB `20–45 mm` optical bench sweep**, `LM2577` PCB size, hand-soldered bakelite perfboard `L×W×H` (optional Reflecta stepped-collar / `SK23` depth check).  
+> **Progress (2026-12-23):** **Batch 1 optics/`NP-FZ100`/brass inserts + `SK23` (incl. `1.8/5.2 mm` blade & lever offset!) + `ZK-5KX` + Uncut Pentium III Heatsink / 4 Brass Pins / COB Offset (`Ø 9.3 mm` LES) + `LM2577 = 15.3 V` Source-Follower Perfboard + 37-min `45 °C` no-fan thermal test & `LVP = 6.2 V` battery sag ALL VERIFIED!** Remaining: `M2`/`M4` screw head/length check, `1/4"-20` tripod hardware, `2.8 mm` brass Faston blade thickness, **mandatory COB `20–45 mm` optical bench sweep** (on user's printed Solid Edge test rig + `Disc1–5` gobos), `LM2577` PCB size, and hand-soldered bakelite perfboard `L×W×H`.  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
 ---
@@ -95,7 +95,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ## BATCH 2 — Parts Arriving in Transit *(Measure Upon Delivery)*
 
-### 5. All-Metal `SK23` Mechanical Iris (`Ø 1.52–23.51 mm`) *(Module 2 — 1-Piece Print-Pause Cartridge)* ✅ COMPLETED (2026-12-16; Optional Blade-Plane Depth Check Pending)
+### 5. All-Metal `SK23` Mechanical Iris (`Ø 1.52–23.51 mm`) *(Module 2 — 1-Piece Print-Pause Cartridge)* ✅ 100% COMPLETED (2026-12-22 — `1.8 mm` shallow blade side toward condenser; lever pin on deep `5.2 mm` side!)
 > **Visual How-To Diagram:** [`docs/photos/batch2/sk23_measurement_howto.png`](./photos/batch2/sk23_measurement_howto.png) *(Arrived 2026-12-16!)*
 
 - **Exact Outer Diameter (OD):** Average of 2–3 axes (nominal `~37.0 mm`).
@@ -118,7 +118,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 - **NTC Placement:** Center fin-valley floor directly under fan hub (`STARS-922` windbreak).
 
 #### 6B. Optical Bench Test — Optimal `COB → Condenser` Distance & Brightness/Thermal Gate *(5 Minutes — MANDATORY BEFORE PRINTING!)*
-*Do this AFTER the COB is mounted on the heatsink + fan (and program **`ZK-5KX` `LVP = 6.6 V`** first if running on `NP-FZ100`!)*:
+*Do this AFTER the COB is mounted on the heatsink + fan (program **`ZK-5KX` `LVP = 6.2 V`** for battery longevity or `6.0 V` max runtime — verified `37 min` / `45 °C` max no-fan on 2026-12-22!)*:
 1. Place the verified **`Ø 37.90 mm` condenser** (flatter face toward COB) right behind the **`SK23` iris** (wide open at `23.5 mm`, ~`1–2 mm` gap) and hold the **Reflecta 90 mm lens** ~`95–100 mm` in front of the `SK23` projecting onto a white wall `~1.0 m` away.
 2. Start at low current (`~0.15 A`) to align, then test at full **`0.35 A`** (`12.6 W`) while sliding the **COB** between **`~20 mm` and `~45 mm`** behind the condenser (`~27 mm` collimated vs. `~40–45 mm` Köhler):
    - Too close/far = dim edges, dark center, or yellow/blue color rings around the border.
