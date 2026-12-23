@@ -92,17 +92,19 @@
 
 ---
 
-## 6. Godox iT32 Flash (Module 3B) *[IN PROGRESS — Batch A Head Calipers Logged 2026-12-23, Parallel Milestone 2 Design!]*
+## 6. Godox iT32 Flash (Module 3B) *[IN PROGRESS — Batch A Photos & Sub-Pixel Metrology VERIFIED 2026-12-23!]*
 
-> **Status (2026-12-23):** Batch A caliper intake started in parallel while waiting on Milestone 1 optical sweep/hardware. Module 2 preserves the standardized `0°`-twist Cinema PL breech-lock rear flange (`Ø 54.4 × 4.0 mm` keyed spigot + `3 × 32°` ears) for direct drop-in compatibility.
+> **Status (2026-12-23):** Parallel Milestone 2 CAD intake underway using Sony a6600 + 105 mm caliper ortho photos. Module 2 preserves the standardized `0°`-twist Cinema PL breech-lock rear flange (`Ø 54.4 × 4.0 mm` keyed spigot + `3 × 32°` ears) for direct drop-in compatibility.
+> **Reference photos:** [`it32_90deg_side_101p8mm.jpg`](./photos/module3b/it32_90deg_side_101p8mm.jpg) (`30.710 px/mm` zero-parallax; `0.03%` ruler/jaw match!), [`it32_0deg_side_71p7mm.jpg`](./photos/module3b/it32_0deg_side_71p7mm.jpg) (`~26.15 px/mm`), [`it32_front_fresnel_56p5mm.jpg`](./photos/module3b/it32_front_fresnel_56p5mm.jpg) (`28.45 px/mm`), [`it32_rear_screen_58p8mm.jpg`](./photos/module3b/it32_rear_screen_58p8mm.jpg) (`25.735 px/mm`).
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Optical bench test result (bare vs. diffuser) | `TBD` | Test bare first at ~20–40 mm behind condenser with `SK23` wide open (`23.5 mm`); check vertical clipping (`23.9 mm` Fresnel height) & ring hotspots |
-| Optimal iT32 → condenser distance | `TBD` | Distance giving uniform aperture fill |
-| Head dimensions in chosen config (`W × H × D`) | **Front face `56.6 × 28.2 mm` (`R ≈ 5 mm` corners); sloped head depth `44.6 mm` (long side) → `30.0 mm` (hinge side)** *(axis confirmation + 2 ortho ruler photos pending; bare vs. diffuser config pending Batch B)* | Top black plastic contour varies ~1–2 mm (nearly flat; Fresnel glass itself is flat/straight) |
-| Fresnel bezel recess & lip | **Clear Fresnel opening `52.5 × 23.9 mm` (~`2.05 mm` L/R & ~`2.15 mm` T/B rim wall); slanted recess `1.9 mm` → `0.9 mm`** | Straight linear slant connecting `1.9 mm` recess on one side to `0.9 mm` on the other; adapter must grip outer housing only, never touching Fresnel glass |
-| Tilt-hinge & rear control/port clearances | **Clear head grip depth `44.6–30.0 mm` before main body protrusion** *(back-heavy body noted; orientation & rear cradle `TBD`)* | Confirm `0°` upright vs. `90°` straight-back mounting + add a rear body support cradle/strap if needed so zero cantilever torque loads the tilt hinge; rear stays open for controls, screen, USB-C/sync ports, X5 trigger *(2 ruler photos pending)* |
+| Locked mounting orientation | **`0°` head forward (`+X`), inverted so heavy battery body points UP (`+Z`)** *(LOCKED 2026-12-23!)* | Clears `Z = -42 mm` tripod base completely (`head bottom Z ≈ -14.5 mm`), keeps rear LCD/buttons facing `-X` at eye level, keeps X5 trigger unobstructed on top (`+Z > +57.2 mm`), and exposes the full `44.6 mm` unbroken `-Z` bottom head face + `~18.0 mm` forward overhang for rigid gripping + upper body cradle! |
+| Optical bench test result (bare vs. diffuser) | `TBD` *(Batch B pending)* | Test bare first at ~15–40 mm behind condenser with `SK23` wide open (`23.5 mm`); check vertical clipping (`23.9 mm` Fresnel height) & ring hotspots |
+| Optimal iT32 → condenser distance | `TBD` *(Batch B pending)* | Distance giving uniform aperture fill |
+| Head dimensions (`W × H × D`) | **`56.5–56.6 × 28.2 mm`** (`R ≈ 5 mm` corners); sloped depth **`44.6 mm` (flat `-Z` outer side) → `30.0 mm` (hinge side)**; total depth to back of `Ø 26.9 mm` hinge ≈ **`53–56 mm`** *(bare vs. diffuser config pending Batch B)* | Clear head overhang ahead of main body front face = **`~18.0 mm`**. Top black plastic contour varies ~1–2 mm (nearly flat; Fresnel glass stays flat/straight) |
+| Fresnel bezel recess & asymmetric rim walls | **Clear window `52.5 × 23.9 mm`**; L/R rims **`~1.95 mm`**; flat outer rim (now `-Z` bottom, bounce-card slot) **`2.58 mm`** (`1.9 mm` recess); hinge-side rim (now `+Z` top) **`1.62 mm`** (`0.9 mm` recess) | Straight linear slant connects `1.9 mm` (`-Z` bottom) to `0.9 mm` (`+Z` top). Optical center of Fresnel sits **`0.48 mm` closer to hinge side** (`Z_head_bot = -14.53 mm`, `Z_head_top = +13.57 mm`). Adapter grips outer housing only — never touches Fresnel glass |
+| Main body, hinge & rear control/port clearances | **`0°` total height `71.7 mm`** (excl. X5) / **`90°` straight `101.8 mm`**; body below head **`42.7–44.1 mm`**; thickness **`39.3–39.4 mm`** (`~40.9 mm` @ LED bulge); width **`56.6 mm`** (**`58.8 mm`** incl. `+2.2 mm` side thumb wheel); X5 locking wheel ≈ **`31.4 mm`** | Rear LCD + `SET`/`MENU`/Power buttons, side thumb wheel (`+2.2 mm` on one side), and **USB-C port (`side TBD — confirm in Batch B!`)** stay 100% open; upper body cradle carries the back-heavy body so zero cantilever torque loads the tilt hinge |
 | Empirical flash exposure test (`f/` @ ISO, distance) | `TBD` | Verify target `f/11–f/16` at ISO 100–400 at 35 cm – 2.0 m |
 
 ---
