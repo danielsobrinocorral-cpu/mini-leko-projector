@@ -1,29 +1,21 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 13b — REAL Uncut Pentium III Heatsink + 4 Brass Pins + Zero-M3 + No Fan Shroud!)
+CONCEPT MOCKUP PARAMETERS (Rev 14 — REAL SK23 1.8/5.2mm + REAL LM2577 + REAL Perfboard + No-Trim Faston 6.0x0.4x4.4!)
 Milestone 1 Mini Leko Projector
 
 TOLERANCE POLICY (LOCKED PER USER):
   - All mating clearances stay at EXACT NOMINAL (0.00 mm) until Phase 4 test-slice stage!
   - ALL 9 active tol_* knobs below are wired directly into scripts/build_concept_mockup.py.
 
-REV 13b ARCHITECTURE & AUDIT FIXES (2026-12-21):
-  - Real Uncut Pentium III Slot 1 Heatsink (60.9 center / 103.4 fins / 134.3 tabs x 47.3 x 29.5 mm,
-    vertical +/-Z center fins, angled +/-Y wings, 50x50x10 mm fan recessed 0.9 mm flush).
-  - 4 Factory Brass Retention Pins (Ø 2.40 x 15.3 mm @ 48.00 x 33.90 mm C2C) plugging into 4 precision
-    sockets in Mod3A_Part1 shifted (+0.25 mm Y, +1.68 mm Z) so glued COB LES (Ø 9.3 mm) sits DEAD-CENTER
-    on (0, 0). COB X = -51.0 mm leaves a solid 1.40 mm PETG front wall ahead of the PL ring (-36.0 mm)!
-  - Rear Fan Safety Shroud SKIPPED per user (2026-12-21).
-  - Zero-M3 fasteners: 11x M2 x 8 mm (M2x4x3.2 inserts: condenser 3, tray 4, lid 4) + 2x M4 (focus 6x6, PL 4x6).
-  - Switchless (ZK-5KX LVP = 6.6 V, power-on default OFF); LM2577 calibrated to 15.3 V feeding Source-Follower
-    on hand-soldered cut 18x12 bakelite perfboard (custom EasyEDA PCB cancelled!).
-  - Cinema PL Breech-Lock Ring (Part 2E, X=-36.0..-25.0, Ø 77.0 mm): 0.0 mm³ unlock @ +40°/+45° while staying
-    100% captive (20-25°x3), service disassembly @ +72°, compact Ø 12x7 mm M4 lock clamping Mod 2 thrust lug @ Y=-35.2 mm!
-  - Condenser Retainer: Ø 54.4 mm spigot & Ø 53.6 mm retainer (+1.70 mm M2 SHCS head clearance) + tangential
-    dome bevels (39.7° front, 26.7° rear @ r = 18.0 mm).
-  - Cartridge A (SK23): 10.4 mm thick (1.70 mm walls), 0.40 mm rotating-ring relief, flush -X flat bed face,
-    104° arc slot, Ø 4.8 mm slip-on extension sleeve, 8.9 MPa compliant detent arms.
-  - Mod1A <-> Mod1B: continuous r = 27.0 mm sliding OD (16/16 mm grip everywhere), 26.5 mm full-OUT overlap,
-    external-only flex groove (1.5 mm inner light barrier), 4 macro baffles & 2.40 mm rear lens stop.
+REV 14 UPDATES (2026-12-23):
+  - REAL SK23 Asymmetric Blade/Lever Plane: shallow 1.80 mm face rearward toward condenser (X_blade = -1.70 mm),
+    deep 5.20 mm lever side forward (X_lever = +1.50 mm); Cartridge A/B & Mod2 bay extended +0.80 mm forward
+    (X = -5.2 .. +6.0 mm, 11.2 mm thick) so the 5.6 mm x 104° arc slot keeps 1.70 mm solid front & rear walls!
+  - REAL LM2577 Boost PCB: 43.0 (X) x 13.0 (Y) x 21.0 (Z) mm vertical on edge (+5.0 X / +10.5 Z headroom!).
+  - REAL Hand-Soldered Bakelite Perfboard: 30.0 (X) x 20.0 (Y) x 27.0 (Z) mm vertical side-by-side next to LM2577
+    (33.0 mm total Y inside 39.9 mm bay, +4.5 mm ceiling headroom under Z = 75.0 mm lid!).
+  - REAL No-Trim Melt-In Faston 2.8 mm Brass Blades: 6.0 (Z) x 0.40 (Y) x 4.40 (X) mm — battery floor raised 0.50 mm
+    to Z = 43.50 mm (1.40 mm solid floor below 2.60 mm embedded blade!) + 1.00 mm belly-wall L-slot relief!
+  - Bench-validated LVP = 6.2 V (37 min no-fan endurance peaked at 45 °C heatsink / 61 °C ZK-5KX).
 """
 
 from dataclasses import dataclass
@@ -54,17 +46,20 @@ class ConceptParams:
     # ------------------------------------------------------------------
     # Module 2: Flush Circular Drop-In Iris/Gobo Hub, REAL SK23 & REAL Condenser
     # ------------------------------------------------------------------
-    # [VERIFIED REAL] SK23 All-Metal Iris (caliper + 2-photo Open/Closed metrology 2026-12-16!)
+    # [VERIFIED REAL] SK23 All-Metal Iris (caliper + 2-photo Open/Closed + 1.80/5.20 mm blade plane 2026-12-22!)
     sk23_od_mm: float = 37.05
-    sk23_thickness_mm: float = 7.0        # X = -3.5 .. +3.5 mm (blade plane at X = 0.0)
+    sk23_thickness_mm: float = 7.0        # X = -3.50 .. +3.50 mm (shallow 1.80 mm face rearward toward condenser!)
+    sk23_blade_from_shallow_mm: float = 1.80  # Blades at X = -1.70 mm (deep 5.20 mm lever side forward!)
+    sk23_lever_x_mm: float = 1.50         # Lever pin on deep forward side (2.0 mm inside +3.50 face, 3.2 mm ahead of blades)
     sk23_max_aperture_mm: float = 23.51
     sk23_demo_aperture_mm: float = 15.0
     sk23_lever_dia_mm: float = 2.28       # Removable threaded steel pin!
     sk23_lever_overhang_mm: float = 7.84  # Pin tip at R = 26.37 mm -> slip-on Ø 4.8 mm printed extension sleeve!
     sk23_slot_half_deg: float = 52.0      # 104° curved arc slot (clears 85.3° / ±42.65° sweep + Ø4.8 stem + margin!)
 
-    # Flush curved circular drop-in labyrinth cartridge bay (centered at X = 0.0, +Y entry)
-    cart_x_half_mm: float = 5.2           # 10.4 mm total cartridge thickness (X = -5.2 .. +5.2 mm)
+    # Flush curved circular drop-in labyrinth cartridge bay (X = -5.20 .. +6.00 = 11.2 mm thick, +Y entry)
+    cart_x_rear_mm: float = -5.2          # Flush -X print-bed face (1.70 mm solid rear wall behind SK23 -3.50!)
+    cart_x_front_mm: float = 6.0          # 1.70 mm solid front wall ahead of +4.30 lever slot (+4.0 mm Mod2 front wall!)
     cart_z_half_mm: float = 28.0          # Accommodates full 104° lever sweep arc flush on R = 34.0 mm barrel!
     cart_y_far_mm: float = -22.5
     cart_labyrinth_step_mm: float = 1.6   # Outer labyrinth Z = +/-29.6 mm (clears tripod pad cleanly!)
@@ -186,7 +181,8 @@ class ConceptParams:
     # [VERIFIED REAL] Neewer/Sony NP-FZ100 — VERTICAL TOP-DROP-IN w/ Reverse-Polarity-Proof Bevels!
     batt_thick_x_mm: float = 22.70        # Along X: flat belly at -X, symmetric 45° bevels at +X
     batt_width_y_mm: float = 38.50        # Along Y (verified 38.50 +/- 0.10 mm)
-    batt_height_z_mm: float = 51.60       # Caliper-verified L = 51.60 mm (Z = 43.0 .. 94.6 -> 15.6 mm proud!)
+    batt_height_z_mm: float = 51.60       # Caliper-verified L = 51.60 mm (Z = 43.5 .. 95.1 -> 16.1 mm proud!)
+    batt_z_bot_mm: float = 43.50          # Leaves 1.40 mm solid floor below 2.60 mm embedded Faston base (Z = 40.90..43.50)!
     batt_bevel_mm: float = 6.10           # Symmetric 6.1 x 6.1 mm (45°) upper back bevels!
     batt_belly_step_x_mm: float = 5.10    # Lower belly step height from flat belly face
     batt_belly_width_y_mm: float = 30.10  # Narrow lower belly width (4.2 mm step each side)
@@ -194,19 +190,21 @@ class ConceptParams:
     batt_pin_x_from_belly_mm: float = 1.40  # Gold fork center above flat belly face
     batt_slot_width_y_mm: float = 1.05    # Individual terminal slot width
     batt_slot_depth_z_mm: float = 4.90    # Total slot depth into battery bottom
-    batt_blade_thick_y_mm: float = 0.35   # Thin 0.2-0.5 mm contact strip (commercial charger = 0.2 mm)
-    batt_blade_width_x_mm: float = 2.20   # Fits inside 3.5 mm terminal recess height
-    batt_blade_protrusion_z_mm: float = 3.40  # Protrudes cleanly past 2.3 mm gold fork center!
+    # [VERIFIED REAL] No-Trim Melt-In Faston 2.8 mm Brass Tabs (6.0 Z x 0.40 Y x 4.40 X mm, 2026-12-23!)
+    batt_blade_thick_y_mm: float = 0.40   # Real Faston brass thickness (0.65 mm clear inside 1.05 mm slot!)
+    batt_blade_width_x_mm: float = 4.40   # X = -1.00 .. +3.40 mm vs belly face (exploits open L-slot; 0.10 mm under roof!)
+    batt_blade_belly_overhang_x_mm: float = 1.00  # Relief tucked behind -X belly face
+    batt_blade_protrusion_z_mm: float = 3.40      # Protrudes cleanly into 4.9 mm slot (+1.5 mm top headroom!)
+    batt_blade_embed_z_mm: float = 2.60           # 6.0 - 3.4 = 2.60 mm melted solidly down into PETG floor!
 
-    # Side-by-side VERTICAL card-guide PCBs (PLACEHOLDERS until final calipers!)
-    lm2577_len_x_mm: float = 46.0
+    # [VERIFIED REAL] Side-by-Side VERTICAL Card-Guide Boards (2026-12-23 calipers!)
+    lm2577_len_x_mm: float = 43.0
     lm2577_thick_y_mm: float = 13.0
-    lm2577_height_z_mm: float = 26.0
+    lm2577_height_z_mm: float = 21.0
 
-    # [PLACEHOLDER] Hand-soldered cut ~18x12 bakelite perfboard (EasyEDA custom PCB cancelled per user 2026-12-21!)
-    ntc_pcb_len_x_mm: float = 48.0
-    ntc_pcb_thick_y_mm: float = 15.0
-    ntc_pcb_height_z_mm: float = 30.0
+    ntc_pcb_len_x_mm: float = 30.0
+    ntc_pcb_thick_y_mm: float = 20.0
+    ntc_pcb_height_z_mm: float = 27.0
 
     # [VERIFIED REAL] Fasteners (11x M2 + 2x M4 = ZERO M3s used! Fan shroud skipped -> 4 M2s removed!)
     # M2x4x3.2 (30 pcs in kit): Condenser (3), Tray-to-cage (4), Canopy lid (4) = 11 pcs!

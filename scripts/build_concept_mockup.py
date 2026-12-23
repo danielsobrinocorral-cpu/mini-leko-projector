@@ -269,56 +269,61 @@ def build_module_1b_sliding_tube():
 
 def _build_flush_circular_cartridge(with_lever_slot=False):
     """
-    Rev 13b Pro-telephoto FLUSH circular drop-in cartridge:
-      - 10.4 mm thick (1.70 mm front/rear walls > 1.2 mm min), FLUSH -X print-bed face for flat Bambu A1 printing!
-      - True 104° (+/-52°) radial arc slot clearing Ø 4.8 mm SK23 extension stem across full 85.3° (+/-42.65°) sweep!
+    Rev 14 Pro-telephoto FLUSH circular drop-in cartridge:
+      - 11.2 mm thick (X = -5.20 .. +6.00 mm), 1.70 mm solid front & rear walls (> 1.2 mm min),
+        FLUSH -X print-bed face for flat Bambu A1 printing!
+      - True 104° (+/-52°) radial arc slot shifted to REAL SK23 deep lever plane (X = +1.50 mm, -1.30..+4.30 mm)
+        clearing Ø 4.8 mm SK23 extension stem across full 85.3° (+/-42.65°) sweep!
       - Low-stress compliant PETG detent arms (L=16.0 mm, h=1.60 mm, 0.45 mm bump -> 8.9 MPa / 5.6x FoS!) with
         ergonomic pinch pads at Y = +14..+23 mm, Z = +/-29.6..33.2 mm (100% clear of SK23 lever across full sweep!).
     """
     r_hub = P.mod2_od_mm / 2.0       # 34.0
-    xh = P.cart_x_half_mm            # 5.2 (X = -5.2 .. +5.2)
+    x_rear = P.cart_x_rear_mm        # -5.2
+    x_front = P.cart_x_front_mm      # +6.0
+    x_len = x_front - x_rear         # 11.2
+    x_mid = (x_rear + x_front) / 2.0 # +0.4
     zh = P.cart_z_half_mm            # 28.0
     yf = P.cart_y_far_mm             # -22.5
     step = P.cart_labyrinth_step_mm  # 1.6
     z_lab = zh + step                # 29.6
 
     with BuildPart() as bp:
-        # Main body (X = -5.2..+5.2)
-        with Locations(Pos(0.0, (yf + 36.0) / 2.0, 0.0)):
-            Box(2 * xh, 36.0 - yf, 2 * zh)
+        # Main body (X = -5.2..+6.0)
+        with Locations(Pos(x_mid, (yf + 36.0) / 2.0, 0.0)):
+            Box(x_len, 36.0 - yf, 2 * zh)
         # Stepped labyrinth crest (X = -2.2..+2.2, Z = +/-29.6)
         with Locations(Pos(0.0, (yf - step + 36.0) / 2.0, 0.0)):
             Box(4.4, 36.0 - (yf - step), 2 * z_lab)
         # Flush outer curved barrel trim — 100% FLUSH on -X print-bed face (X = -5.2..+6.8 -> zero bottom overhang!)
         with Locations(Pos(0.8, 32.75, 0.0)):
-            Box(2 * xh + 1.6, 6.5, 50.8)
+            Box(12.0, 6.5, 50.8)
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=r_hub, height=16.0, mode=Mode.INTERSECT)
+            Cylinder(radius=r_hub, height=18.0, mode=Mode.INTERSECT)
 
         # LOW-STRESS COMPLIANT PETG DETENT ARMS (Root Y = -8.0, Bump Y = +8.0 [L=16 mm], Pinch Pad Y = +14..+23 mm!)
         for sign_z in (1.0, -1.0):
-            # Clean rectangular leaf-spring arm (h = 1.60 mm, Z = 28.0..29.6, Y = -8.0..+23.0, X = -5.2..+5.2)
-            with Locations(Pos(0.0, 7.5, sign_z * 28.8)):
-                Box(2 * xh, 31.0, 1.60)
+            # Clean rectangular leaf-spring arm (h = 1.60 mm, Z = 28.0..29.6, Y = -8.0..+23.0, X = -5.2..+6.0)
+            with Locations(Pos(x_mid, 7.5, sign_z * 28.8)):
+                Box(x_len, 31.0, 1.60)
             # Crisp +0.45 mm tactile click-detent bump at Y = +8.0 (insertion stress = 8.9 MPa -> 5.6x FoS!)
             with Locations(Pos(0.0, 8.0, sign_z * (z_lab - 0.45)) * Rot(0, 90, 0)):
                 Cylinder(radius=0.90, height=4.4)
             # Ergonomic ridged finger pinch pad strictly within Y = +14.0..+23.0 mm (100% clear of +/-42.65° SK23 lever!)
-            with Locations(Pos(0.0, 18.5, sign_z * 31.1)):
-                Box(2 * xh, 9.0, 3.0)
+            with Locations(Pos(x_mid, 18.5, sign_z * 31.1)):
+                Box(x_len, 9.0, 3.0)
             for gy in (15.5, 18.5, 21.5):
-                with Locations(Pos(0.0, gy, sign_z * 32.9)):
-                    Box(2 * xh - 1.2, 1.3, 0.8)
+                with Locations(Pos(x_mid, gy, sign_z * 32.9)):
+                    Box(x_len - 1.2, 1.3, 0.8)
             # Open-ended cantilever flex-relief slot (Y = -8.0..+24.0, Z = 26.8..28.0 -> 1.2 mm flex space!)
-            with Locations(Pos(0.0, 8.0, sign_z * 27.4)):
-                Box(2 * xh + 1.0, 32.0, 1.2, mode=Mode.SUBTRACT)
+            with Locations(Pos(x_mid, 8.0, sign_z * 27.4)):
+                Box(x_len + 1.0, 32.0, 1.2, mode=Mode.SUBTRACT)
 
         if with_lever_slot:
-            # True 104.0° (-52° .. +52° around +Y) radial arc slot clearing Ø 4.8 mm stem across full 85.3° SK23 sweep!
+            # True 104.0° (-52° .. +52° around +Y) radial arc slot shifted to REAL SK23 deep lever plane (X = +1.50 mm)!
             half_a = math.radians(P.sk23_slot_half_deg)
             r_in, r_out = 18.0, 36.0
             with BuildPart(mode=Mode.PRIVATE) as slot_bp:
-                with BuildSketch(Plane.YZ):
+                with BuildSketch(Plane.YZ.offset(P.sk23_lever_x_mm)):
                     with BuildLine():
                         p1 = (r_in * math.cos(-half_a), r_in * math.sin(-half_a))
                         p2 = (r_out * math.cos(-half_a), r_out * math.sin(-half_a))
@@ -329,7 +334,7 @@ def _build_flush_circular_cartridge(with_lever_slot=False):
                         Line(p3, p4)
                         CenterArc((0.0, 0.0), r_in, P.sk23_slot_half_deg, -2.0 * P.sk23_slot_half_deg)
                     make_face()
-                extrude(amount=2.8, both=True)  # 5.6 mm axial slot clearing Ø 4.8 mm thick-walled sleeve!
+                extrude(amount=2.8, both=True)  # 5.6 mm axial slot (X = -1.30..+4.30 -> 1.70 mm front wall!)
             bp.part = bp.part - slot_bp.part
     return bp
 
@@ -353,7 +358,10 @@ def build_module_2_aperture_hub_and_cartridges():
     r_ret_bolt = P.condenser_retainer_bolt_r_mm       # 23.20
     r_journal = 32.50
     r_thrust = 35.20
-    xh = P.cart_x_half_mm                            # 5.2
+    cart_x_r = P.cart_x_rear_mm                      # -5.2
+    cart_x_f = P.cart_x_front_mm                     # +6.0
+    cart_x_len = cart_x_f - cart_x_r                 # 11.2
+    cart_x_mid = (cart_x_r + cart_x_f) / 2.0         # +0.4
     zh = P.cart_z_half_mm                            # 28.0
     yf = P.cart_y_far_mm                             # -22.5
     step = P.cart_labyrinth_step_mm                  # 1.6
@@ -379,7 +387,7 @@ def build_module_2_aperture_hub_and_cartridges():
         (P.condenser_x_rear_rim_mm, r_cond_bore),
         (x_front_lip_out, r_cond_bore),
         (x_front_lip_in, r_clear),
-        (-xh, r_clear),
+        (cart_x_r, r_clear),
         # Front bore + Baffle #0 (45° knife-edge at X = 12.0..14.8, r = 14.8 -> +2.28 mm clear of ray cone!)
         (11.5, 17.4),
         (13.0, 14.8),
@@ -452,23 +460,23 @@ def build_module_2_aperture_hub_and_cartridges():
         with Locations(Pos(-28.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_spigot_in, height=P.flange_spigot_depth_mm + 0.1, mode=Mode.SUBTRACT)
 
-        # Flush curved drop-in labyrinth slot (+Y entry, 10.4 mm thick + slot_clr/side) + detent dimples + pinch pockets!
-        with Locations(Pos(0.0, (yf - slot_clr + 36.0) / 2.0, 0.0)):
-            Box(2 * (xh + slot_clr), 36.0 - (yf - slot_clr), 2 * (zh + slot_clr), mode=Mode.SUBTRACT)
+        # Flush curved drop-in labyrinth slot (+Y entry, 11.2 mm thick + slot_clr/side) + detent dimples + pinch pockets!
+        with Locations(Pos(cart_x_mid, (yf - slot_clr + 36.0) / 2.0, 0.0)):
+            Box(cart_x_len + 2 * slot_clr, 36.0 - (yf - slot_clr), 2 * (zh + slot_clr), mode=Mode.SUBTRACT)
         with Locations(Pos(0.0, (yf - step - slot_clr + 36.0) / 2.0, 0.0)):
             Box(4.4 + 2 * slot_clr, 36.0 - (yf - step - slot_clr), 2 * (zh + step + slot_clr), mode=Mode.SUBTRACT)
         # Match flush -X outer curved barrel trim (X = -5.2..+6.8)
         with Locations(Pos(0.8, 32.75, 0.0)):
-            Box(2 * (xh + slot_clr) + 1.6, 6.5, 50.8 + 2 * slot_clr, mode=Mode.SUBTRACT)
+            Box(12.0 + 2 * slot_clr, 6.5, 50.8 + 2 * slot_clr, mode=Mode.SUBTRACT)
         for sign_z in (1.0, -1.0):
             # Receiving dimple for +0.45 mm detent bump at Y = +8.0
             with Locations(Pos(0.0, 8.0, sign_z * (zh + step - 0.45)) * Rot(0, 90, 0)):
                 Cylinder(radius=0.90, height=4.4 + 2 * slot_clr, mode=Mode.SUBTRACT)
             # Clear rectangular leaf-spring arm & pinch-release finger pockets (Y = -8.0..+24.5, Z = +/-28.0..35.0)
-            with Locations(Pos(0.0, 7.5, sign_z * 28.8)):
-                Box(2 * (xh + slot_clr), 31.0, 1.60 + 2 * slot_clr, mode=Mode.SUBTRACT)
-            with Locations(Pos(0.0, 18.5, sign_z * 31.8)):
-                Box(2 * (xh + slot_clr), 11.5, 6.2 + 2 * slot_clr, mode=Mode.SUBTRACT)
+            with Locations(Pos(cart_x_mid, 7.5, sign_z * 28.8)):
+                Box(cart_x_len + 2 * slot_clr, 31.0, 1.60 + 2 * slot_clr, mode=Mode.SUBTRACT)
+            with Locations(Pos(cart_x_mid, 18.5, sign_z * 31.8)):
+                Box(cart_x_len + 2 * slot_clr, 11.5, 6.2 + 2 * slot_clr, mode=Mode.SUBTRACT)
 
         with Locations(Pos(P.tripod_pad_x_center_mm, 0.0, P.tripod_pad_z_bottom_mm + P.tripod_bushing_len_mm / 2.0)):
             Cylinder(radius=P.tripod_bushing_od_mm / 2.0, height=P.tripod_bushing_len_mm + 0.1, mode=Mode.SUBTRACT)
@@ -512,38 +520,38 @@ def build_module_2_aperture_hub_and_cartridges():
     pl_ring.label = "Mod2_Part2E_CinemaPL_BreechLock_Ring_0degTwist_PETG"
     pl_ring.color = Color(0.28, 0.33, 0.40)
 
-    # C4/C7: 1-PIECE PRINT-PAUSE FLUSH CIRCULAR SK23 CARTRIDGE (10.4 mm thick, 1.7 mm walls, rotating-ring relief, 104° slot!)
+    # C4/C7: 1-PIECE PRINT-PAUSE FLUSH CIRCULAR SK23 CARTRIDGE (11.2 mm thick, 1.7 mm walls, asym 1.8/5.2mm SK23!)
     cart_sk23_bp = _build_flush_circular_cartridge(with_lever_slot=True)
     with cart_sk23_bp:
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
-            # Stationary outer rim pocket (Ø 37.05 x 7.0 mm)
+            # Stationary outer rim pocket (Ø 37.05 x 7.0 mm, shallow 1.80 mm side rearward toward condenser!)
             Cylinder(radius=P.sk23_od_mm / 2.0, height=P.sk23_thickness_mm, mode=Mode.SUBTRACT)
             # 0.40 mm axial clearance relief over SK23 rotating actuation ring & C-clip (R <= 17.2 mm, X = -3.9..+3.9)
             Cylinder(radius=17.20, height=P.sk23_thickness_mm + 0.80, mode=Mode.SUBTRACT)
             # Optical clear through-bore
-            Cylinder(radius=14.0, height=2 * xh + 2.0, mode=Mode.SUBTRACT)
+            Cylinder(radius=14.0, height=cart_x_len + 2.0, mode=Mode.SUBTRACT)
     cart_sk23 = cart_sk23_bp.part
-    cart_sk23.label = "Mod2_CartridgeA_PrintPause_RealSK23_104degSlot_PETG"
+    cart_sk23.label = "Mod2_CartridgeA_PrintPause_RealSK23_Asym1_8_5_2_104deg_PETG"
     cart_sk23.color = Color(0.28, 0.32, 0.38)
 
-    # C4: Thick-Walled 3D-Printed Slip-On Thumb Extension Sleeve (Ø 4.8 mm stem = 1.26 mm wall > 1.2 mm min; clears +/-42.65°!)
+    # C4: Thick-Walled 3D-Printed Slip-On Thumb Extension Sleeve (shifted to REAL deep lever plane X = +1.50 mm!)
     ang_deg = 12.0
     ang_rad = math.radians(ang_deg)
     with BuildPart() as ext_bp:
         # Stem (Ø 4.8 mm, R = 19.2 .. 34.5 mm inside 5.6 mm x 104° slot -> 1.26 mm wall!)
         stem_len = 15.3
         stem_r_mid = 19.2 + stem_len / 2.0
-        with Locations(Pos(0.0, stem_r_mid * math.cos(ang_rad), stem_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
+        with Locations(Pos(P.sk23_lever_x_mm, stem_r_mid * math.cos(ang_rad), stem_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
             Cylinder(radius=2.40, height=stem_len)
         # Sleek outer thumb knob (Ø 6.4 mm, R = 34.5 .. 42.5 mm cleanly outside Ø 68 barrel, zero pinch-arm hit @ +/-42.65°!)
         knob_len = 8.0
         knob_r_mid = 34.5 + knob_len / 2.0
-        with Locations(Pos(0.0, knob_r_mid * math.cos(ang_rad), knob_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
+        with Locations(Pos(P.sk23_lever_x_mm, knob_r_mid * math.cos(ang_rad), knob_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
             Cylinder(radius=3.20, height=knob_len)
         # Internal blind socket matching real Ø 2.28 mm factory steel pin (R = 18.5..26.4 mm)!
         bore_len = 8.0
         bore_r_mid = 18.5 + bore_len / 2.0
-        with Locations(Pos(0.0, bore_r_mid * math.cos(ang_rad), bore_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
+        with Locations(Pos(P.sk23_lever_x_mm, bore_r_mid * math.cos(ang_rad), bore_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
             Cylinder(radius=P.sk23_lever_dia_mm / 2.0, height=bore_len, mode=Mode.SUBTRACT)
     sk23_ext = ext_bp.part
     sk23_ext.label = "Mod2_SK23_Lever_Extension_Sleeve_PETG"
@@ -552,8 +560,8 @@ def build_module_2_aperture_hub_and_cartridges():
     # Companion Cartridge B: Flush Curved 3D-Printed Window-Mullion Gobo
     cart_gobo_bp = _build_flush_circular_cartridge(with_lever_slot=False)
     with cart_gobo_bp:
-        with Locations(Pos(3.1, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=13.5, height=4.6, mode=Mode.SUBTRACT)
+        with Locations(Pos(3.5, 0.0, 0.0) * Rot(0, 90, 0)):
+            Cylinder(radius=13.5, height=5.4, mode=Mode.SUBTRACT)
         with Locations(Pos(-3.1, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=13.5, height=4.6, mode=Mode.SUBTRACT)
         for sy in (-4.8, 4.8):
@@ -805,7 +813,8 @@ def build_module_3a_buildable_subassembly():
     # Battery vertical top-drop-in chute center (Y = -40.30 .. -1.80 -> 3.20 mm outer -Y wall & 2.20 mm divider to PCB bay!)
     batt_x_mid = 0.0
     batt_y_mid = -21.05
-    chute_tray_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 43.0, 33.0, full_step=False, clearance_total=P.tol_npfz100_chute_total_mm)
+    batt_z_bot = P.batt_z_bot_mm  # 43.50 mm (1.40 mm solid floor below 2.60 mm embedded Faston base!)
+    chute_tray_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, batt_z_bot, 32.5, full_step=False, clearance_total=P.tol_npfz100_chute_total_mm)
     chute_lid_cut = _make_npfz100_prism(batt_x_mid, batt_y_mid, 72.0, 16.0, full_step=False, clearance_total=P.tol_npfz100_chute_total_mm)
 
     # --- PART 3A-3A: OPEN-TOP DORSAL CHASSIS TRAY ---
@@ -848,27 +857,37 @@ def build_module_3a_buildable_subassembly():
             Box(19.5, 31.0, 31.0, mode=Mode.SUBTRACT)
         with Locations(Pos(21.0, batt_y_mid, 60.0)):
             Box(14.0, 31.0, 31.0, mode=Mode.SUBTRACT)
-        # Exact-width HEAT-SET / MELT-IN bottom contact blade retention slits at REAL +/-2.50 mm (5.0 mm C-to-C)
-        pin_x = batt_x_mid - P.batt_thick_x_mm / 2.0 + P.batt_pin_x_from_belly_mm  # -9.95 mm
+        # Exact-width NO-TRIM HEAT-SET / MELT-IN Faston 6.0x0.40x4.40 mm slots at REAL +/-2.50 mm (5.0 mm C-to-C)
+        # X = -12.35 .. -7.95 mm (belly face at -11.35 mm -> 1.00 mm belly L-slot relief + 3.40 mm inside 3.5 mm roof!)
+        x_belly = batt_x_mid - P.batt_thick_x_mm / 2.0  # -11.35 mm
+        blade_x_mid = x_belly - P.batt_blade_belly_overhang_x_mm + P.batt_blade_width_x_mm / 2.0  # -10.15 mm
+        embed_z = P.batt_blade_embed_z_mm  # 2.60 mm (Z = 40.90..43.50 -> 1.40 mm solid floor above Z=39.50!)
         for sign_p in (-1.0, 1.0):
             py = batt_y_mid + sign_p * (P.batt_pin_spacing_y_mm / 2.0)  # -23.55 (+) and -18.55 (-)
-            with Locations(Pos(pin_x - 2.05, py, 41.85)):
-                Box(6.35, P.batt_blade_thick_y_mm + P.tol_npfz100_meltin_slot_mm, 2.30, mode=Mode.SUBTRACT)
+            # Embedded floor melt-in slot (X = -12.35 .. -7.95, Z = 40.90 .. 43.50)
+            with Locations(Pos(blade_x_mid, py, batt_z_bot - embed_z / 2.0)):
+                Box(P.batt_blade_width_x_mm, P.batt_blade_thick_y_mm + P.tol_npfz100_meltin_slot_mm, embed_z + 0.05, mode=Mode.SUBTRACT)
+            # Belly-wall 1.00 mm vertical relief slot (X = -12.35 .. -11.35, Z = 43.50 .. 46.90) for untrimmed 4.4 mm width!
+            with Locations(Pos(x_belly - P.batt_blade_belly_overhang_x_mm / 2.0, py, batt_z_bot + P.batt_blade_protrusion_z_mm / 2.0)):
+                Box(P.batt_blade_belly_overhang_x_mm + 0.05, P.batt_blade_thick_y_mm + P.tol_npfz100_meltin_slot_mm, P.batt_blade_protrusion_z_mm + 0.1, mode=Mode.SUBTRACT)
+            # Rear wire-exit channel into the -24.0 mm solder pocket (heat-shrinked crimp barrels sit in rear pocket!)
+            with Locations(Pos(-13.30, py, 42.80)):
+                Box(2.2, 1.4, 3.8, mode=Mode.SUBTRACT)
 
         # C3: Forward-Right Electronics Bay shifted to Y = +0.40..+40.30 -> solid 2.20 mm divider wall to NP-FZ100 chute!
         # (Switchless design: solid unbroken +Y outer wall; toggle COB via ZK-5KX SW button, pull NP-FZ100 out for 0 mA off!)
         with Locations(Pos(-3.0, 20.35, 59.0)):
             Box(62.0, 39.9, 31.0, mode=Mode.SUBTRACT)
 
-        # Molded vertical slide-in PCB card-guide rails on bay floor (placeholder for hand-soldered 18x12 bakelite perfboard!)
-        for gy, gx_mid, glen in [
-            (1.9, -10.0, P.lm2577_len_x_mm),
-            (17.1, -10.0, P.lm2577_len_x_mm),
-            (20.4, -10.0, P.ntc_pcb_len_x_mm),
-            (37.6, -10.0, P.ntc_pcb_len_x_mm),
+        # REAL vertical slide-in PCB card-guide rails on bay floor:
+        # LM2577 (43x13x21 mm @ Y = 2.2..15.2) | shared 2.0 mm rib | Perfboard (30x20x27 mm @ Y = 17.2..37.2)!
+        for gy, gw, gx_mid, glen in [
+            (1.3, 1.8, -10.0, P.lm2577_len_x_mm),
+            (16.2, 2.0, -10.0, max(P.lm2577_len_x_mm, P.ntc_pcb_len_x_mm)),
+            (38.2, 2.0, -10.0, P.ntc_pcb_len_x_mm),
         ]:
             with Locations(Pos(gx_mid, gy, 46.0)):
-                Box(glen, 2.0, 5.0)
+                Box(glen, gw, 5.0)
 
         # C3: 4 SOLID INWARD TOP-LID CORNER BOSSES (12/12 perimeter in PETG, >=1.45-1.95 mm wall, 45° support-free chamfers!)
         # Rear bosses: X = -89.0..-80.0, Y = +/-36.0..+/-43.5, Z = 75.0..83.5 (+5.4 mm above ZK-5KX snap clips!)
@@ -983,11 +1002,13 @@ def build_hardware_proxies():
     lens_glass.color = Color(0.35, 0.78, 0.92)
     proxies.append(lens_glass)
 
-    # 2. [VERIFIED REAL] SK23 All-Metal Mechanical Iris (Ø 37.05 x 7.0 mm + removable Ø 2.28 x 7.84 mm steel pin!)
+    # 2. [VERIFIED REAL] SK23 All-Metal Mechanical Iris (Ø 37.05 x 7.0 mm, blades @ 1.80mm shallow side, lever @ +1.50mm!)
+    blade_x = -P.sk23_thickness_mm / 2.0 + P.sk23_blade_from_shallow_mm  # -1.70 mm (shallow 1.80 mm side toward condenser!)
     with BuildPart() as sk23_bp:
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=P.sk23_od_mm / 2.0, height=P.sk23_thickness_mm)
             Cylinder(radius=P.sk23_max_aperture_mm / 2.0, height=P.sk23_thickness_mm + 0.5, mode=Mode.SUBTRACT)
+        with Locations(Pos(blade_x, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=P.sk23_max_aperture_mm / 2.0 + 0.5, height=1.2)
             Cylinder(radius=P.sk23_demo_aperture_mm / 2.0, height=2.0, mode=Mode.SUBTRACT)
         ang_deg = 12.0
@@ -996,10 +1017,10 @@ def build_hardware_proxies():
         r_mid = P.sk23_od_mm / 2.0 + lever_len / 2.0 - 0.3
         ly = r_mid * math.cos(ang_rad)
         lz = r_mid * math.sin(ang_rad)
-        with Locations(Pos(0.0, ly, lz) * Rot(-(90.0 - ang_deg), 0, 0)):
+        with Locations(Pos(P.sk23_lever_x_mm, ly, lz) * Rot(-(90.0 - ang_deg), 0, 0)):
             Cylinder(radius=P.sk23_lever_dia_mm / 2.0, height=lever_len + 0.6)
     sk23 = sk23_bp.part
-    sk23.label = "HW_REAL_SK23_Metal_Iris_37_05x7mm_Pin7_84mm"
+    sk23.label = "HW_REAL_SK23_Metal_Iris_37_05x7mm_Asym1_8_5_2"
     sk23.color = Color(0.55, 0.60, 0.68)
     proxies.append(sk23)
 
@@ -1192,13 +1213,14 @@ def build_hardware_proxies():
     wy_half = P.canopy_width_y_mm / 2.0  # 43.5
     batt_x_mid = 0.0
     batt_y_mid = -21.05
-    batt_z_bot = 43.00
+    batt_z_bot = P.batt_z_bot_mm  # 43.50 mm
     batt_prism = _make_npfz100_prism(batt_x_mid, batt_y_mid, batt_z_bot, P.batt_height_z_mm, full_step=True)
-    pin_x = batt_x_mid - P.batt_thick_x_mm / 2.0 + P.batt_pin_x_from_belly_mm  # -9.95 mm
+    x_belly = batt_x_mid - P.batt_thick_x_mm / 2.0  # -11.35 mm
+    blade_x_mid = x_belly - P.batt_blade_belly_overhang_x_mm + P.batt_blade_width_x_mm / 2.0  # -10.15 mm
     with BuildPart() as batt_bp:
         batt_bp.part = batt_prism
         for dy in (-2.50, 0.0, +2.50):
-            with Locations(Pos(batt_x_mid - P.batt_thick_x_mm / 2.0 + 1.75, batt_y_mid + dy, batt_z_bot + P.batt_slot_depth_z_mm / 2.0)):
+            with Locations(Pos(x_belly + 1.75, batt_y_mid + dy, batt_z_bot + P.batt_slot_depth_z_mm / 2.0)):
                 Box(3.50, P.batt_slot_width_y_mm, P.batt_slot_depth_z_mm, mode=Mode.SUBTRACT)
     batt = batt_bp.part
     batt.label = "HW_REAL_Neewer_NP_FZ100_38_5x22_7x51_6mm_Beveled"
@@ -1213,35 +1235,35 @@ def build_hardware_proxies():
     stripe.color = Color(0.18, 0.72, 0.36)
     proxies.append(stripe)
 
-    # REAL Thin Vertical Contact Blades (Photo-verified polarity: (+) at -Y = -23.55, (-) at +Y = -18.55!)
+    # REAL Untrimmed Melt-In Faston 2.8 mm Brass Blades (6.0 Z x 0.40 Y x 4.40 X mm, (+) at -23.55, (-) at -18.55!)
+    blade_z_total = P.batt_blade_embed_z_mm + P.batt_blade_protrusion_z_mm  # 6.00 mm
+    blade_z_mid = batt_z_bot - P.batt_blade_embed_z_mm + blade_z_total / 2.0  # 43.90 mm
     for label, dy, col in [
-        ("HW_REAL_NP_FZ100_PosBlade_RedCopper", -2.50, Color(0.86, 0.30, 0.16)),
-        ("HW_REAL_NP_FZ100_NegBlade_Silver", +2.50, Color(0.76, 0.80, 0.85)),
+        ("HW_REAL_NP_FZ100_PosBlade_Faston6x0_4x4_4_RedCopper", -2.50, Color(0.86, 0.30, 0.16)),
+        ("HW_REAL_NP_FZ100_NegBlade_Faston6x0_4x4_4_Silver", +2.50, Color(0.76, 0.80, 0.85)),
     ]:
         with BuildPart() as bl_bp:
-            with Locations(Pos(pin_x, batt_y_mid + dy, 40.7 + (P.batt_blade_protrusion_z_mm + 2.3) / 2.0)):
-                Box(P.batt_blade_width_x_mm, P.batt_blade_thick_y_mm, P.batt_blade_protrusion_z_mm + 2.3)
-            with Locations(Pos(pin_x - 2.4, batt_y_mid + dy, 41.45)):
-                Box(4.8, P.batt_blade_thick_y_mm, 1.5)
+            with Locations(Pos(blade_x_mid, batt_y_mid + dy, blade_z_mid)):
+                Box(P.batt_blade_width_x_mm, P.batt_blade_thick_y_mm, blade_z_total)
         bl = bl_bp.part
         bl.label = label
         bl.color = col
         proxies.append(bl)
 
-    # 10. [PLACEHOLDER] Side-by-Side VERTICAL Card-Guide Boards (LM2577 + Hand-Soldered Cut Bakelite Perfboard!)
+    # 10. [VERIFIED REAL] Side-by-Side VERTICAL Card-Guide Boards (LM2577 43x13x21 + Bakelite Perfboard 30x20x27!)
     with BuildPart() as lm_bp:
-        with Locations(Pos(-10.0, 9.5, 43.5 + P.lm2577_height_z_mm / 2.0)):
+        with Locations(Pos(-10.0, 8.7, 43.5 + P.lm2577_height_z_mm / 2.0)):
             Box(P.lm2577_len_x_mm, P.lm2577_thick_y_mm, P.lm2577_height_z_mm)
     lm_pcb = lm_bp.part
-    lm_pcb.label = "HW_PLACEHOLDER_LM2577_VerticalSlideIn_Boost_PCB"
+    lm_pcb.label = "HW_REAL_LM2577_43x13x21mm_VerticalBoostPCB"
     lm_pcb.color = Color(0.13, 0.52, 0.26)
     proxies.append(lm_pcb)
 
     with BuildPart() as ntc_bp:
-        with Locations(Pos(-10.0, 29.0, 43.5 + P.ntc_pcb_height_z_mm / 2.0)):
+        with Locations(Pos(-10.0, 27.2, 43.5 + P.ntc_pcb_height_z_mm / 2.0)):
             Box(P.ntc_pcb_len_x_mm, P.ntc_pcb_thick_y_mm, P.ntc_pcb_height_z_mm)
     ntc_pcb = ntc_bp.part
-    ntc_pcb.label = "HW_PLACEHOLDER_Bakelite_Perfboard_Fan_And_BatterySplit"
+    ntc_pcb.label = "HW_REAL_Bakelite_Perfboard_30x20x27mm_FanAndBatterySplit"
     ntc_pcb.color = Color(0.55, 0.34, 0.16)
     proxies.append(ntc_pcb)
 
@@ -1249,7 +1271,7 @@ def build_hardware_proxies():
 
 
 def build_concept_assembly(exploded=False):
-    """Assemble Milestone 1 Rev 13b (Full Audit Fixes + Uncut Heatsink + 4 Brass Pins + Bakelite Perfboard + NO Shroud!)."""
+    """Assemble Milestone 1 Rev 14 (Real SK23 1.8/5.2mm + Real LM2577 + Real Perfboard + No-Trim Faston Blades!)."""
     mod1a_parts = build_module_1a_outer_barrel()
     mod1b_parts = build_module_1b_sliding_tube()
     mod2_parts, cart_gobo = build_module_2_aperture_hub_and_cartridges()
@@ -1258,7 +1280,7 @@ def build_concept_assembly(exploded=False):
 
     if not exploded:
         all_parts = mod2_parts + mod1a_parts + mod1b_parts + mod3a_parts + hw_proxies
-        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v13b_FullAuditFix", children=all_parts)
+        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v14", children=all_parts)
 
     shifted = []
 
@@ -1284,7 +1306,7 @@ def build_concept_assembly(exploded=False):
     proxy_shifts = {
         "HW_REAL_Reflecta_90mm_Barrel_42_25_Head62x15_5": (118, 0, 0),
         "HW_REAL_Reflecta_Front_Glass": (118, 0, 0),
-        "HW_REAL_SK23_Metal_Iris_37_05x7mm_Pin7_84mm": (0, 48, 0),
+        "HW_REAL_SK23_Metal_Iris_37_05x7mm_Asym1_8_5_2": (0, 48, 0),
         "HW_REAL_Condenser_37_9x13_0mm_Asym_Biconvex": (-8, 0, 0),
         "HW_PLACEHOLDER_Tripod_1_4_20_Brass_Bushing": (0, 0, -14),
         "HW_REAL_Pentium3_Uncut_Heatsink_103x47_3x29_5mm": (-92, 0, 0),
@@ -1297,16 +1319,16 @@ def build_concept_assembly(exploded=False):
         "HW_REAL_ZK5KX_LCD_Screen": (-98, 0, 22),
         "HW_REAL_Neewer_NP_FZ100_38_5x22_7x51_6mm_Beveled": (-64, 0, 112),
         "HW_REAL_NP_FZ100_TopGrab_Accent": (-64, 0, 112),
-        "HW_REAL_NP_FZ100_PosBlade_RedCopper": (-64, 0, 22),
-        "HW_REAL_NP_FZ100_NegBlade_Silver": (-64, 0, 22),
-        "HW_PLACEHOLDER_LM2577_VerticalSlideIn_Boost_PCB": (-64, 0, 52),
-        "HW_PLACEHOLDER_Bakelite_Perfboard_Fan_And_BatterySplit": (-64, 0, 52),
+        "HW_REAL_NP_FZ100_PosBlade_Faston6x0_4x4_4_RedCopper": (-64, 0, 22),
+        "HW_REAL_NP_FZ100_NegBlade_Faston6x0_4x4_4_Silver": (-64, 0, 22),
+        "HW_REAL_LM2577_43x13x21mm_VerticalBoostPCB": (-64, 0, 52),
+        "HW_REAL_Bakelite_Perfboard_30x20x27mm_FanAndBatterySplit": (-64, 0, 52),
     }
     for pr in hw_proxies:
         dx, dy, dz = proxy_shifts.get(pr.label, (0, 0, 0))
         _shift([pr], dx, dy, dz)
 
-    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v13b_FullAuditFix_EXPLODED", children=shifted)
+    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v14_EXPLODED", children=shifted)
 
 
 result = build_concept_assembly(exploded=False)
