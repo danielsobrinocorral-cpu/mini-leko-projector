@@ -92,17 +92,17 @@
 
 ---
 
-## 6. Godox iT32 Flash (Module 3B) *[DEFERRED TO MILESTONE 2]*
+## 6. Godox iT32 Flash (Module 3B) *[IN PROGRESS — Batch A Head Calipers Logged 2026-12-23, Parallel Milestone 2 Design!]*
 
-> **Status (2026-12-13):** All Module 3B / Godox iT32 measurements, bench tests, and CAD are skipped until Milestone 1 (`Modules 1 + 2 + 3A` COB projector) is printed and working. Module 2 keeps the standardized `0°`-twist Cinema PL breech-lock rear flange ready for Milestone 2.
+> **Status (2026-12-23):** Batch A caliper intake started in parallel while waiting on Milestone 1 optical sweep/hardware. Module 2 preserves the standardized `0°`-twist Cinema PL breech-lock rear flange (`Ø 54.4 × 4.0 mm` keyed spigot + `3 × 32°` ears) for direct drop-in compatibility.
 
 | Parameter | Value (mm) | Notes / Measurement Method |
 |---|---|---|
-| Optical bench test result (bare vs. diffuser) | `TBD` | Test bare first at ~20–40 mm behind condenser with `SK23` wide open (`23 mm`); check vertical clipping (~21 mm Fresnel window) & ring hotspots |
+| Optical bench test result (bare vs. diffuser) | `TBD` | Test bare first at ~20–40 mm behind condenser with `SK23` wide open (`23.5 mm`); check vertical clipping (`23.9 mm` Fresnel height) & ring hotspots |
 | Optimal iT32 → condenser distance | `TBD` | Distance giving uniform aperture fill |
-| Head dimensions in chosen config (`W × H × D`) | `TBD` | Bare or with magnetic diffuser installed |
-| Fresnel bezel recess & lip | `TBD` | Adapter must grip outer housing only, never touching Fresnel glass |
-| Tilt-hinge & rear control/port clearances | `TBD` | Rear stays open for controls, screen, USB-C/sync ports, X5 trigger |
+| Head dimensions in chosen config (`W × H × D`) | **Front face `56.6 × 28.2 mm` (`R ≈ 5 mm` corners); sloped head depth `44.6 mm` (long side) → `30.0 mm` (hinge side)** *(axis confirmation + 2 ortho ruler photos pending; bare vs. diffuser config pending Batch B)* | Top black plastic contour varies ~1–2 mm (nearly flat; Fresnel glass itself is flat/straight) |
+| Fresnel bezel recess & lip | **Clear Fresnel opening `52.5 × 23.9 mm` (~`2.05 mm` L/R & ~`2.15 mm` T/B rim wall); slanted recess `1.9 mm` → `0.9 mm`** | Straight linear slant connecting `1.9 mm` recess on one side to `0.9 mm` on the other; adapter must grip outer housing only, never touching Fresnel glass |
+| Tilt-hinge & rear control/port clearances | **Clear head grip depth `44.6–30.0 mm` before main body protrusion** *(back-heavy body noted; orientation & rear cradle `TBD`)* | Confirm `0°` upright vs. `90°` straight-back mounting + add a rear body support cradle/strap if needed so zero cantilever torque loads the tilt hinge; rear stays open for controls, screen, USB-C/sync ports, X5 trigger *(2 ruler photos pending)* |
 | Empirical flash exposure test (`f/` @ ISO, distance) | `TBD` | Verify target `f/11–f/16` at ISO 100–400 at 35 cm – 2.0 m |
 
 ---
