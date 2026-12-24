@@ -1,7 +1,7 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
-> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 13b Concept Mockup (Zero-`M3` + Switchless + Uncut Heatsink + No Fan Shroud)** into exact, Bambu Lab A1-printable CAD parts and test slices.  
-> **Progress (2026-12-23):** **Batch 1 optics/`NP-FZ100`/brass inserts + `SK23` (incl. `1.8/5.2 mm` blade & lever offset!) + `ZK-5KX` + Uncut Pentium III Heatsink / 4 Brass Pins / COB Offset (`Ø 9.3 mm` LES) + `LM2577 = 15.3 V` Source-Follower Perfboard + 37-min `45 °C` no-fan thermal test & `LVP = 6.2 V` battery sag ALL VERIFIED!** Remaining: `M2`/`M4` screw head/length check, `1/4"-20` tripod hardware, `2.8 mm` brass Faston blade thickness, **mandatory COB `20–45 mm` optical bench sweep** (on user's printed Solid Edge test rig + `Disc1–5` gobos), `LM2577` PCB size, and hand-soldered bakelite perfboard `L×W×H`.  
+> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 16 CAD (Unified `13× M3 × Ø 4.5 mm`, Locked `40.0 mm` COB Gap, Switchless, Uncut Heatsink, No Fan Shroud)** into Bambu Lab A1-printable test slices & final parts.  
+> **Progress (2026-12-24):** **Batch 1 + Batch 2 ALL COMPLETE & LOCKED!** Optics, `NP-FZ100`, `SK23` (`1.8/5.2`), `ZK-5KX`, uncut heatsink + 4 pins + COB offset (`Ø 9.3 mm` LES), **`40.0 mm` locked COB gap**, `LM2577` (`43×21×13`, `15.3 V`), bakelite perfboard (`30×27×20`), no-trim Fastons (`0.40×6.0×4.4`), `37 min / 45 °C` endurance & `LVP = 6.2 V`, and Reflecta `Ø 48×3` collar relief are ALL integrated in **Rev 16**. **Only remaining:** buy ferretería **`M3` screws (`11× M3×8`, `1× M3×12`, `1× M3×20`) + `1/4"-20` tripod hardware** & report head type / dimensions!  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
 ---
@@ -81,15 +81,11 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-### 4. Fasteners & `1/4"-20` Tripod Hardware *(Zero-`M3` Combo Locked: `11× M2 × 8 mm` + `2× M4`; Fan Shroud & Switch Omitted!)*
+### 4. Fasteners & `1/4"-20` Tripod Hardware *(Unified `13× M3 × Ø 4.5 mm` Locked in Rev 15/16!)*
 
-- **Brass Heat-Set Inserts:** ✅ **VERIFIED (2026-12-17)** from kit photo ([`brass_inserts_m2_m4_kit.jpg`](./photos/batch1/brass_inserts_m2_m4_kit.jpg)): `11× M2 × 4 × Ø 3.2 mm` active (condenser `3`, tray-to-cage `4`, top lid `4`; PETG pilot `Ø 2.90 × 5.0 mm`) + `1× M4 × 6 × Ø 6.0 mm` (focus lock) + `1× M4 × 4 × Ø 6.0 mm` (PL ring lock, PETG pilot `Ø 5.60`).
-- **`M2 × 8 mm` & `M4` (`M4 × 16` + `M4 × 10`) Screws:**
-  - **Caliper `M2 × 8 mm` Head Type (`DIN 912` Allen vs. `DIN 7985` Phillips), Head `OD × Height`** *(to confirm clean fit inside our `Ø 4.6 × 2.0 mm` flush counterbores)*.
-  - **Caliper `M4` Head Type (`DIN 933` Hex vs. `DIN 912` Allen), Head `OD / Across-Flats × Height`** *(for press-fit 3D-printed focus & PL-ring thumb knobs)*.
-- **`1/4"-20` Tripod Hardware (From Your Spare Photo Hardware Box):**
-  - Tell me **which part** you're using: a **`3/8"-16 to 1/4"-20` brass reducer bushing** OR a **`1/4"-20` steel hex nut** (or heat-set insert).
-  - Caliper its **Outer Diameter** *(or **Across-Flats width** if hex nut)* and **Total Height/Length**.
+- **Brass Heat-Set Inserts:** ✅ **VERIFIED (2026-12-17 / Switched 2026-12-24)** from kit photo ([`brass_inserts_m2_m4_kit.jpg`](./photos/batch1/brass_inserts_m2_m4_kit.jpg)): pull randomly (~3 pcs/bin) from the 4 **`Ø 4.5 mm`** bins (`M3×3/4/5/6 × Ø 4.5 mm`, 80 pcs total; Phase-4 PETG pilot **`Ø 4.15 mm`**; PL lock takes `3/4/5 mm`).
+- **Ferretería `M3` Screws (`NOT BOUGHT YET`):** **`11× M3 × 8 mm`** (+ spares), **`1× M3 × 12 mm`** (PL lock), **`1× M3 × 20 mm`** (Focus lock — upgraded from `16 mm` in Rev 16!). Both `DIN 912` Allen (`Ø 5.5 × 3.0`) and `DIN 7985` Phillips (`Ø 5.6–6.0 × 2.4`) fit the flush `Ø 6.2 × 3.0 mm` counterbores & knob pockets. Report which head type you buy!
+- **`1/4"-20` Tripod Hardware (`NOT BOUGHT YET`):** Pick a **`3/8"-16 to 1/4"-20` brass reducer bushing** OR a **`1/4"-20` steel hex nut**, and caliper OD / Across-Flats × Height.
 
 ---
 
@@ -109,7 +105,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-### 6. Uncut Pentium III Heatsink + 4 Brass Pins + 50 mm Fan + 12.4 W COB *(Module 3A — Dimensions VERIFIED 2026-12-21; Optical Sweep Pending!)*
+### 6. Uncut Pentium III Heatsink + 4 Brass Pins + 50 mm Fan + 12.4 W COB *(Module 3A — 100% VERIFIED & LOCKED `40.0 mm`!)*
 
 #### 6A. Caliper Dimensions *(✅ COMPLETED 2026-12-21 — Uncut, Rear Fan Shroud SKIPPED!)*
 - **Uncut Heatsink:** `60.9 mm` center walls (`56.4 mm` fan pocket) | `103.4 mm` finned wings | `134.3 mm` tabs × **`47.3 mm` tall** × **`29.5 mm` deep** (`4.0 mm` baseplate). Fin channels run **vertical (`±Z`)** under the fan + angled `±Y` wings.
@@ -117,7 +113,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 - **4 Brass Pins & Glued COB:** `4× Ø 2.40 × 15.3 mm` @ `48.00 × 33.90 mm` C2C (`50.4 × 36.3 mm` outer); glued `Ø 9.3 mm` LES offset **`-0.25 mm Y / -1.68 mm Z`** (compensated in Module 3A Rev 13b).
 - **NTC Placement:** Center fin-valley floor directly under fan hub (`STARS-922` windbreak).
 
-#### 6B. Optical Bench Test — Optimal `COB → Condenser` Distance & Brightness/Thermal Gate *(5 Minutes — MANDATORY BEFORE PRINTING!)*
+#### 6B. Optical Bench Test — Optimal `COB → Condenser` Distance & Brightness/Thermal Gate *(✅ COMPLETED & LOCKED `40.0 mm` — 2026-12-24!)*
 *Do this AFTER the COB is mounted on the heatsink + fan (program **`ZK-5KX` `LVP = 6.2 V`** for battery longevity or `6.0 V` max runtime — verified `37 min` / `45 °C` max no-fan on 2026-12-22!)*:
 1. Place the verified **`Ø 37.90 mm` condenser** (flatter face toward COB) right behind the **`SK23` iris** (wide open at `23.5 mm`, ~`1–2 mm` gap) and hold the **Reflecta 90 mm lens** ~`95–100 mm` in front of the `SK23` projecting onto a white wall `~1.0 m` away.
 2. Start at low current (`~0.15 A`) to align, then test at full **`0.35 A`** (`12.6 W`) while sliding the **COB** between **`~20 mm` and `~45 mm`** behind the condenser (`~27 mm` collimated vs. `~40–45 mm` Köhler):
@@ -128,56 +124,18 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-### 7. Module 3A Driver Electronics *(Hosyond `ZK-5KX`, `LM2577`, Trimmed `NTC + IRLZ24N` PCB)*
+### 7. Module 3A Driver Electronics *(Hosyond `ZK-5KX`, `LM2577`, Hand-Soldered Bakelite Perfboard)* ✅ 100% VERIFIED (2026-12-23)
 
-*(We will position the exact PCB card guides and Top Lid trimpot calibration holes from these numbers!)*
-
-- **Hosyond `ZK-5KX` Buck-Boost Module:** ✅ COMPLETED (2026-12-16 — Visual How-To Diagram: [`docs/photos/batch2/zk5kx_measurement_howto.png`](./photos/batch2/zk5kx_measurement_howto.png); verified `79.1 × 42.7 × 2.3 mm` bezel, `71.45 × 38.85 mm` cutout, `46.3 mm` depth to top `30×30 mm` mini fan, **blue bottom-exit 4-pin screw terminal block**).
-- **`LM2577` Step-Up PCB *(calibrated to **`15.3 V`** 2026-12-21!)*:**
-  - **Board Footprint (`L × W`)** and **Max Component Height** (inductor/cap/trimpot height from bottom of solder pins to tallest part).
-  - **Mounting Hole Spacing** (if present) and **Trimpot Screw Position** (`X, Y` from one corner + which way the brass screw faces!).
-- **Hand-Soldered `NTC + IRLZ24N` Bakelite Perfboard *(Built & Working; EasyEDA Custom PCB Cancelled!)*:**
-  - **Finished Perfboard Size (`L × W`)** and **Max Component Height** (including the `100 µF / 50 V` capacitor, `TO-220 IRLZ24N` MOSFET height, and bottom solder-pin protrusion).
-  - **`3296Y 10k` Trimpot Screw Position** (`X, Y` from one corner + which way the adjustment screw faces!).
+- **Hosyond `ZK-5KX`:** ✅ `79.1 × 42.7 × 2.3 mm` bezel, `71.45 × 38.85 mm` cutout, `46.3 mm` depth, `LVP = 6.2 V`.
+- **`LM2577` Step-Up PCB:** ✅ **`43.0 × 21.0 × 13.0 mm`**, calibrated **`15.3 V`**.
+- **Hand-Soldered Bakelite Perfboard:** ✅ **`30.0 × 27.0 × 20.0 mm`** (no lid trimmer access hole needed per user).
 
 ---
 
-## Quick Copy-Paste Reply Sheet
-
-When you have readings ready (even just Batch 1!), copy this block, fill in what you measured, and paste it into chat:
+## Quick Copy-Paste Reply Sheet *(Only Remaining Items!)*
 
 ```text
-=== BATCH 1 (AT HOME) ===
-Reflecta 90mm:
-- Barrel OD (rear / mid / front): ___ / ___ / ___ mm (ribs/grooves?: ___)
-- Front bezel OD x len: ___ x ___ mm
-- Barrel total length: ___ mm (rear glass recess: ___ mm)
-- Focus test (rear barrel face -> card): inf = ___ mm | 2.0m = ___ mm | 50cm = ___ mm | 35cm = ___ mm
-
-Condenser (Ø 37.5 mm):
-- Exact OD: ___ mm | Edge thick: ___ mm | Center thick: ___ mm
-- Empirical focal length (center -> card): ___ mm
-
-Sony NP-FZ100 & DIY Spades:
-- Battery W x Thick x L: ___ x ___ x ___ mm
-- (+) and (-) slot offsets from edges & center-to-center: ___ mm | slot W x L x depth: ___ x ___ x ___ mm
-- Keying chamfer/step side note: ___
-- DIY spade blade W x thick x exposed length: ___ x ___ x ___ mm
-
-Fasteners:
-- M2x8 screws (head type Allen/Phillips & head OD x H): ___ | ___ x ___ mm
-- M4x16 & M4x10 screws (head type Hex/Allen & OD/AF x H): ___ | ___ x ___ mm
-- 1/4"-20 hardware type (bushing or hex nut) & OD/AF x H: ___ | ___ x ___ mm
-
-=== BATCH 2 (ON ARRIVAL — LEAVE BLANK UNTIL DELIVERED) ===
-DIY NP-FZ100 Brass Contacts (Conectrol 2.8 mm Hembra Laton):
-- Flat brass sheet thickness x trimmed blade width: ___ x ___ mm
-
-Uncut Heatsink + 4 Brass Pins + Fan + COB (DIMENSIONS VERIFIED 2026-12-21; Optical Sweep Pending!):
-- Optimal COB emitter -> condenser (rim or apex?): ___ mm (measured to ___)
-- Brightness & heatsink temp check (0.5 / 1.0 / 2.0 m): ___
-
-Module 3A Electronics (LM2577 calibrated @ 15.3 V; keeping hand-soldered bakelite perfboard!):
-- LM2577 L x W x H (+ trimpot pos & screw direction): ___ x ___ x ___ mm (___)
-- Bakelite perfboard NTC/IRLZ24N L x W x H (+ 3296Y pos & screw direction): ___ x ___ x ___ mm (___)
+=== REMAINING HARDWARE (BEFORE PHASE 4 TEST SLICES) ===
+- M3 screws bought (DIN 912 Allen or DIN 7985 Phillips): 11x M3x8 (+ spares), 1x M3x12, 1x M3x20 -> head type / OD x H: ___
+- 1/4"-20 tripod hardware (bushing or hex nut) & OD/AF x H: ___ | ___ x ___ mm
 ```

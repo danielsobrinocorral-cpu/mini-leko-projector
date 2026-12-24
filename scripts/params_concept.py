@@ -1,20 +1,22 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 15 — LOCKED 40.0mm COB Gap + Reflecta Collar Relief + Unified 13x M3x4.5mm Inserts!)
+CONCEPT MOCKUP PARAMETERS (Rev 16 — Zero-Trust Audit Remediation: True 45° Baffles, Open Wire Paths, Flush Lid, Real M3 Knobs!)
 Milestone 1 Mini Leko Projector
 
 TOLERANCE POLICY (LOCKED PER USER):
   - All mating clearances stay at EXACT NOMINAL (0.00 mm) until Phase 4 test-slice stage!
   - ALL active tol_* knobs below are wired directly into scripts/build_concept_mockup.py.
 
-REV 15 UPDATES (2026-12-24):
-  - LOCKED 40.0 mm Optical Gap: cob_x_emit_mm = -60.0 mm (39.99 mm exact to condenser rear apex -20.01 mm;
-    99.0% dead-flat E/C uniformity, 100% brightest net luminosity @ ISO 100, f/4.0, 1/50 s!).
-    Heatsink rear (-91.2 mm) stays 3.8 mm INSIDE the -95.0 mm canopy rear — ZERO extra overall projector length!
-  - Reflecta Stepped-Collar Relief: Ø 48.0 x 3.0 mm front recess in Mod1B eliminates collar uncertainty cleanly.
-  - Unified M3xØ4.5 mm Mixed-Length Brass Inserts (13x total across 4 bins x 20 pcs = 80 pcs in user's 330-pc kit!):
-      * 11x pockets 6.7-7.2 mm deep accept M3x3 / 4 / 5 / 6 x Ø 4.5 mm randomly (condenser 3, tray 4, lid 4) + Focus 1
-      * 1x PL ring pocket 5.5 mm deep accepts M3x3 / 4 / 5 x Ø 4.5 mm randomly
-      * Standard ferreteria screws: 11x M3x8 mm (+ spares), 1x M3x12 mm (PL lock), 1x M3x16 mm (focus lock)!
+REV 16 UPDATES (2026-12-24 — Fixes All 17 Findings from Independent Zero-Trust Audit):
+  - CRIT-1: Focus Lock upgraded to 1x M3 x 20 mm w/ real Ø 6.2 mm head pocket (2.0 mm collar) & 6.5 mm insert pocket (1.50 mm inner wall).
+  - CRIT-2: PL Ring Lock 1x M3 x 12 mm w/ real Ø 6.2 x 3.8 mm head pocket (3.2 mm collar -> +1.00 mm clamp margin & +1.69 mm above tripod!).
+  - CRIT-3: Opened all 3 Module 3A wire paths (COB chamber notch, 1.8x2.4x2.5 mm Faston exits, 10x10 mm battery-to-PCB divider notch).
+  - CRIT-4: Faston belly overhang 1.00 -> 1.25 mm (+0.35 mm nominal / +0.15 mm worst-case Phase-4 clearance under battery slot roof!).
+  - CRIT-5: True <= 45.0° support-free macro baffles (Mod1B B1/B2 & Mod2 B0) w/ >= 1.20 mm tips for +X-up printing.
+  - HIGH-3: Rear canopy roof Z=87.5 -> 88.0 mm (4.5 mm lid) so ALL 4 lid Ø 6.2 x 3.0 mm CBs are truly flush (DIN 912) / recessed (DIN 7985)!
+  - HIGH-4/5: Clean V-chevron bore entry (Y=±17, H=18), +0.82 mm fan gap under rear tray bosses, capped labyrinth crest (Y>=-14.0).
+  - LOW-1: Exploded view Cart B shifted dy=108 -> 138 mm (0.0000 mm³ overlap).
+  - Retained from Rev 15: 40.0 mm locked COB gap (cob_x_emit_mm = -60.0), Ø 48x3.0 mm Reflecta collar relief, 88.0 mm canopy,
+    unified 13x M3 x Ø 4.5 mm mixed-length inserts (4 bins x 20 = 80 pcs; 11x M3x8, 1x M3x12, 1x M3x20!).
 """
 
 from dataclasses import dataclass
@@ -38,7 +40,7 @@ class ConceptParams:
     tol_heatsink_pin_dia_mm: float = 0.0       # Final target: +0.20 mm diametral for Ø 2.40 mm brass-pin sockets!
     tol_m3_insert_undersize_mm: float = 0.0    # Final target: -0.35 mm (Ø 4.15 mm PETG pilot for Ø 4.50 mm knurl OD!)
 
-    # Condenser zero-rattle axial clamp take-up gap (outer M2 flange sits 0.80 mm behind seat shoulder!)
+    # Condenser zero-rattle axial clamp take-up gap (outer M3 flange sits 0.80 mm behind seat shoulder!)
     condenser_clamp_takeup_gap_mm: float = 0.80
 
     # ------------------------------------------------------------------
@@ -90,8 +92,8 @@ class ConceptParams:
     flange_spigot_dia_mm: float = 54.4     # R=27.2 mm -> cleanly passes Ø 53.6 mm condenser retainer & M2 SHCS heads!
     flange_spigot_depth_mm: float = 4.0
     flange_bayonet_x_rear_mm: float = -36.0
-    condenser_retainer_od_mm: float = 53.6     # R=26.8 -> +1.70 mm radial clearance around M2 SHCS heads!
-    condenser_retainer_bolt_r_mm: float = 23.2 # +2.65 mm solid PETG wall to Ø 37.90 mm glass bore!
+    condenser_retainer_od_mm: float = 53.6     # R=26.8 -> +0.85 mm (DIN 912) / +0.60 mm (DIN 7985) radial M3 head clearance!
+    condenser_retainer_bolt_r_mm: float = 23.2 # +2.00 mm solid PETG wall from Ø 4.5 pilot to Ø 37.90 mm glass bore!
 
     # ------------------------------------------------------------------
     # Module 1: [VERIFIED REAL] Reflecta Agomar 90 mm + 42 mm Push-Pull Focus Tube
@@ -145,7 +147,7 @@ class ConceptParams:
 
     # [VERIFIED REAL] 4 Factory Brass Retention Pins (caliper 50.4 x 36.3 mm outer, Ø 2.4 mm -> 48.0 x 33.9 mm C2C, 15.3 mm long!)
     hs_pin_od_mm: float = 2.40
-    hs_pin_len_x_mm: float = 15.30        # Protrudes forward from COB baseplate (X = -52.7 -> -37.4 mm, 1.40 mm solid wall to PL ring!)
+    hs_pin_len_x_mm: float = 15.30        # Protrudes forward from COB baseplate (X = -61.7 -> -46.4 mm, 10.40 mm solid wall to PL ring!)
     hs_pin_c2c_y_mm: float = 48.00        # 50.4 - 2.4 = 48.00 mm horizontal C2C
     hs_pin_c2c_z_mm: float = 33.90        # 36.3 - 2.4 = 33.90 mm vertical C2C
 
@@ -164,7 +166,7 @@ class ConceptParams:
     canopy_x_bulkhead_mm: float = -36.5
     canopy_x_front_mm: float = 32.0
     canopy_z_rear_bottom_mm: float = 35.0
-    canopy_z_rear_top_mm: float = 87.5    # 4.0 mm rear lid (Z=83.5..87.5) cleanly clears 30x30 fan (Z=83.03)!
+    canopy_z_rear_top_mm: float = 88.0    # 4.5 mm rear lid (Z=83.5..88.0) -> true flush 3.0 mm M3 CBs + clears ZK fan (Z=83.03)!
     canopy_z_front_top_mm: float = 79.0   # Encloses ~70% of 51.6 mm NP-FZ100 (~15.6 mm proud to grab!)
     canopy_belly_radius_mm: float = 39.5
 
@@ -191,8 +193,8 @@ class ConceptParams:
     batt_slot_depth_z_mm: float = 4.90    # Total slot depth into battery bottom
     # [VERIFIED REAL] No-Trim Melt-In Faston 2.8 mm Brass Tabs (6.0 Z x 0.40 Y x 4.40 X mm, 2026-12-23!)
     batt_blade_thick_y_mm: float = 0.40   # Real Faston brass thickness (0.65 mm clear inside 1.05 mm slot!)
-    batt_blade_width_x_mm: float = 4.40   # X = -1.00 .. +3.40 mm vs belly face (exploits open L-slot; 0.10 mm under roof!)
-    batt_blade_belly_overhang_x_mm: float = 1.00  # Relief tucked behind -X belly face
+    batt_blade_width_x_mm: float = 4.40   # X = -12.60 .. -8.20 mm (+0.35 mm nom / +0.15 mm Phase-4 clear under 3.5 mm roof!)
+    batt_blade_belly_overhang_x_mm: float = 1.25  # Relief tucked behind -X belly face (prevents Phase-4 -0.20 mm shift hit!)
     batt_blade_protrusion_z_mm: float = 3.40      # Protrudes cleanly into 4.9 mm slot (+1.5 mm top headroom!)
     batt_blade_embed_z_mm: float = 2.60           # 6.0 - 3.4 = 2.60 mm melted solidly down into PETG floor!
 
@@ -206,8 +208,8 @@ class ConceptParams:
     ntc_pcb_height_z_mm: float = 27.0
 
     # [LOCKED 2026-12-24] Unified 13x M3 x Ø 4.5 mm Mixed-Length Brass Inserts (4 bins x 20 = 80 pcs in kit!)
-    # 12x pockets (6.7-7.2 mm deep) take M3x3/4/5/6 x Ø4.5 randomly; PL lock (5.5 mm deep) takes M3x3/4/5 x Ø4.5!
-    # Screws: 11x M3x8 mm (+ spares), 1x M3x12 mm (PL lock), 1x M3x16 mm (focus lock) — Allen or Phillips both fit!
+    # 12x pockets (6.2-7.5 mm deep) take M3x3/4/5/6 x Ø4.5 randomly; PL lock (5.6 mm deep) takes M3x3/4/5 x Ø4.5!
+    # Screws: 11x M3x8 mm (+ spares), 1x M3x12 mm (PL lock), 1x M3x20 mm (focus lock) — DIN 912 Allen or DIN 7985 Phillips!
     m3_insert_od_mm: float = 4.50
     m3_insert_len_mm: float = 5.0         # Nominal CAD proxy length (pockets accept 3/4/5/6 mm randomly!)
     m3_clearance_dia_mm: float = 3.30
