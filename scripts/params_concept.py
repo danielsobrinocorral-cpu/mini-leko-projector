@@ -1,21 +1,20 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 14 — REAL SK23 1.8/5.2mm + REAL LM2577 + REAL Perfboard + No-Trim Faston 6.0x0.4x4.4!)
+CONCEPT MOCKUP PARAMETERS (Rev 15 — LOCKED 40.0mm COB Gap + Reflecta Collar Relief + Unified 13x M3x4.5mm Inserts!)
 Milestone 1 Mini Leko Projector
 
 TOLERANCE POLICY (LOCKED PER USER):
   - All mating clearances stay at EXACT NOMINAL (0.00 mm) until Phase 4 test-slice stage!
-  - ALL 9 active tol_* knobs below are wired directly into scripts/build_concept_mockup.py.
+  - ALL active tol_* knobs below are wired directly into scripts/build_concept_mockup.py.
 
-REV 14 UPDATES (2026-12-23):
-  - REAL SK23 Asymmetric Blade/Lever Plane: shallow 1.80 mm face rearward toward condenser (X_blade = -1.70 mm),
-    deep 5.20 mm lever side forward (X_lever = +1.50 mm); Cartridge A/B & Mod2 bay extended +0.80 mm forward
-    (X = -5.2 .. +6.0 mm, 11.2 mm thick) so the 5.6 mm x 104° arc slot keeps 1.70 mm solid front & rear walls!
-  - REAL LM2577 Boost PCB: 43.0 (X) x 13.0 (Y) x 21.0 (Z) mm vertical on edge (+5.0 X / +10.5 Z headroom!).
-  - REAL Hand-Soldered Bakelite Perfboard: 30.0 (X) x 20.0 (Y) x 27.0 (Z) mm vertical side-by-side next to LM2577
-    (33.0 mm total Y inside 39.9 mm bay, +4.5 mm ceiling headroom under Z = 75.0 mm lid!).
-  - REAL No-Trim Melt-In Faston 2.8 mm Brass Blades: 6.0 (Z) x 0.40 (Y) x 4.40 (X) mm — battery floor raised 0.50 mm
-    to Z = 43.50 mm (1.40 mm solid floor below 2.60 mm embedded blade!) + 1.00 mm belly-wall L-slot relief!
-  - Bench-validated LVP = 6.2 V (37 min no-fan endurance peaked at 45 °C heatsink / 61 °C ZK-5KX).
+REV 15 UPDATES (2026-12-24):
+  - LOCKED 40.0 mm Optical Gap: cob_x_emit_mm = -60.0 mm (39.99 mm exact to condenser rear apex -20.01 mm;
+    99.0% dead-flat E/C uniformity, 100% brightest net luminosity @ ISO 100, f/4.0, 1/50 s!).
+    Heatsink rear (-91.2 mm) stays 3.8 mm INSIDE the -95.0 mm canopy rear — ZERO extra overall projector length!
+  - Reflecta Stepped-Collar Relief: Ø 48.0 x 3.0 mm front recess in Mod1B eliminates collar uncertainty cleanly.
+  - Unified M3xØ4.5 mm Mixed-Length Brass Inserts (13x total across 4 bins x 20 pcs = 80 pcs in user's 330-pc kit!):
+      * 11x pockets 6.7-7.2 mm deep accept M3x3 / 4 / 5 / 6 x Ø 4.5 mm randomly (condenser 3, tray 4, lid 4) + Focus 1
+      * 1x PL ring pocket 5.5 mm deep accepts M3x3 / 4 / 5 x Ø 4.5 mm randomly
+      * Standard ferreteria screws: 11x M3x8 mm (+ spares), 1x M3x12 mm (PL lock), 1x M3x16 mm (focus lock)!
 """
 
 from dataclasses import dataclass
@@ -37,8 +36,7 @@ class ConceptParams:
     tol_npfz100_chute_total_mm: float = 0.0    # Final target: +0.40 mm total (+0.20 mm/wall)
     tol_npfz100_meltin_slot_mm: float = 0.0    # Heat-set melt-in: 0.00 to -0.05 mm vs real blade thickness!
     tol_heatsink_pin_dia_mm: float = 0.0       # Final target: +0.20 mm diametral for Ø 2.40 mm brass-pin sockets!
-    tol_m2_insert_undersize_mm: float = 0.0    # Final target: -0.30 mm (Ø 2.90 mm PETG pilot for 3.2 mm knurl OD!)
-    tol_m4_insert_undersize_mm: float = 0.0    # Final target: -0.40 mm (Ø 5.60 mm PETG pilot for 6.0 mm knurl OD!)
+    tol_m3_insert_undersize_mm: float = 0.0    # Final target: -0.35 mm (Ø 4.15 mm PETG pilot for Ø 4.50 mm knurl OD!)
 
     # Condenser zero-rattle axial clamp take-up gap (outer M2 flange sits 0.80 mm behind seat shoulder!)
     condenser_clamp_takeup_gap_mm: float = 0.80
@@ -72,7 +70,7 @@ class ConceptParams:
     condenser_x_front_apex_mm: float = -7.00  # 1.80 mm air gap clear behind Cartridge A rear (X = -5.2 mm)!
     condenser_x_front_rim_mm: float = -14.33  # -7.00 - 7.33
     condenser_x_rear_rim_mm: float = -15.24   # -14.33 - 0.91 (rear apex at -20.01 mm!)
-    condenser_retainer_x_rear_mm: float = -21.50
+    condenser_retainer_x_rear_mm: float = -19.80  # 3.76 mm stack -> M3x8 flush w/ zero counterbore!
 
     mod2_x_front_mm: float = 10.0
     mod2_x_rear_mm: float = -30.0
@@ -116,16 +114,17 @@ class ConceptParams:
     mod1b_x_rear_mm: float = 33.5         # Full -18 mm inward focus reaches X=15.5 (+0.5 mm clear of Mod2 spigot X=15!)
     mod1b_x_front_mm: float = 115.5       # Seats flush against back of factory Ø 62.0 mm knurled front head!
     mod1b_land_x_end_mm: float = 104.0    # Continuous r=27.0 sliding OD X=33.5..104.0 -> 16/16 mm clamp grip everywhere!
+    mod1b_collar_relief_dia_mm: float = 48.0   # Eliminates Reflecta stepped-collar uncertainty cleanly!
+    mod1b_collar_relief_depth_mm: float = 3.0  # Front recess X = 112.5 .. 115.5 (3.0 mm solid wall to r=27.0 OD)
     mod1b_key_width_mm: float = 5.0
     mod1b_key_depth_mm: float = 2.0
 
     # ------------------------------------------------------------------
-    # Module 3A (Rev 13b): REAL Uncut Pentium III Heatsink + 4 Brass Pin Sockets + COB Offset + NO Fan Shroud!
+    # Module 3A (Rev 15): LOCKED 40.0mm COB Gap + Real Uncut Heatsink + 4 Brass Pin Sockets + NO Fan Shroud!
     # ------------------------------------------------------------------
-    # COB->condenser distance (PLACEHOLDER until Batch 2 optical bench sweep; 20-45 mm mandatory!)
-    # Set to X = -51.0 mm (31.0 mm air gap to condenser rear apex -20.01 mm) so hs_x_front = -52.7 mm
-    # and uncut 15.3 mm brass pins end at X = -37.4 mm (+1.40 mm solid PETG wall ahead of PL ring X = -36.0 mm!).
-    cob_x_emit_mm: float = -51.0          # Preserves 31.0 mm air gap to condenser rear apex (-20.01 mm)
+    # [LOCKED 2026-12-24] Optical sweep winner: 40.0 mm COB -> condenser rear apex (-20.01 mm) -> cob_x_emit = -60.0 mm!
+    # (99.0% dead-flat E/C, 100% brightest net 0.5128 @ ISO 100, f/4.0, 1/50 s; hs_x_rear = -91.2 inside -95.0 canopy!)
+    cob_x_emit_mm: float = -60.0          # 39.99 mm exact air gap to condenser rear apex (-20.01 mm)
     cob_size_mm: float = 13.5
     cob_thick_mm: float = 1.7
     cob_les_dia_mm: float = 9.3           # [VERIFIED REAL] Sub-pixel measured yellow phosphor LES Ø 9.3 mm!
@@ -159,8 +158,8 @@ class ConceptParams:
     fan_thick_mm: float = 10.0            # Seated on center fins (18.6..28.6 mm inside 29.5 mm walls -> 0.9 mm recessed!)
     fan_bore_dia_mm: float = 46.0
 
-    # Sculpted 87.0 mm Wide Dorsal Canopy — SPLIT into Open-Top Tray + Removable 4xM2 Top Lid!
-    canopy_width_y_mm: float = 87.0       # Y = -43.5 .. +43.5
+    # Sculpted 88.0 mm Wide Dorsal Canopy — SPLIT into Open-Top Tray + Removable 4xM3 Top Lid!
+    canopy_width_y_mm: float = 88.0       # Y = -44.0 .. +44.0 (+0.5 mm/side so rear M3 bosses clear ZK-5KX ±35.725!)
     canopy_x_rear_mm: float = -95.0
     canopy_x_bulkhead_mm: float = -36.5
     canopy_x_front_mm: float = 32.0
@@ -206,19 +205,16 @@ class ConceptParams:
     ntc_pcb_thick_y_mm: float = 20.0
     ntc_pcb_height_z_mm: float = 27.0
 
-    # [VERIFIED REAL] Fasteners (11x M2 + 2x M4 = ZERO M3s used! Fan shroud skipped -> 4 M2s removed!)
-    # M2x4x3.2 (30 pcs in kit): Condenser (3), Tray-to-cage (4), Canopy lid (4) = 11 pcs!
-    m2_insert_od_mm: float = 3.2
-    m2_insert_len_mm: float = 4.0
-    m2_clearance_dia_mm: float = 2.3
-    # M4x6x6 (10 pcs) -> Mod 1A Focus Lock | M4x4x6 (10 pcs) -> Mod 2 PL Ring Lock = 2 pcs!
-    m4_insert_od_mm: float = 6.0
-    m4_focus_insert_len_mm: float = 6.0
-    m4_pl_insert_len_mm: float = 4.0
-    m4_clearance_dia_mm: float = 4.3
-    thumb_knob_od_mm: float = 15.0            # Beefy Ø 15 x 8.5 mm M4 focus lock thumb knob!
+    # [LOCKED 2026-12-24] Unified 13x M3 x Ø 4.5 mm Mixed-Length Brass Inserts (4 bins x 20 = 80 pcs in kit!)
+    # 12x pockets (6.7-7.2 mm deep) take M3x3/4/5/6 x Ø4.5 randomly; PL lock (5.5 mm deep) takes M3x3/4/5 x Ø4.5!
+    # Screws: 11x M3x8 mm (+ spares), 1x M3x12 mm (PL lock), 1x M3x16 mm (focus lock) — Allen or Phillips both fit!
+    m3_insert_od_mm: float = 4.50
+    m3_insert_len_mm: float = 5.0         # Nominal CAD proxy length (pockets accept 3/4/5/6 mm randomly!)
+    m3_clearance_dia_mm: float = 3.30
+    m3_counterbore_dia_mm: float = 6.20   # Clears both DIN 912 Allen (5.5) & DIN 7985 Phillips (5.6-6.0)!
+    thumb_knob_od_mm: float = 15.0        # Beefy Ø 15 x 8.5 mm M3 focus lock thumb knob!
     thumb_knob_len_mm: float = 8.5
-    pl_lock_knob_od_mm: float = 12.0          # Compact Ø 12 x 7 mm M4 PL lock knob (clears Tripod -42 & Tray +35 @ +45°!)
+    pl_lock_knob_od_mm: float = 12.0      # Compact Ø 12 x 7 mm M3 PL lock knob (clears Tripod -42 & Tray +35 @ +45°!)
     pl_lock_knob_len_mm: float = 7.0
 
 
