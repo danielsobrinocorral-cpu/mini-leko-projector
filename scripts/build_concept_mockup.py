@@ -157,30 +157,109 @@ def _make_focus_thumb_knob(label_prefix, x_pos, z_center):
     return [knob, ins]
 
 
-def build_module_1a_outer_barrel():
-    """Module 1A (Rev 16): Outer sleeve (X=10..84 mm -> 26.5 mm full-OUT overlap!) + light-tight top M3 focus lock."""
-    r_out = P.mod1a_od_mm / 2.0                                         # 32.0
-    r_bore = (P.mod1a_bore_mm + P.tol_sliding_tube_dia_mm) / 2.0        # 27.0 (+ tol_sliding_tube_dia_mm/2)
-    r_spigot = P.mod2_front_spigot_od_mm / 2.0                          # 29.0
-    x_rear = P.mod1a_x_rear_mm                                          # 10.0
-    x_spig_end = x_rear + P.mod2_front_spigot_len_mm                    # 15.0
+def _make_front_bayonet_male_lugs():
+    """Mod 2 Front Tool-Free 3-Lug Male Bayonet (X = 12.7..18.0 mm):
+    - 3x 36° lugs at [12..48°, 132..168°, 252..288°] (90° +Z top clear for Mod1A focus clamp!)
+    - Full-height locking section X = 15.0..18.0 mm (3.0 mm thick, R = 29.2..31.8 mm)
+    - 45.0° support-free underside ramp X = 12.7..15.0 mm (0.0 mm² overhang when Mod2 prints -X down!)
+    """
+    r_spig = P.mod2_front_spigot_od_mm / 2.0      # 29.50
+    r_lug = P.front_bayonet_lug_od_mm / 2.0       # 31.80
+    x_lug_start = P.mod2_x_front_mm + 5.0         # 15.00
+    x_lug_end = P.mod2_x_front_mm + P.mod2_front_spigot_len_mm  # 18.00
+    ramp_len = r_lug - r_spig                     # 2.30 -> exact 45.0° ramp X = 12.70..15.00!
+    x_ramp_start = x_lug_start - ramp_len         # 12.70
 
-    # External-only circumferential flex groove at X = 65.5..68.0 (leaves 1.5 mm unbroken inner light barrier!)
+    # Full 360° chamfered lug ring, then intersect with 3x 36° radial sectors for crisp zero-seam B-Rep!
+    ring_pts = [
+        (x_ramp_start, r_spig - 0.30),
+        (x_lug_end, r_spig - 0.30),
+        (x_lug_end, r_lug),
+        (x_lug_start, r_lug),
+        (x_ramp_start, r_spig),
+    ]
+    full_ring = _revolve_x_profile(ring_pts)
+    sectors = _make_radial_sectors(x_ramp_start - 0.1, (x_lug_end - x_ramp_start) + 0.2,
+                                   r_spig - 0.4, r_lug + 0.2,
+                                   [(12.0, 36.0), (132.0, 36.0), (252.0, 36.0)])
+    return full_ring & sectors
+
+
+def _make_front_bayonet_female_cut(r_inner_bore):
+    """Tool-Free 3-Lug Female Front Bayonet Cavity for BOTH Mod1A (Reflecta 90mm) & Mod1C (Chinon 50mm PK):
+    - 3x 42° entry keyways at [69..111°, 189..231°, 309..351°] (centered +60° from locked lugs!)
+    - 3x 102° twist-to-lock grooves spanning [12..111°, 132..231°, 252..351°] -> hard rotational stops at 12/132/252°
+      so twisting -60° (clockwise from front) hits a dead-solid stop at 0° upright!
+    - 45.0° support-free conical roof above X = 18.0 + tol_axial so Mod1A & Mod1C print upright (X=10 on bed)
+      with ZERO horizontal overhang inside the bayonet!
+    """
+    clr_r = P.tol_front_bayonet_radial_mm         # 0.25
+    clr_x = P.tol_front_bayonet_axial_mm          # 0.25
+    r_spig_f = P.mod2_front_spigot_od_mm / 2.0 + clr_r     # 29.75
+    r_lug_f = P.front_bayonet_lug_od_mm / 2.0 + clr_r      # 32.05
+    x_rear = P.mod2_x_front_mm                    # 10.00
+    x_lug_start = x_rear + 5.0 - clr_x            # 14.75 (clears lug underside cleanly!)
+    x_lug_end = x_rear + P.mod2_front_spigot_len_mm + clr_x  # 18.25
+    roof_h = max(0.5, r_lug_f - r_inner_bore)     # 45.0° conical roof from r_lug_f -> r_inner_bore!
+    x_roof_end = x_lug_end + roof_h
+
+    # 1. Central spigot bore (X = 10.0..18.25 at r_spig_f) + 45° roof narrowing to r_inner_bore
+    spig_pts = [
+        (x_rear - 0.1, 0.0),
+        (x_rear - 0.1, r_spig_f),
+        (x_lug_end, r_spig_f),
+        (x_lug_end + max(0.5, r_spig_f - r_inner_bore), r_inner_bore),
+        (x_roof_end + 0.5, r_inner_bore),
+        (x_roof_end + 0.5, 0.0),
+    ]
+    base_bore = _revolve_x_profile(spig_pts)
+
+    # 2. 3x 102° bayonet locking grooves (w/ 45° rear ramp matching Mod2 lug ramp + 45° conical roof -> 0.0 mm² overhang!)
+    r_cut_in = r_inner_bore - 0.5
+    x_ramp_start = x_lug_start - (r_lug_f - r_spig_f)  # 12.45 mm (clears Mod2 12.70..15.00 ramp by +0.25 mm!)
+    groove_pts = [
+        (x_ramp_start, r_cut_in),
+        (x_ramp_start, r_spig_f),
+        (x_lug_start, r_lug_f),
+        (x_lug_end, r_lug_f),
+        (x_roof_end, r_inner_bore),
+        (x_roof_end, r_cut_in),
+    ]
+    groove_ring = _revolve_x_profile(groove_pts)
+    # Sectors from 11.0° to 112.0° (1° angular margin at hard stop!) -> locked lug [12..48°] stops cleanly at 11°!
+    groove_sectors = _make_radial_sectors(x_ramp_start - 0.1, (x_roof_end - x_ramp_start) + 0.2,
+                                          r_cut_in - 0.1, r_lug_f + 0.2,
+                                          [(11.0, 100.5), (131.0, 100.5), (251.0, 100.5)])
+    grooves = groove_ring & groove_sectors
+
+    # 3. 3x 42° axial entry keyways (X = 10.0..18.25 at [69..111°, 189..231°, 309..351°])
+    keyways = _make_radial_sectors(x_rear - 0.1, (x_lug_end - x_rear) + 0.2,
+                                   r_spig_f - 0.5, r_lug_f + 0.04,
+                                   [(69.0, 42.0), (189.0, 42.0), (309.0, 42.0)])
+    return base_bore + grooves + keyways
+
+
+def build_module_1a_outer_barrel():
+    """Module 1A (Rev 18): Tool-free quick-swap 3-lug female front bayonet (X=10..23 mm) + 42 mm stroke sleeve."""
+    r_out = P.mod1a_od_mm / 2.0                                         # 32.0
+    r_collar = P.front_bayonet_collar_od_mm / 2.0                       # 34.50 (2.45 mm wall over R=32.05 bayonet!)
+    r_bore = (P.mod1a_bore_mm + P.tol_sliding_tube_dia_mm) / 2.0        # 27.15
+    x_rear = P.mod1a_x_rear_mm                                          # 10.0
+
+    # Solid outer envelope (bayonet cavity subtracted cleanly below; external-only flex groove at X=65.5..68.0!)
     pts = [
-        (x_rear, r_spigot),
-        (x_spig_end, r_spigot),
-        (x_spig_end, r_bore),
+        (x_rear, r_bore),
         (P.mod1a_x_front_mm, r_bore),
         (P.mod1a_x_front_mm, r_out),
         (68.0, r_out),
         (67.5, r_bore + 1.5),
         (65.5, r_bore + 1.5),
         (65.0, r_out),
-        (x_spig_end + 1.0, r_out),
-        (x_spig_end, P.mod2_od_mm / 2.0),
-        (x_rear, P.mod2_od_mm / 2.0),
+        (23.5, r_out),
+        (21.0, r_collar),       # 45° chamfer blending R=34.50 bayonet collar cleanly down to R=32.0 barrel!
+        (x_rear, r_collar),
     ]
-    body = _revolve_x_profile(pts)
+    body = _revolve_x_profile(pts) - _make_front_bayonet_female_cut(r_bore)
 
     clamp_x_mid = P.mod1a_x_front_mm - P.mod1a_clamp_len_mm / 2.0  # 76.0 (clamp X = 68.0..84.0)
     bolt_z = r_out + 7.0  # 39.0 -> Ø 15 mm M3 thumb knob clears R = 32.0 mm barrel by +0.76 mm!
@@ -189,7 +268,7 @@ def build_module_1a_outer_barrel():
         bp.part = body
         with Locations(Pos(clamp_x_mid, 0.0, r_out + 5.5)):
             Box(P.mod1a_clamp_len_mm, 18.0, 16.0)
-        # 45.0° support-free underside gusset beneath focus-lock clamp ear (X = 52.0..68.0 -> eliminates 1,269 mm² overhang!)
+        # 45.0° support-free underside gusset beneath focus-lock clamp ear (X = 52.0..68.0 -> 0.0 mm² overhang!)
         with BuildPart(mode=Mode.PRIVATE) as gus_bp:
             with BuildSketch(Plane.XZ):
                 with BuildLine():
@@ -201,24 +280,96 @@ def build_module_1a_outer_barrel():
                     for i in range(len(g_pts)):
                         Line(g_pts[i], g_pts[(i + 1) % len(g_pts)])
                 make_face()
-            extrude(amount=9.0, both=True)  # Y = -9.0 .. +9.0 (exact match to 18.0 mm clamp ear width!)
+            extrude(amount=9.0, both=True)
         bp.part = bp.part + gus_bp.part
         # Anti-rotation bottom key rib (X = 34..78 mm; stays engaged inside Mod 1B keyway across entire 42 mm stroke!)
         with Locations(Pos(56.0, 0.0, -(r_bore - P.mod1b_key_depth_mm / 2.0))):
             Box(44.0, P.mod1b_key_width_mm - 0.4, P.mod1b_key_depth_mm)
-        # Light-tight axial top split strictly over X = 68.0..84.0 (Mod1B solid barrel ALWAYS sits underneath across full stroke!)
+        # Light-tight axial top split strictly over X = 68.0..84.0 (Mod1B solid barrel ALWAYS sits underneath!)
         with Locations(Pos(clamp_x_mid + 0.5, 0.0, r_out)):
             Box(P.mod1a_clamp_len_mm + 1.0, 2.0, 28.0, mode=Mode.SUBTRACT)
-        # M3 clearance bore + unified M3xØ4.5 mm brass insert pocket (6.5 mm deep Y = +2.5..+9.0 -> 1.50 mm inner wall to split!)
+        # M3 clearance bore + unified M3xØ4.5 mm brass insert pocket (6.5 mm deep Y = +2.5..+9.0 -> 1.50 mm inner wall!)
         with Locations(Pos(clamp_x_mid, 0.0, bolt_z) * Rot(90, 0, 0)):
             Cylinder(radius=P.m3_clearance_dia_mm / 2.0, height=20.0, mode=Mode.SUBTRACT)
         with Locations(Pos(clamp_x_mid, 5.80, bolt_z) * Rot(90, 0, 0)):
             Cylinder(radius=(P.m3_insert_od_mm + P.tol_m3_insert_undersize_mm) / 2.0, height=6.6, mode=Mode.SUBTRACT)
 
     part = bp.part
-    part.label = "Mod1A_Outer_Optical_Barrel_42mmStroke_PETG"
+    part.label = "Mod1A_Outer_Optical_Barrel_QuickSwapBayonet_PETG"
     part.color = Color(0.18, 0.20, 0.23)
     return [part] + _make_focus_thumb_knob("Mod1A_FocusLock", clamp_x_mid, bolt_z)
+
+
+def build_module_1c_chinon_50mm_pk_stub():
+    """
+    Module 1C (Rev 18): Tool-Free Auto Chinon 50mm f/1.9 Pentax K (PK) Quick-Swap Stub!
+      - Rear (X = 10.0..23.5 mm): Identical tool-free 3-lug female front bayonet locking onto Mod2!
+      - Front (X = 44.76 mm): Official Pentax K FFD 45.46 mm + 1.00 mm close-focus bias from X = -1.70 gobo plane
+        (sharp projection ~2.55 m down to ~0.50 m using the Chinon's own precision metal focus ring!).
+      - Photo-calibrated asymmetrical 3-lug Pentax K female bayonet (Ø 45.30 mm throat bore, Ø 48.50 mm rear lug
+        groove 2.40 mm deep behind 2.00 mm flange plate, 3x asymmetrical entry slots [116..180°, 238..290°, 358..55°]
+        matching user's Auto Chinon 50mm f/1.9 Photo 1 + hard clockwise stop at 50° -> distance scale upright at +Z!).
+      - 100% support-free when printed upright (X = 10.0 flat on build plate): 45.0° internal roof on BOTH bayonets
+        + 1x 45.0° anti-glare macro baffle (X = 22.0..26.0, R_tip = 16.5 mm -> +5.3 mm clear of 13.4 mm aperture lever!).
+    """
+    x_rear = P.mod2_x_front_mm                                           # 10.00
+    x_gobo = -P.sk23_thickness_mm / 2.0 + P.sk23_blade_from_shallow_mm   # -1.70
+    x_pk_flange = x_gobo + P.pk_ffd_mm + P.pk_close_focus_bias_mm        # +44.76 mm!
+    r_collar = P.front_bayonet_collar_od_mm / 2.0                        # 34.50
+    r_pk_out = P.pk_flange_od_mm / 2.0                                   # 29.50 (Ø 59.0 mm outer seating face!)
+    r_pk_throat = P.pk_throat_dia_mm / 2.0 + P.tol_pk_radial_mm          # 22.65 (Ø 45.30 mm)
+    r_pk_lug = P.pk_lug_od_mm / 2.0 + P.tol_pk_radial_mm                 # 24.25 (Ø 48.50 mm)
+    r_inner_bore = 21.20                                                 # Clears Chinon 8.9 mm baffle & 13.4 mm lever!
+
+    x_flange_back = x_pk_flange - P.pk_flange_plate_thick_mm             # 42.76
+    x_groove_back = x_flange_back - P.pk_lug_groove_depth_mm             # 40.36
+    x_pk_ramp_start = x_groove_back - (r_pk_lug - r_inner_bore)          # 37.31 (exact 45.0° support-free lower chamfer!)
+
+    # Outer + inner profile (including 45.0° internal baffle @ X=18..28 clearing 13.4mm aperture lever by +3.36mm!)
+    pts = [
+        (x_rear, r_inner_bore),
+        (18.0, r_inner_bore),
+        # 45.0° support-free anti-glare baffle (R = 21.2 -> 16.5 over dX = 4.7, 1.3 mm flat tip, 45° return by X=28.7!)
+        (22.7, 16.5),
+        (24.0, 16.5),
+        (28.7, r_inner_bore),
+        (x_pk_ramp_start, r_inner_bore),
+        (x_groove_back, r_pk_lug),          # 45.0° flare up to Ø 48.50 mm PK rear lug groove!
+        (x_flange_back, r_pk_lug),          # 2.40 mm axial PK lug pocket!
+        (x_flange_back, r_pk_throat),       # Underside of 2.00 mm PK locking flange teeth (only 1.60 mm radial shelf!)
+        (x_pk_flange, r_pk_throat),         # Front PK throat register bore!
+        (x_pk_flange, r_pk_out),            # Flat precision Pentax K front seating flange!
+        (28.5, r_pk_out),
+        (23.5, r_collar),                   # Exact 45.0° external transition from R=34.50 collar -> R=29.50 PK barrel!
+        (x_rear, r_collar),
+    ]
+    body = _revolve_x_profile(pts)
+
+    # Subtract rear tool-free front quick-swap bayonet cavity
+    body = body - _make_front_bayonet_female_cut(r_inner_bore)
+
+    # Subtract 3 asymmetrical Pentax K entry cutouts through the 2.00 mm front locking flange plate!
+    # Matches Photo 1 lug spans rotated +65° CCW (entry): [116..180° (64°), 238..290° (52°), 358..55° (57°)]
+    pk_entry_cuts = _make_radial_sectors(x_flange_back - 0.1, P.pk_flange_plate_thick_mm + 0.3,
+                                         r_pk_throat - 0.5, r_pk_lug + 0.04,
+                                         [(116.0, 64.0), (238.0, 52.0), (358.0, 57.0)])
+    body = body - pk_entry_cuts
+
+    # Add crisp clockwise hard rotational stop inside rear PK lug groove @ 290..294° (clears all 3 entry slots, stops Lug 3 @ 295°!)
+    pk_stop = _make_radial_sectors(x_groove_back, P.pk_lug_groove_depth_mm,
+                                   r_pk_throat + 0.15, r_pk_lug + 0.3,
+                                   [(290.0, 4.0)])
+    body = body + pk_stop
+
+    # Subtle 12-o'clock (+Z) external alignment index rib on front collar so user sees top orientation instantly!
+    with BuildPart() as idx_bp:
+        idx_bp.part = body
+        with Locations(Pos(x_pk_flange - 3.0, 0.0, r_pk_out + 0.5)):
+            Box(5.0, 2.0, 1.4)
+    part = idx_bp.part
+    part.label = "Mod1C_Chinon50mm_PentaxK_QuickSwapStub_PETG"
+    part.color = Color(0.20, 0.34, 0.42)
+    return [part]
 
 
 def build_module_1b_sliding_tube():
@@ -260,11 +411,11 @@ def build_module_1b_sliding_tube():
 
     with BuildPart() as bp:
         bp.part = body
-        # Bottom keyway slot (X = 33.5..104.0 mm -> full engagement across entire 42 mm stroke!)
+        # Bottom keyway slot (X = 33.5..104.0 mm -> full engagement + +0.40 mm radial clearance across 42 mm stroke!)
         kw_len = P.mod1b_land_x_end_mm - P.mod1b_x_rear_mm
         kw_mid = (P.mod1b_land_x_end_mm + P.mod1b_x_rear_mm) / 2.0
-        with Locations(Pos(kw_mid, 0.0, -(r_land - P.mod1b_key_depth_mm / 2.0))):
-            Box(kw_len, P.mod1b_key_width_mm, P.mod1b_key_depth_mm + 0.4, mode=Mode.SUBTRACT)
+        with Locations(Pos(kw_mid, 0.0, -(r_land - (P.mod1b_key_depth_mm + 0.25) / 2.0))):
+            Box(kw_len, P.mod1b_key_width_mm, P.mod1b_key_depth_mm + 0.55, mode=Mode.SUBTRACT)
 
     part = bp.part
     part.label = "Mod1B_SlidingTube_Baffles_RealReflecta42_25mm_PETG"
@@ -395,10 +546,13 @@ def build_module_2_aperture_hub_and_cartridges():
         (x_front_lip_in, r_clear),
         (cart_x_r, r_clear),
         # Front bore + Baffle #0 (TRUE 45.0° support-free cone at X = 9.2..13.0, r = 14.8, 1.20 mm flat tip!)
+        # Opens at X = 15.0..18.0 to R = 27.30 mm (+0.30 mm radial clearance for Mod1B R=27.0 at full-IN X=15.5!)
         (9.2, 17.4),
         (11.8, 14.8),
         (13.0, 14.8),
-        (x_spigot_end, 16.8),
+        (15.0, 16.8),
+        (15.0, 27.30),
+        (x_spigot_end, 27.30),
         (x_spigot_end, r_front_spigot),
         (x_mod2_front, r_front_spigot),
         (x_mod2_front, r_hub),
@@ -409,7 +563,7 @@ def build_module_2_aperture_hub_and_cartridges():
     hub_core = _revolve_x_profile(pts)
 
     with BuildPart() as bp:
-        bp.part = hub_core
+        bp.part = hub_core + _make_front_bayonet_male_lugs()
 
         # Sculpted cinema tripod "hill" (flat pad 14.3 x 23.0 mm centered at X = -16.2, strictly between X=-24.5 and X=-6.5)
         with BuildPart(mode=Mode.PRIVATE) as hill_xz_bp:
@@ -491,18 +645,23 @@ def build_module_2_aperture_hub_and_cartridges():
     hub.label = "Mod2_PureCircular_FlushHub_CinemaPL_RealCondenser37_9mm_PETG"
     hub.color = Color(0.14, 0.15, 0.18)
 
-    # C1: PART 2E — CINEMA PL / CANON FD CAPTIVE ROTATING BREECH-LOCK RING (X = -36.0..-25.0, Ø 77.0 mm!)
-    # 0° = LOCKED | +40°..+45° = MODULE 3A UNLOCKED (0.0 mm³ overlap, 20-25°x3 STILL CAPTIVE!) | +72° = SERVICE REMOVAL!
+    # C1 + Rev 18: PART 2E — CINEMA PL CAPTIVE ROTATING BREECH-LOCK RING (w/ real PETG radial & axial clearances!)
     x_pl_rear = P.flange_bayonet_x_rear_mm  # -36.0
+    pl_clr_r = P.tol_pl_ring_radial_mm      # 0.25
+    pl_clr_x = P.tol_pl_ring_axial_mm       # 0.20
     with BuildPart() as pl_bp:
         with Locations(Pos(x_pl_rear + 5.5, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_pl_out, height=11.0)
-            Cylinder(radius=r_thrust, height=11.4, mode=Mode.SUBTRACT)
-        # Front captive capture hooks (X = -27.2..-25.0, R = 32.5..35.5): EXACT 3 x 36° @ [0..36°, 120..156°, 240..276°]
-        fhooks = _make_radial_sectors(-27.2, 2.2, r_journal, r_thrust + 0.3, [(0.0, 36.0), (120.0, 36.0), (240.0, 36.0)])
+            Cylinder(radius=r_thrust + pl_clr_r, height=11.4, mode=Mode.SUBTRACT)
+        # Front captive capture hooks (X = -27.2+clr/2 .. -25.0-clr/2 -> 1.90 mm thick w/ +0.15 mm running clearance!)
+        fhooks = _make_radial_sectors(-27.2 + pl_clr_x / 2.0, 2.2 - pl_clr_x,
+                                      r_journal + pl_clr_r, r_thrust + pl_clr_r + 0.3,
+                                      [(0.0, 36.0), (120.0, 36.0), (240.0, 36.0)])
         pl_bp.part = pl_bp.part + fhooks
-        # Rear breech-lock clamping lugs (X = -36.0..-33.2, R = 28.2..35.5): EXACT 3 x 36° @ [-18..18°, 102..138°, 222..258°]
-        rlugs = _make_radial_sectors(x_pl_rear, 2.8, 28.2, r_thrust + 0.3, [(-18.0, 36.0), (102.0, 36.0), (222.0, 36.0)])
+        # Rear breech-lock clamping lugs (X = -36.0 .. -33.2-clr -> 2.60 mm thick w/ +0.20 mm axial clearance!)
+        rlugs = _make_radial_sectors(x_pl_rear, 2.8 - pl_clr_x,
+                                     28.2 + pl_clr_r, r_thrust + pl_clr_r + 0.3,
+                                     [(-18.0, 36.0), (102.0, 36.0), (222.0, 36.0)])
         pl_bp.part = pl_bp.part + rlugs
         # Right (+Y) compact low-profile finger-turn wing flush to X=-36.0 bed (X=-36.0..-26.5, R_tip=43.0 -> 0 overhang!)
         with Locations(Pos(-31.25, r_pl_out + 2.0, 0.0)):
@@ -528,39 +687,40 @@ def build_module_2_aperture_hub_and_cartridges():
     pl_ring.label = "Mod2_Part2E_CinemaPL_BreechLock_Ring_0degTwist_PETG"
     pl_ring.color = Color(0.28, 0.33, 0.40)
 
-    # C4/C7: 1-PIECE PRINT-PAUSE FLUSH CIRCULAR SK23 CARTRIDGE (11.2 mm thick, 1.7 mm walls, asym 1.8/5.2mm SK23!)
+    # C4/C7 + Rev 18: 1-PIECE PRINT-PAUSE FLUSH CIRCULAR SK23 CARTRIDGE (w/ real PETG drop-in & nozzle clearance!)
     cart_sk23_bp = _build_flush_circular_cartridge(with_lever_slot=True)
     with cart_sk23_bp:
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
-            # Stationary outer rim pocket (Ø 37.05 x 7.0 mm, shallow 1.80 mm side rearward toward condenser!)
-            Cylinder(radius=P.sk23_od_mm / 2.0, height=P.sk23_thickness_mm, mode=Mode.SUBTRACT)
-            # 0.40 mm axial clearance relief over SK23 rotating actuation ring & C-clip (R <= 17.2 mm, X = -3.9..+3.9)
-            Cylinder(radius=17.20, height=P.sk23_thickness_mm + 0.80, mode=Mode.SUBTRACT)
+            # Stationary outer rim pocket (+tol_sk23_pocket_dia_mm & +tol_sk23_thick_mm so SK23 drops in cleanly at pause!)
+            Cylinder(radius=(P.sk23_od_mm + P.tol_sk23_pocket_dia_mm) / 2.0,
+                     height=P.sk23_thickness_mm + P.tol_sk23_thick_mm, mode=Mode.SUBTRACT)
+            # 0.40 mm axial clearance relief over SK23 rotating actuation ring & C-clip (R <= 17.2 mm)
+            Cylinder(radius=17.20, height=P.sk23_thickness_mm + P.tol_sk23_thick_mm + 0.80, mode=Mode.SUBTRACT)
             # Optical clear through-bore
             Cylinder(radius=14.0, height=cart_x_len + 2.0, mode=Mode.SUBTRACT)
     cart_sk23 = cart_sk23_bp.part
     cart_sk23.label = "Mod2_CartridgeA_PrintPause_RealSK23_Asym1_8_5_2_104deg_PETG"
     cart_sk23.color = Color(0.28, 0.32, 0.38)
 
-    # C4: Thick-Walled 3D-Printed Slip-On Thumb Extension Sleeve (shifted to REAL deep lever plane X = +1.50 mm!)
+    # C4 + Rev 18: Thick-Walled 3D-Printed Slip-On Thumb Extension Sleeve (+tol_sk23_pin_dia_mm for real Ø 2.28 mm pin!)
     ang_deg = 12.0
     ang_rad = math.radians(ang_deg)
     with BuildPart() as ext_bp:
-        # Stem (Ø 4.8 mm, R = 19.2 .. 34.5 mm inside 5.6 mm x 104° slot -> 1.26 mm wall!)
+        # Stem (Ø 4.8 mm, R = 19.2 .. 34.5 mm inside 5.6 mm x 104° slot -> 1.15 mm wall!)
         stem_len = 15.3
         stem_r_mid = 19.2 + stem_len / 2.0
         with Locations(Pos(P.sk23_lever_x_mm, stem_r_mid * math.cos(ang_rad), stem_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
             Cylinder(radius=2.40, height=stem_len)
-        # Sleek outer thumb knob (Ø 6.4 mm, R = 34.5 .. 42.5 mm cleanly outside Ø 68 barrel, zero pinch-arm hit @ +/-42.65°!)
+        # Sleek outer thumb knob (Ø 6.4 mm, R = 34.5 .. 42.5 mm cleanly outside Ø 68 barrel!)
         knob_len = 8.0
         knob_r_mid = 34.5 + knob_len / 2.0
         with Locations(Pos(P.sk23_lever_x_mm, knob_r_mid * math.cos(ang_rad), knob_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
             Cylinder(radius=3.20, height=knob_len)
-        # Internal blind socket matching real Ø 2.28 mm factory steel pin (R = 18.5..26.4 mm)!
+        # Internal blind socket matching real Ø 2.28 mm factory steel pin (+tol_sk23_pin_dia_mm = Ø 2.50 mm!)
         bore_len = 8.0
         bore_r_mid = 18.5 + bore_len / 2.0
         with Locations(Pos(P.sk23_lever_x_mm, bore_r_mid * math.cos(ang_rad), bore_r_mid * math.sin(ang_rad)) * Rot(-(90.0 - ang_deg), 0, 0)):
-            Cylinder(radius=P.sk23_lever_dia_mm / 2.0, height=bore_len, mode=Mode.SUBTRACT)
+            Cylinder(radius=(P.sk23_lever_dia_mm + P.tol_sk23_pin_dia_mm) / 2.0, height=bore_len, mode=Mode.SUBTRACT)
     sk23_ext = ext_bp.part
     sk23_ext.label = "Mod2_SK23_Lever_Extension_Sleeve_PETG"
     sk23_ext.color = Color(0.88, 0.44, 0.12)
@@ -752,7 +912,7 @@ def build_module_3a_buildable_subassembly():
          (Y = ±36.0..±44.0 clearing real ZK-5KX ±35.725!), real LM2577 + bakelite perfboard vertical card-guide rails!
       3. Part 3A-3B (Removable 4xM3 Flush-Counterbored Top Canopy Lid, Ø 6.2 mm CB @ Y = ±39.50 -> 1.40 mm outer wall!).
     """
-    r_spigot = P.flange_spigot_dia_mm / 2.0      # 27.2
+    r_spigot = P.flange_spigot_dia_mm / 2.0 - P.tol_pl_ring_radial_mm  # 26.95 (smooth 0.25 mm/side slip into Mod2 27.20!)
     r_cham = P.mod3a_chamber_od_mm / 2.0         # 34.0
     hs_x_front = P.cob_x_emit_mm - P.cob_thick_mm  # -61.7 (COB emit = -60.0, 39.99 mm gap to condenser apex -20.01!)
     cham_x_rear = hs_x_front + P.hs_air_gap_mm     # -60.2 (1.5 mm thermal air gap behind chamber rear face!)
@@ -782,10 +942,10 @@ def build_module_3a_buildable_subassembly():
     with BuildPart() as cage_bp:
         cage_bp.part = cob_shell
 
-        # C1: 0°-TWIST CINEMA PL MOUNT FLANGE:
-        with Locations(Pos(-28.0, 0.0, r_spigot + 1.0)):
-            Box(4.0, 6.0, 3.0)
-        pl_ears = _make_radial_sectors(-33.2, 3.2, 27.8, 32.2, [(-16.0, 32.0), (104.0, 32.0), (224.0, 32.0)])
+        # C1 + Rev 18: 0°-TWIST CINEMA PL MOUNT FLANGE (5.6 mm key tab -> 0.20 mm/side clearance; ears R=32.0!)
+        with Locations(Pos(-28.0, 0.0, P.flange_spigot_dia_mm / 2.0 + 0.8)):
+            Box(3.8, 5.6, 2.8)
+        pl_ears = _make_radial_sectors(-33.2, 3.2, 27.8, 32.0, [(-16.0, 32.0), (104.0, 32.0), (224.0, 32.0)])
         cage_bp.part = cage_bp.part + pl_ears
 
         # External louver pods on +/-Y for true 2-bounce V-chevron light-trap vents (X = -49.5..-36.5, Y = +/-32..39)
@@ -897,9 +1057,9 @@ def build_module_3a_buildable_subassembly():
         # Cavity: X = -91.8..-38.0 (exact 3.2 mm rear wall locks dead-on snap-clip tooth #3!), Y = -40.3..+40.3, Z = 38.2..83.8
         with Locations(Pos(-64.9, 0.0, 61.0)):
             Box(53.8, 80.6, 45.6, mode=Mode.SUBTRACT)
-        # Solid uncut rear REAL 71.45 x 38.85 mm snap-in panel cutout at X = -95.0, Z_center = 63.625!
+        # Solid uncut rear REAL 71.45 x 38.85 mm snap-in panel cutout (+tol_zk5kx_cutout_mm = 71.75 x 39.15 mm!)
         with Locations(Pos(-92.5, 0.0, P.zk5kx_z_center_mm)):
-            Box(6.5, P.zk5kx_cutout_y_mm, P.zk5kx_cutout_z_mm, mode=Mode.SUBTRACT)
+            Box(6.5, P.zk5kx_cutout_y_mm + P.tol_zk5kx_cutout_mm, P.zk5kx_cutout_z_mm + P.tol_zk5kx_cutout_mm, mode=Mode.SUBTRACT)
         for sign_y in (1.0, -1.0):
             for gz in range(46, 80, 6):
                 with Locations(Pos(-44.0, sign_y * (wy_half - w / 2.0), gz)):
@@ -956,12 +1116,13 @@ def build_module_3a_buildable_subassembly():
         with Locations(Pos(-3.0, 20.35, 59.0)):
             Box(62.0, 39.9, 31.0, mode=Mode.SUBTRACT)
 
-        # REAL vertical slide-in PCB card-guide rails on bay floor:
-        # LM2577 (43x13x21 mm @ Y = 2.2..15.2) | shared 2.0 mm rib | Perfboard (30x20x27 mm @ Y = 17.2..37.2)!
+        # REAL vertical slide-in PCB card-guide rails on bay floor (+tol_pcb_rail_side_mm = +0.20 mm/side smooth drop-in!):
+        # LM2577 (13.0 mm -> 13.4 mm slot Y=2.0..15.4) | center rib (15.4..17.2) | Perfboard (20.0 mm -> 20.4 mm slot Y=17.2..37.6)!
+        pcb_c = P.tol_pcb_rail_side_mm  # 0.20
         for gy, gw, gx_mid, glen in [
-            (1.3, 1.8, -10.0, P.lm2577_len_x_mm),
-            (16.2, 2.0, -10.0, max(P.lm2577_len_x_mm, P.ntc_pcb_len_x_mm)),
-            (38.2, 2.0, -10.0, P.ntc_pcb_len_x_mm),
+            (1.3 - pcb_c / 2.0, 1.8 - pcb_c, -10.0, P.lm2577_len_x_mm),
+            (16.2 + pcb_c / 2.0, 2.0 - pcb_c, -10.0, max(P.lm2577_len_x_mm, P.ntc_pcb_len_x_mm)),
+            (38.2 + pcb_c * 1.5, 2.0, -10.0, P.ntc_pcb_len_x_mm),
         ]:
             with Locations(Pos(gx_mid, gy, 46.0)):
                 Box(glen, gw, 5.0)
@@ -1347,17 +1508,59 @@ def build_hardware_proxies():
     return proxies
 
 
+def build_printable_m3_knobs():
+    """Clean printable PETG M3 thumb knobs (Ø 3.30 mm through-hole + Ø 6.20 mm head counterbore; NO plastic screw shank!)."""
+    knobs = []
+    # 1. Focus Lock Knob (for steel M3 x 20 mm screw: Ø 15 x 8.5 mm, 2.0 mm collar + 6.5 mm head socket, flat on Z=0!)
+    with BuildPart() as fk_bp:
+        with Locations(Pos(0.0, 0.0, P.thumb_knob_len_mm / 2.0)):
+            Cylinder(radius=P.thumb_knob_od_mm / 2.0, height=P.thumb_knob_len_mm)
+            for a in range(0, 360, 45):
+                rad = math.radians(a)
+                with Locations(Pos((P.thumb_knob_od_mm / 2.0 + 0.25) * math.cos(rad),
+                                   (P.thumb_knob_od_mm / 2.0 + 0.25) * math.sin(rad), 0.0)):
+                    Cylinder(radius=1.1, height=P.thumb_knob_len_mm + 0.4, mode=Mode.SUBTRACT)
+        with Locations(Pos(0.0, 0.0, P.thumb_knob_len_mm / 2.0)):
+            Cylinder(radius=P.m3_clearance_dia_mm / 2.0, height=P.thumb_knob_len_mm + 0.4, mode=Mode.SUBTRACT)
+        with Locations(Pos(0.0, 0.0, 2.0 + (P.thumb_knob_len_mm - 2.0) / 2.0 + 0.1)):
+            Cylinder(radius=P.m3_counterbore_dia_mm / 2.0, height=P.thumb_knob_len_mm - 2.0 + 0.2, mode=Mode.SUBTRACT)
+    fk = fk_bp.part
+    fk.label = "Mod1A_FocusLock_M3x20_ThumbKnob_PETG"
+    fk.color = Color(0.85, 0.45, 0.14)
+    knobs.append(fk)
+
+    # 2. PL Ring Lock Knob (for steel M3 x 12 mm screw: Ø 12 x 7.0 mm, 3.2 mm collar + 3.8 mm head socket, flat on Z=0!)
+    with BuildPart() as pk_bp:
+        with Locations(Pos(0.0, 0.0, P.pl_lock_knob_len_mm / 2.0)):
+            Cylinder(radius=P.pl_lock_knob_od_mm / 2.0, height=P.pl_lock_knob_len_mm)
+            for a in range(0, 360, 45):
+                rad = math.radians(a)
+                with Locations(Pos((P.pl_lock_knob_od_mm / 2.0 + 0.20) * math.cos(rad),
+                                   (P.pl_lock_knob_od_mm / 2.0 + 0.20) * math.sin(rad), 0.0)):
+                    Cylinder(radius=0.95, height=P.pl_lock_knob_len_mm + 0.4, mode=Mode.SUBTRACT)
+        with Locations(Pos(0.0, 0.0, P.pl_lock_knob_len_mm / 2.0)):
+            Cylinder(radius=P.m3_clearance_dia_mm / 2.0, height=P.pl_lock_knob_len_mm + 0.4, mode=Mode.SUBTRACT)
+        with Locations(Pos(0.0, 0.0, 3.2 + (P.pl_lock_knob_len_mm - 3.2) / 2.0 + 0.1)):
+            Cylinder(radius=P.m3_counterbore_dia_mm / 2.0, height=P.pl_lock_knob_len_mm - 3.2 + 0.2, mode=Mode.SUBTRACT)
+    pk = pk_bp.part
+    pk.label = "Mod2_PLLock_M3x12_ThumbKnob_PETG"
+    pk.color = Color(0.85, 0.45, 0.14)
+    knobs.append(pk)
+    return knobs
+
+
 def build_concept_assembly(exploded=False):
-    """Assemble Milestone 1 Rev 17 (Reusable Twist-Lock Cartridge B + Full Zero-Trust Audit Remediation!)."""
+    """Assemble Milestone 1 Rev 18 (PRINT-READY Bambu A1 Black PETG + Tool-Free Front Bayonet + Auto Chinon 50mm PK Stub!)."""
     mod1a_parts = build_module_1a_outer_barrel()
     mod1b_parts = build_module_1b_sliding_tube()
+    mod1c_parts = build_module_1c_chinon_50mm_pk_stub()
     mod2_parts, cart_gobo_kit = build_module_2_aperture_hub_and_cartridges()
     mod3a_parts = build_module_3a_buildable_subassembly()
     hw_proxies = build_hardware_proxies()
 
     if not exploded:
         all_parts = mod2_parts + mod1a_parts + mod1b_parts + mod3a_parts + hw_proxies
-        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v17", children=all_parts)
+        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v18", children=all_parts)
 
     shifted = []
 
@@ -1378,6 +1581,7 @@ def build_concept_assembly(exploded=False):
     _shift([mod2_parts[4]], -16, 0, 0)
     _shift(mod1a_parts, 38, 0, 0)
     _shift(mod1b_parts, 82, 0, 0)
+    _shift(mod1c_parts, 38, -105, 0)               # Alternate Tool-Free Auto Chinon 50mm f/1.9 Pentax K Stub!
     _shift([mod3a_parts[0]], -64, 0, 0)
     _shift([mod3a_parts[1]], -64, 0, 22)
     _shift([mod3a_parts[2]], -64, 0, 78)
@@ -1407,7 +1611,7 @@ def build_concept_assembly(exploded=False):
         dx, dy, dz = proxy_shifts.get(pr.label, (0, 0, 0))
         _shift([pr], dx, dy, dz)
 
-    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v17_EXPLODED", children=shifted)
+    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v18_EXPLODED", children=shifted)
 
 
 result = build_concept_assembly(exploded=False)

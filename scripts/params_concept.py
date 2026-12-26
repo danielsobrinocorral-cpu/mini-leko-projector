@@ -1,23 +1,17 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 17 — Reusable Twist-Lock Cartridge B + Full Zero-Trust Audit Remediation!)
+CONCEPT MOCKUP PARAMETERS (Rev 18 — PRINT-READY Bambu Lab A1 Black PETG + Tool-Free Swappable Front Bayonet + Auto Chinon 50mm f/1.9 PK Stub!)
 Milestone 1 Mini Leko Projector
 
-TOLERANCE POLICY (LOCKED PER USER):
-  - All mating clearances stay at EXACT NOMINAL (0.00 mm) until Phase 4 test-slice stage!
-  - ALL 11 active tol_* knobs below are wired directly into scripts/build_concept_mockup.py (0 unused fields).
-
-REV 17 UPDATES (2026-12-26 — Reusable Gobo Cartridge B + Full Zero-Trust Audit Fixes):
-  - CART-B: Replaced monolithic 1-piece Cartridge B with 3-piece Reusable Twist-Lock Bayonet Holder
-    (`Mod2_CartridgeB_ReusableGoboHolder`, `Mod2_CartridgeB_TwistLock_GoboRetainerRing`, and flat
-    `Ø 34.0 x 1.00 mm` ~0.85 g swappable gobo discs parfocal at X = -1.70 mm w/ SK23 blades; 360° rotatable,
-    100% support-free 45° rear flare & bayonet ramp, single-applied radial clearance + true axial twist clearance!).
-  - WATERTIGHT: Extended cartridge detent leaf-spring arm root 1.5 mm into body (Y=-9.5) -> 100% watertight STLs (0 non-manifold edges!).
-  - PL-LOCK: Centered PL ring M3x12 lock boss & screw at X = -28.60 mm (dead-center on Mod2 X=-30.0..-27.2 thrust lug!)
-    and extended PL ring boss & finger wing flush to X = -36.0 mm build plate (0 horizontal overhang!).
-  - LID-CB: Shifted front canopy lid bosses & Ø 6.2x3.0 mm CBs 1.5 mm rearward (X = 22.5 -> 21.0 mm -> +0.90 mm clear of 45° front bevel!).
-  - MOD1A-DFM: Added 45° support-free underside gusset beneath Mod1A focus-lock clamp ear (eliminates 1,269 mm² horizontal overhang!).
-  - Retained from Rev 15–16: 40.0 mm locked COB gap (cob_x_emit_mm = -60.0), Ø 48x3.0 mm Reflecta collar relief, 88.0 mm canopy,
-    unified 13x M3 x Ø 4.5 mm mixed-length inserts (11x M3x8, 1x M3x12, 1x M3x20), open wire paths, true 45° baffles B0–B2.
+REV 18 UPDATES (2026-12-26 — 48h Print-Ready Release + Tool-Free Front Lens Swap):
+  - FRONT-BAYONET: Upgraded Mod2 <-> Mod1A/Mod1C joint at X = +10.0 mm into a 100% tool-free, light-tight,
+    support-free 3-lug quick-swap bayonet (Mod2 male spigot R=29.50, 3x 36° lugs R=31.80 w/ 45° rear ramps,
+    Mod1A/Mod1C female 3x 42° entry slots + 60° twist-to-lock groove + hard stops + 45° roof!).
+  - CHINON-50MM: Added Mod1C_Chinon50mm_PentaxK_QuickSwapStub_PETG (34.76 mm stub, FFD 45.46 + 1.00 mm
+    close-focus bias -> flange at X = +44.76 mm, asymmetrical 3-lug Pentax K female bayonet calibrated to
+    user's Auto Chinon 50mm f/1.9 photos, 100% support-free, clears 13.4 mm aperture lever & 8.9 mm baffle!).
+  - PRINT-READY TOLERANCES: Enabled ALL Bambu Lab A1 Black PETG mating clearances (Reflecta bore, sliding tube,
+    condenser OD, cartridge bay, SK23 pause pocket & pin bore, PL ring & Mod3A spigot, NP-FZ100 chute & melt-in
+    Fastons, ZK-5KX cutout, PCB rails, heatsink brass pins, M3 heat-set pilots Ø 4.15 mm, Cartridge B & front bayonet!).
 """
 
 from dataclasses import dataclass
@@ -26,23 +20,31 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class ConceptParams:
     # ------------------------------------------------------------------
-    # Global / Rugged FDM Black PETG Structural Rules & Tolerance Knobs
+    # Global / Rugged FDM Black PETG Structural Rules & ACTIVE Print Tolerances (Bambu Lab A1 PETG!)
     # ------------------------------------------------------------------
     canopy_wall_mm: float = 3.2
 
-    # ALL FDM printing tolerances intentionally held at 0.00 mm (EXACT NOMINAL) per user request
-    # until remaining Batch 1/2 hardware is measured & Phase 4 test slices begin!
-    tol_reflecta_bore_dia_mm: float = 0.0      # Final target: +0.25 mm diametral
-    tol_sliding_tube_dia_mm: float = 0.0       # Final target: +0.30 mm diametral
-    tol_condenser_od_dia_mm: float = 0.0       # Final target: +0.35 mm diametral radial relief (clamped axially by bevels!)
-    tol_cartridge_slot_side_mm: float = 0.0    # Final target: +0.25 mm per side
-    tol_npfz100_chute_total_mm: float = 0.0    # Final target: +0.40 mm total (+0.20 mm/wall)
-    tol_npfz100_meltin_slot_mm: float = 0.0    # Heat-set melt-in: 0.00 to -0.05 mm vs real blade thickness!
-    tol_heatsink_pin_dia_mm: float = 0.0       # Final target: +0.20 mm diametral for Ø 2.40 mm brass-pin sockets!
-    tol_m3_insert_undersize_mm: float = 0.0    # Final target: -0.35 mm (Ø 4.15 mm PETG pilot for Ø 4.50 mm knurl OD!)
-    tol_gobo_disc_dia_mm: float = 0.0          # Final target: +0.30 mm diametral clearance on Ø 34.0 mm gobo pocket
-    tol_gobo_disc_thick_mm: float = 0.0        # Final target: +0.25 mm axial bayonet groove clearance (lugs twist freely while disc stays seated!)
-    tol_gobo_ring_radial_mm: float = 0.0       # Final target: +0.25 mm single-applied radial clearance on bayonet pocket (0.25 mm/side!)
+    # ALL Bambu Lab A1 Black PETG printing tolerances ENABLED (Rev 18 Print-Ready!)
+    tol_reflecta_bore_dia_mm: float = 0.25      # Ø 42.50 mm bore for Ø 42.25 mm Reflecta barrel
+    tol_sliding_tube_dia_mm: float = 0.30       # Ø 54.30 mm bore for Ø 54.00 mm Mod1B sliding barrel
+    tol_condenser_od_dia_mm: float = 0.35       # Ø 38.25 mm radial glass relief (clamped axially by bevels!)
+    tol_cartridge_slot_side_mm: float = 0.25    # +0.25 mm/side on Mod2 drop-in cartridge bay & labyrinth
+    tol_sk23_pocket_dia_mm: float = 0.35        # Ø 37.40 mm easy drop-in during Pause-at-Layer for Ø 37.05 SK23!
+    tol_sk23_thick_mm: float = 0.20             # 7.20 mm pocket height so nozzle never clips steel SK23 rim!
+    tol_sk23_pin_dia_mm: float = 0.22           # Ø 2.50 mm slip-on socket for Ø 2.28 mm SK23 lever pin!
+    tol_pl_ring_radial_mm: float = 0.25         # +0.25 mm/side smooth rotation on Cinema PL ring & Mod3A spigot!
+    tol_pl_ring_axial_mm: float = 0.20          # +0.20 mm axial running clearance on PL ring hooks & lugs!
+    tol_front_bayonet_radial_mm: float = 0.25   # +0.25 mm/side radial clearance on Mod2 <-> Mod1A/1C front bayonet!
+    tol_front_bayonet_axial_mm: float = 0.25    # +0.25 mm axial groove clearance on Mod2 <-> Mod1A/1C front bayonet!
+    tol_npfz100_chute_total_mm: float = 0.40    # +0.40 mm total (+0.20 mm/wall) smooth vertical battery drop-in!
+    tol_npfz100_meltin_slot_mm: float = -0.04   # 0.36 mm heat-set melt-in slit for 0.40 mm brass Faston blades!
+    tol_zk5kx_cutout_mm: float = 0.30           # 71.75 x 39.15 mm easy snap-in for 71.45 x 38.85 mm ZK-5KX body!
+    tol_pcb_rail_side_mm: float = 0.20          # +0.20 mm/side on LM2577 & bakelite perfboard vertical slots!
+    tol_heatsink_pin_dia_mm: float = 0.20       # Ø 2.60 mm sockets for Ø 2.40 mm brass heatsink pins!
+    tol_m3_insert_undersize_mm: float = -0.35   # Ø 4.15 mm PETG heat-set pilot for Ø 4.50 mm knurled M3 inserts!
+    tol_gobo_disc_dia_mm: float = 0.30          # Ø 34.30 mm pocket for Ø 34.00 mm flat gobo discs
+    tol_gobo_disc_thick_mm: float = 0.25        # +0.25 mm axial bayonet groove clearance on Cartridge B
+    tol_gobo_ring_radial_mm: float = 0.25       # +0.25 mm/side radial clearance on Cartridge B bayonet ring
 
     # Condenser zero-rattle axial clamp take-up gap (outer M3 flange sits 0.80 mm behind seat shoulder!)
     condenser_clamp_takeup_gap_mm: float = 0.80
@@ -88,8 +90,20 @@ class ConceptParams:
     mod2_x_front_mm: float = 10.0
     mod2_x_rear_mm: float = -30.0
     mod2_od_mm: float = 68.0
-    mod2_front_spigot_od_mm: float = 58.0
-    mod2_front_spigot_len_mm: float = 5.0
+    mod2_front_spigot_od_mm: float = 59.0      # R = 29.50 mm -> 2.20 mm wall around R=27.30 inner bore!
+    mod2_front_spigot_len_mm: float = 8.0      # X = 10.0 .. 18.0 mm (lugs X=15.0..18.0 w/ 45° support-free rear ramp!)
+    front_bayonet_lug_od_mm: float = 63.6      # R_lug = 31.80 mm (+2.30 mm radial hook; Mod1A/1C collar R=34.50 -> 2.45 mm wall!)
+    front_bayonet_collar_od_mm: float = 69.0   # R = 34.50 mm flush rear collar on Mod1A & Mod1C (tapers at 45° to barrel!)
+
+    # Module 1C: Tool-Free Auto Chinon 50mm f/1.9 Pentax K (PK) Quick-Swap Stub (calibrated to user's Wallapop photos!)
+    pk_ffd_mm: float = 45.46                   # Official Pentax K Flange Focal Distance
+    pk_close_focus_bias_mm: float = 1.00       # +1.0 mm portrait bias -> sharp focus ~2.55 m down to ~0.50 m!
+    pk_throat_dia_mm: float = 44.80            # Lens chrome spigot OD (photo-calibrated 44.8/48.0/55.5 mm!)
+    pk_lug_od_mm: float = 48.00                # Lens 3-lug outer diameter
+    pk_flange_od_mm: float = 59.00             # Outer seating ring matching Chinon Ø 55.5..59 mm mount flange
+    pk_flange_plate_thick_mm: float = 2.00     # Female bayonet locking flange plate thickness
+    pk_lug_groove_depth_mm: float = 2.40       # Clears ~2.0 mm chrome bayonet lugs cleanly behind flange plate
+    tol_pk_radial_mm: float = 0.25             # +0.25 mm/side radial clearance on printed PK throat & lug groove!
 
     # 1/4"-20 sculpted cinema tripod hill ONLY (strictly ahead of PL ring X=-25.0 & behind cartridge X=-6.5!)
     # Flat anti-twist base pad is 14.3 x 23.0 mm centered at X = -16.2 mm.
