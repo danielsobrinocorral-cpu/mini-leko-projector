@@ -1,17 +1,20 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 18 — PRINT-READY Bambu Lab A1 Black PETG + Tool-Free Swappable Front Bayonet + Auto Chinon 50mm f/1.9 PK Stub!)
+CONCEPT MOCKUP PARAMETERS (Rev 19 — Print-Ready Bambu Lab A1 Black PETG + CW-Locking Detent Front Bayonet + Fixed Chinon 50mm PK Stub!)
 Milestone 1 Mini Leko Projector
 
-REV 18 UPDATES (2026-12-26 — 48h Print-Ready Release + Tool-Free Front Lens Swap):
-  - FRONT-BAYONET: Upgraded Mod2 <-> Mod1A/Mod1C joint at X = +10.0 mm into a 100% tool-free, light-tight,
-    support-free 3-lug quick-swap bayonet (Mod2 male spigot R=29.50, 3x 36° lugs R=31.80 w/ 45° rear ramps,
-    Mod1A/Mod1C female 3x 42° entry slots + 60° twist-to-lock groove + hard stops + 45° roof!).
-  - CHINON-50MM: Added Mod1C_Chinon50mm_PentaxK_QuickSwapStub_PETG (34.76 mm stub, FFD 45.46 + 1.00 mm
-    close-focus bias -> flange at X = +44.76 mm, asymmetrical 3-lug Pentax K female bayonet calibrated to
-    user's Auto Chinon 50mm f/1.9 photos, 100% support-free, clears 13.4 mm aperture lever & 8.9 mm baffle!).
-  - PRINT-READY TOLERANCES: Enabled ALL Bambu Lab A1 Black PETG mating clearances (Reflecta bore, sliding tube,
-    condenser OD, cartridge bay, SK23 pause pocket & pin bore, PL ring & Mod3A spigot, NP-FZ100 chute & melt-in
-    Fastons, ZK-5KX cutout, PCB rails, heatsink brass pins, M3 heat-set pilots Ø 4.15 mm, Cartridge B & front bayonet!).
+REV 19 UPDATES (2026-12-26 — Resolves All Rev 18 Zero-Trust Audit Findings: CRIT-1..4, MED-1..4, LOW-1):
+  - CRIT-1 (FRONT-BAYONET): Flipped Mod2 <-> Mod1A/Mod1C bayonet to CLOCKWISE-to-lock (+60° CCW insert, -60° CW lock
+    into hard stop at 0° upright so mounting a Pentax K lens drives Mod1C INTO its stop!) + added 3-point tactile
+    45°-ramped radial click-detents (front_bayonet_detent_protrusion_mm = 0.35 mm, +0.10 mm drag, 0.0000 mm³ locked!).
+  - CRIT-2/3 (CHINON-50MM PRE-CALIPER PROTOTYPE): Set pk_close_focus_bias_mm = 0.00 mm (exact 45.46 mm FFD -> full
+    0.45 m to infinity sharp projection), updated pk_lug_od_mm = 48.60 mm & pk_flange_plate_thick_mm = 1.70 mm, and
+    removed the dead/erased internal baffle profile from Mod1C. Verify TS02 on calipers once Chinon 50mm arrives!
+  - CRIT-4 (HEX-SOCKET KNOBS): Replaced smooth Ø 6.20 mm round bores in printable M3 thumb knobs with anti-rotation
+    5.65 mm AF hexagonal sockets (m3_hex_socket_af_mm; DIN 933 drops in tool-free, DIN 912/7985 locks w/ 1 drop CA).
+  - MED-1 (MOD1A-DFM): Replaced 81.5° Mod1A flex groove overhang with a 45.0° support-free upper ramp.
+  - MED-3 (PCB-RAILS): Centered BOTH LM2577 and Bakelite perfboard rail slots symmetrically (+0.20 mm/side).
+  - MED-4 (REPRODUCIBLE EXPORT): Added scripts/export_print_stls.py -> cad/print_stls_rev19/ + PRINT_GUIDE_BAMBU_A1.md.
+  - LOW-1 (SK23-SLEEVE): Thickened SK23 lever extension sleeve stem OD Ø 4.80 -> Ø 5.00 mm (1.25 mm wall!).
 """
 
 from dataclasses import dataclass
@@ -94,14 +97,15 @@ class ConceptParams:
     mod2_front_spigot_len_mm: float = 8.0      # X = 10.0 .. 18.0 mm (lugs X=15.0..18.0 w/ 45° support-free rear ramp!)
     front_bayonet_lug_od_mm: float = 63.6      # R_lug = 31.80 mm (+2.30 mm radial hook; Mod1A/1C collar R=34.50 -> 2.45 mm wall!)
     front_bayonet_collar_od_mm: float = 69.0   # R = 34.50 mm flush rear collar on Mod1A & Mod1C (tapers at 45° to barrel!)
+    front_bayonet_detent_protrusion_mm: float = 0.35  # 3x tactile click-detent bumps (R=29.85, +0.10 mm drag, snaps into R=30.15 pocket!)
 
-    # Module 1C: Tool-Free Auto Chinon 50mm f/1.9 Pentax K (PK) Quick-Swap Stub (calibrated to user's Wallapop photos!)
+    # Module 1C: Tool-Free Auto Chinon 50mm f/1.9 Pentax K (PK) Quick-Swap Stub [PRE-CALIPER PROTOTYPE — verify TS02 on arrival!]
     pk_ffd_mm: float = 45.46                   # Official Pentax K Flange Focal Distance
-    pk_close_focus_bias_mm: float = 1.00       # +1.0 mm portrait bias -> sharp focus ~2.55 m down to ~0.50 m!
-    pk_throat_dia_mm: float = 44.80            # Lens chrome spigot OD (photo-calibrated 44.8/48.0/55.5 mm!)
-    pk_lug_od_mm: float = 48.00                # Lens 3-lug outer diameter
+    pk_close_focus_bias_mm: float = 0.00       # Exact 45.46 mm FFD -> full 0.45 m to infinity sharp focus!
+    pk_throat_dia_mm: float = 44.80            # Lens chrome spigot OD (photo-calibrated 44.8 mm; caliper-verify!)
+    pk_lug_od_mm: float = 48.60                # Real Pentax K 3-lug OD (~48.5-48.6 mm -> Ø 49.10 mm groove w/ +0.25/side!)
     pk_flange_od_mm: float = 59.00             # Outer seating ring matching Chinon Ø 55.5..59 mm mount flange
-    pk_flange_plate_thick_mm: float = 2.00     # Female bayonet locking flange plate thickness
+    pk_flange_plate_thick_mm: float = 1.70     # Real Pentax K body flange plate (~1.6-1.75 mm; caliper-verify!)
     pk_lug_groove_depth_mm: float = 2.40       # Clears ~2.0 mm chrome bayonet lugs cleanly behind flange plate
     tol_pk_radial_mm: float = 0.25             # +0.25 mm/side radial clearance on printed PK throat & lug groove!
 
@@ -239,6 +243,7 @@ class ConceptParams:
     m3_insert_len_mm: float = 5.0         # Nominal CAD proxy length (pockets accept 3/4/5/6 mm randomly!)
     m3_clearance_dia_mm: float = 3.30
     m3_counterbore_dia_mm: float = 6.20   # Clears both DIN 912 Allen (5.5) & DIN 7985 Phillips (5.6-6.0)!
+    m3_hex_socket_af_mm: float = 5.65     # Anti-rotation hex pocket for printable M3 thumb knobs (DIN 933 5.5 mm AF slip-fit!)
     thumb_knob_od_mm: float = 15.0        # Beefy Ø 15 x 8.5 mm M3 focus lock thumb knob!
     thumb_knob_len_mm: float = 8.5
     pl_lock_knob_od_mm: float = 12.0      # Compact Ø 12 x 7 mm M3 PL lock knob (clears Tripod -42 & Tray +35 @ +45°!)
