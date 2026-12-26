@@ -1,4 +1,4 @@
-"""Generate the updated Workshop & Electronics PDF Guide (Rev 16 — 2026-12-24).
+"""Generate the updated Workshop & Electronics PDF Guide (Rev 17 — 2026-12-26).
 
 Outputs:
     docs/references/Guía de Montaje Físico, Cableado y Mediciones — Módulo COB 12,4 W.pdf
@@ -24,7 +24,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     @top-center { content: none; }
     @top-right { content: none; }
     @bottom-left {
-      content: "Guía de Montaje Físico y Electrónica — Módulo COB 12,4 W (Mini Leko · Rev. 16)";
+      content: "Guía de Montaje Físico y Electrónica — Módulo COB 12,4 W (Mini Leko · Rev. 17)";
       font-family: "Segoe UI", Arial, sans-serif;
       font-size: 7.5pt;
       color: #6b7280;
@@ -206,7 +206,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 </div>
 
 <p>
-  Esta guía reúne el montaje y estado real del <b>Módulo 3A</b> del proyector Mini Leko (<b>Rev 16</b>): disipador Pentium III <b>entero sin cortar</b> (4 pines de latón de fábrica + ventilador enrasado, <b>sin rejilla trasera</b>), pegado del LED COB (<code>LES Ø 9,3 mm</code> verificado, <b>distancia óptica bloqueada en <code>40,0 mm</code></b>), NTC de <code>10 kΩ</code> en el <b>valle central bajo el cubo del ventilador</b>, calibración de <code>LM2577</code> a <b><code>15,3 V</code></b>, placa perforada de baquelita soldada a mano (<code>30×27×20 mm</code>), chasis dorsal de <code>88,0 mm</code> con <b><code>13× insertos M3 × Ø 4,5 mm</code></b> y prueba de resistencia térmica superada (<b>37 min sin ventilador → máx. 45 °C</b>).
+  Esta guía reúne el montaje y estado real del <b>Módulo 3A</b> del proyector Mini Leko (<b>Rev 17</b>): disipador Pentium III <b>entero sin cortar</b> (4 pines de latón de fábrica + ventilador enrasado, <b>sin rejilla trasera</b>), pegado del LED COB (<code>LES Ø 9,3 mm</code> verificado, <b>distancia óptica bloqueada en <code>40,0 mm</code></b>), NTC de <code>10 kΩ</code> en el <b>valle central bajo el cubo del ventilador</b>, calibración de <code>LM2577</code> a <b><code>15,3 V</code></b>, placa perforada de baquelita soldada a mano (<code>30×27×20 mm</code>), chasis dorsal de <code>88,0 mm</code> con <b><code>13× insertos M3 × Ø 4,5 mm</code></b>, portagobos reutilizable <code>Cartucho B</code> (discos <code>Ø 34,0 × 1,00 mm</code>) y prueba de resistencia térmica superada (<b>37 min sin ventilador → máx. 45 °C</b>).
 </p>
 
 <h2>1. Componentes principales y lista de materiales</h2>
@@ -292,8 +292,8 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     <tr>
       <td><b>Contactos batería <code>NP-FZ100</code></b></td>
       <td><b><code>TERMINAL FASTON 2,8 mm HEMBRA LATÓN</code></b> (<b><code>0,40 × 6,0 × 4,40 mm</code></b> sin recortar, fundidos en calor en el suelo con rebaje de <code>1,25 mm</code> en la pared plana; termorretráctil ya hecha).</td>
-      <td>Conectrol</td>
-      <td>~0,25 €</td>
+      <td>En casa (Conectrol)</td>
+      <td>0,00 €</td>
     </tr>
     <tr>
       <td><b>Omitidos (decisión cerrada)</b></td>
@@ -323,7 +323,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 <h2>3. Cableado seguro y controlador suave (Topología Source Follower)</h2>
 
 <div class="callout-danger">
-  <b>REGLA CRÍTICA DE CABLEADO (DISEÑO SIN INTERRUPTOR):</b> Nunca conectes el ventilador ni el circuito regulador a la salida de <code>35 V</code> del <code>ZK-5KX</code>. Bifurca la alimentación directamente desde los contactos de la batería <code>NP-FZ100</code> (<code>7,2–8,4 V</code>): una rama entra directa a <code>IN+ / IN−</code> del <code>ZK-5KX</code> (programado en <b><code>LVP = 6,2 V</code></b> y arranque <b><code>OFF</code></b>) y la otra rama entra al elevador <code>LM2577</code> (calibrado antes en vacío a <b><code>15,3 V</code></b>) para el controlador del ventilador.
+  <b>REGLA CRÍTICA DE CABLEADO (DISEÑO SIN INTERRUPTOR):</b> Nunca conectes el ventilador ni el circuito regulador a la salida de <code>35 V</code> del <code>ZK-5KX</code>. Bifurca la alimentación directamente desde los contactos de la batería <code>NP-FZ100</code> (<code>7,2–8,4 V</code>): una rama entra directa a <code>IN+ / IN−</code> del <code>ZK-5KX</code> (programado en <b><code>LVP = 6,2 V</code></b> y arranque <b><code>OFF</code></b>) y la otra rama entra al elevador <code>LM2577</code> (calibrado antes en vacío a <b><code>15,3 V</code></b>) para el controlador del ventilador. <b>Nota de seguridad: el <code>LVP = 6,2 V</code> del <code>ZK-5KX</code> solo apaga el COB; el <code>LM2577</code> + ventilador siguen consumiendo (~150–250 mA) hasta que extraes la batería <code>NP-FZ100</code>.</b>
 </div>
 
 <div class="diagram-box">
@@ -342,7 +342,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     <line x1="20" y1="22" x2="298" y2="22" stroke="#dc2626" stroke-width="3"/>
     <text x="20" y="14" font-size="9.2" font-weight="700" fill="#b91c1c">+V Batería NP-FZ100 (7,2–8,4 V · Sin interruptor)</text>
 
-    <!-- Top rail right: +14.0V LM2577 -->
+    <!-- Top rail right: +15.3V LM2577 -->
     <line x1="358" y1="22" x2="720" y2="22" stroke="#ea580c" stroke-width="3"/>
     <text x="415" y="14" font-size="9.2" font-weight="700" fill="#c2410c">+15,3 V Constantes (Salida OUT+ LM2577)</text>
 
@@ -421,7 +421,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     <text x="552" y="153" text-anchor="middle" font-size="7.6" fill="#166534">Source Follower</text>
     <text x="552" y="165" text-anchor="middle" font-size="7.2" fill="#15803d">Vfan ≈ Vg − 1,9 V</text>
 
-    <!-- Source output rail (+4.5..10.5V regulated) -->
+    <!-- Source output rail (+5.7..11.1V regulated) -->
     <line x1="594" y1="140" x2="700" y2="140" stroke="#16a34a" stroke-width="2.6"/>
     <text x="647" y="131" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803d">S (3) → +5,7..11,1 V</text>
 
@@ -486,7 +486,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
       <circle cx="40" cy="240" r="1.4"/><circle cx="70" cy="240" r="1.4"/><circle cx="100" cy="240" r="1.4"/><circle cx="130" cy="240" r="1.4"/><circle cx="160" cy="240" r="1.4"/><circle cx="190" cy="240" r="1.4"/><circle cx="220" cy="240" r="1.4"/><circle cx="250" cy="240" r="1.4"/><circle cx="280" cy="240" r="1.4"/><circle cx="310" cy="240" r="1.4"/><circle cx="340" cy="240" r="1.4"/><circle cx="370" cy="240" r="1.4"/><circle cx="400" cy="240" r="1.4"/><circle cx="430" cy="240" r="1.4"/><circle cx="460" cy="240" r="1.4"/><circle cx="490" cy="240" r="1.4"/><circle cx="520" cy="240" r="1.4"/><circle cx="550" cy="240" r="1.4"/><circle cx="580" cy="240" r="1.4"/><circle cx="610" cy="240" r="1.4"/><circle cx="640" cy="240" r="1.4"/><circle cx="670" cy="240" r="1.4"/><circle cx="700" cy="240" r="1.4"/>
     </g>
 
-    <!-- TOP RAIL (+14.0 V) -->
+    <!-- TOP RAIL (+15.3 V) -->
     <line x1="24" y1="36" x2="716" y2="36" stroke="#ea580c" stroke-width="4"/>
     <text x="370" y="25" text-anchor="middle" font-size="9.2" font-weight="700" fill="#c2410c">
       RAÍL SUPERIOR (+15,3 V): Salida OUT+ LM2577 · Hilo A NTC 10 kΩ · Pata 2 Drain (central) del IRLZ24N
@@ -513,7 +513,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     <!-- NTC Wire B -> GATE NODE (blue) -->
     <circle cx="46" cy="182" r="4.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
     <text x="57" y="186" font-size="8.4" font-weight="700" fill="#1d4ed8">Hilo B (Gate)</text>
-    <polyline points="46,186 46,216 205,216 205,198" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+    <polyline points="46,186 46,216 192,216" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
 
     <!-- ===== 2. Trimmer 3296Y 10k ===== -->
     <rect x="172" y="146" width="84" height="52" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.6"/>
@@ -642,7 +642,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
   <li style="margin-bottom:3px"><b>Paso 3 — Pegado térmico (HECHO — disipador entero sin cortar):</b> Pega el COB centrado con <code>STARS-922</code> y la <b><code>NTC 10 kΩ</code> plana en el suelo del valle de aleta central bajo el cubo del ventilador</b> (encapsulada en <code>STARS-922</code>). Conserva los 4 pines de latón de fábrica para encajar el disipador en el Módulo 3A.</li>
   <li style="margin-bottom:3px"><b>Paso 4 — Soldar la placa reguladora y comprobar continuidad:</b> Suelda según el <b>Diagrama 2</b> en tu perfboard de baquelita. Con el multímetro en pitido verifica <b>cero cortos</b> entre <code>+15,3 V</code> y <code>GND</code>, y entre <code>Source</code> y <code>GND</code>. Revisa dos veces que la <b>franja plateada del <code>1N4007</code></b> y la <b>pata larga (<code>+</code>) del <code>100 µF</code></b> vayan a <b>Source (verde)</b>.</li>
   <li style="margin-bottom:3px"><b>Paso 5 — Ajustar la curva suave en frío:</b> Conecta el <code>LM2577</code> (a <code>15,3 V</code>) a la placa en frío (~25 °C) con el ventilador enchufado. Gira el trimmer <code>3296Y</code> (~<code>10 kΩ</code>) hasta dejar un arranque en frío <b>fiable y suave</b> (<b><code>~5,7 V</code></b> en el ventilador). Al calentar la NTC con secador/dedos, acelerará progresivamente hacia <code>~9,9–11,1 V</code>.</li>
-  <li style="margin-bottom:3px"><b>Paso 6 — Uso seguro sin interruptor:</b> Para encender: inserta la <code>NP-FZ100</code> (ventilador suave, COB apagado) y pulsa <b><code>SW</code></b> en el <code>ZK-5KX</code>. Para apagar: pulsa <b><code>SW</code></b> (enfriamiento gratis 15–30 s) y <b>extrae la <code>NP-FZ100</code> hacia arriba</b> para corte total <code>0,00 mA</code>. <b>Nunca la dejes puesta toda la noche.</b></li>
+  <li style="margin-bottom:3px"><b>Paso 6 — Uso seguro sin interruptor:</b> Para encender: inserta la <code>NP-FZ100</code> (ventilador suave, COB apagado) y pulsa <b><code>SW</code></b> en el <code>ZK-5KX</code>. Para apagar: pulsa <b><code>SW</code></b> (enfriamiento gratis 15–30 s) y <b>extrae la <code>NP-FZ100</code> hacia arriba</b> para corte total <code>0,00 mA</code>. <b>El <code>LVP = 6,2 V</code> del <code>ZK-5KX</code> solo apaga el COB (no desconecta el <code>LM2577</code> + ventilador) — nunca dejes la batería puesta tras el corte ni toda la noche.</b></li>
 </ol>
 
 <h3 style="margin:6px 0 4px 0">Curva térmica esperada (Source Follower · <code>LM2577 = 15,3 V</code> · <code>3296Y ≈ 10 kΩ</code>)</h3>
@@ -693,10 +693,10 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     </tr>
     <tr>
       <td><b>Total al 100 % (<code>NP-FZ100</code>, 16,4 Wh)</b></td>
-      <td><b>7,2–8,4 V</b></td>
-      <td><b>~2,1–2,7 A</b></td>
+      <td><b>6,2–8,4 V</b></td>
+      <td><b>~2,1–2,95 A</b></td>
       <td><b>~17,5–18,3 W</b></td>
-      <td><b>~48–55 min reales</b> al 100 % (más si regulas el COB)</td>
+      <td><b>~33–35 min reales con fan</b> hasta <code>LVP = 6,2 V</code> (verificados <b>37 min sin fan</b>, rebota a <code>7,03 V</code>)</td>
     </tr>
   </tbody>
 </table>
@@ -704,9 +704,9 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 <!-- ==================== PAGE 5 ==================== -->
 <div class="page-break"></div>
 
-<h2>6. Estado final de mediciones (Rev 16 — Listo para ferretería y piezas de prueba)</h2>
+<h2>6. Estado final de mediciones (Rev 17 — Listo para ferretería y piezas de prueba)</h2>
 <p>
-  Ya están <b>100 % verificados e integrados en el CAD Rev 16</b>: Reflecta 90 mm (con rebaje <code>Ø 48×3 mm</code>), condensadora <code>Ø 37,90 × 13,01 mm</code>, batería <code>NP-FZ100</code> (y polaridad), iris <code>SK23</code> (<code>1,80/5,20 mm</code>), módulo <code>ZK-5KX</code>, disipador Pentium III entero + 4 pines + offset COB (<code>LES Ø 9,3 mm</code>), <b>distancia óptica bloqueada en <code>40,0 mm</code></b>, prueba térmica (<b>37 min sin ventilador → 45 °C máx.</b>), <b><code>LM2577 = 43×21×13 mm (15,3 V)</code></b>, perfboard <b><code>30×27×20 mm</code></b>, Faston <b><code>0,40×6,0×4,4 mm</code></b> sin recortar e insertos unificados <b><code>13× M3 × Ø 4,5 mm</code></b>. Solo falta comprar los tornillos <code>M3</code> y la rosca <code>1/4"-20</code>:
+  Ya están <b>100 % verificados e integrados en el CAD Rev 17</b>: Reflecta 90 mm (con rebaje <code>Ø 48×3 mm</code>), condensadora <code>Ø 37,90 × 13,01 mm</code>, batería <code>NP-FZ100</code> (y polaridad), iris <code>SK23</code> (<code>1,80/5,20 mm</code>), <b>portagobos reutilizable <code>Cartucho B</code> (bayoneta 3 pestañas + discos intercambiables <code>Ø 34,0 × 1,00 mm</code>)</b>, módulo <code>ZK-5KX</code>, disipador Pentium III entero + 4 pines + offset COB (<code>LES Ø 9,3 mm</code>), <b>distancia óptica bloqueada en <code>40,0 mm</code></b>, prueba térmica (<b>37 min sin ventilador → 45 °C máx.</b>), <b><code>LM2577 = 43×21×13 mm (15,3 V)</code></b>, perfboard <b><code>30×27×20 mm</code></b>, Faston <b><code>0,40×6,0×4,4 mm</code></b> sin recortar e insertos unificados <b><code>13× M3 × Ø 4,5 mm</code></b>. Solo falta comprar los tornillos <code>M3</code> y la rosca <code>1/4"-20</code>:
 </p>
 
 <table class="small-table">
@@ -744,9 +744,9 @@ HTML_CONTENT = r"""<!DOCTYPE html>
       <td>LM2577: 43×21×13 mm<br>Perfboard: 30×27×20 mm</td>
     </tr>
     <tr>
-      <td><b>6. Iris <code>SK23</code> + Reflecta 90 mm</b> <span class="badge">HECHO</span></td>
-      <td><code>SK23</code> asimétrico <code>1,80 / 5,20 mm</code> (cara plana de <code>1,80</code> hacia condensadora). Rebaje frontal <code>Ø 48,0 × 3,0 mm</code> en <code>Mod1B</code>.</td>
-      <td>Cartucho: 11,2 mm<br>Rebaje: Ø 48×3,0 mm</td>
+      <td><b>6. Iris <code>SK23</code> + Cartucho B + Reflecta</b> <span class="badge">HECHO</span></td>
+      <td><code>SK23</code> asimétrico <code>1,80 / 5,20 mm</code> (cara plana de <code>1,80</code> hacia condensadora). <b>Cartucho B reutilizable</b> con anillo de bayoneta para discos gobo planos <code>Ø 34,0 × 1,00 mm</code> (~0,8 g en PETG gris claro, boquilla <code>0,2 mm</code>). Rebaje <code>Ø 48×3 mm</code> en <code>Mod1B</code>.</td>
+      <td>Cartucho: 11,2 mm<br>Gobos: Ø 34×1,0 mm<br>Rebaje: Ø 48×3,0 mm</td>
     </tr>
     <tr>
       <td><b>7. Tornillos <code>M3</code> y rosca <code>1/4"-20</code></b> <span class="badge badge-amber">PENDIENTE</span></td>

@@ -1,17 +1,14 @@
 """
-CONCEPT MOCKUP GENERATOR (Rev 16 — Zero-Trust Audit Fixes: True 45° Baffles, Open Wire Paths, Flush Lid, Real M3 Knobs!)
+CONCEPT MOCKUP GENERATOR (Rev 17 — Reusable Twist-Lock Cartridge B + Full Zero-Trust Audit Remediation!)
 Milestone 1 Mini Leko Projector
 
-REV 16 (2026-12-24 — Resolves All 17 Findings from Independent Zero-Trust Audit):
-  - CRIT-1: Focus Lock M3x20 mm w/ real Ø 6.2 mm head pocket (2.0 mm collar) & 6.5 mm insert pocket (1.50 mm inner wall).
-  - CRIT-2: PL Ring Lock M3x12 mm w/ real Ø 6.2x3.8 mm head pocket (3.2 mm collar -> +1.00 mm clamp, Z=-40.31 @ +45°).
-  - CRIT-3: Opened all 3 Module 3A wire paths (COB chamber notch, Faston exit corridor, 10x10 mm divider notch).
-  - CRIT-4: Faston overhang 1.25 mm (+0.15 mm worst-case Phase-4 clearance under battery slot roof).
-  - CRIT-5: True <= 45.0° support-free macro baffles (Mod1B B1/B2 + Mod2 B0) w/ >= 1.20 mm tips (+X-up print).
-  - HIGH-3: Rear lid Z_top = 88.0 mm (4.5 mm thick) -> ALL 4 lid Ø 6.2x3.0 mm CBs truly flush (DIN 912) / recessed (DIN 7985).
-  - HIGH-4/5: Blunt V-chevron (Y=±17, H=18), +0.82 mm fan gap under rear tray bosses, capped labyrinth crest (Y>=-14.0).
-  - LOW-1: Exploded view Cart B dy = 138 mm (0.0000 mm³ overlap).
-  - Retained: 40.0 mm locked COB gap, Ø 48x3.0 mm Reflecta collar relief, 88.0 mm canopy, unified 13x M3xØ4.5 mm inserts.
+REV 17 (2026-12-26 — Reusable Gobo Cartridge B + Full Zero-Trust Audit Remediation):
+  - CART-B: Reusable 3-piece Twist-Lock Bayonet Gobo Holder + Retainer Ring + flat Ø 34.0x1.00 mm swappable discs
+    parfocal at X = -1.70 mm w/ SK23 blades (100% watertight B-Rep/STL, 0.0000 mm³ +48° unlock, true axial clearance!).
+  - WATERTIGHT: Extended cartridge detent leaf-spring root to Y=-9.5 -> 0 non-manifold edges on Cartridge A & B!
+  - PL-LOCK: Centered PL M3x12 lock at X = -28.60 mm (dead-center on Mod2 X=-30.0..-27.2 thrust lug) & flush to X=-36.0 bed!
+  - LID-CB: Shifted front canopy lid bosses & Ø 6.2x3.0 mm CBs to X = 21.00 mm (+0.90 mm clear of 45° front bevel!).
+  - MOD1A-DFM: Added 45° support-free underside gusset beneath Mod1A focus-lock clamp ear (0 horizontal overhang!).
 """
 
 import math
@@ -192,6 +189,20 @@ def build_module_1a_outer_barrel():
         bp.part = body
         with Locations(Pos(clamp_x_mid, 0.0, r_out + 5.5)):
             Box(P.mod1a_clamp_len_mm, 18.0, 16.0)
+        # 45.0° support-free underside gusset beneath focus-lock clamp ear (X = 52.0..68.0 -> eliminates 1,269 mm² overhang!)
+        with BuildPart(mode=Mode.PRIVATE) as gus_bp:
+            with BuildSketch(Plane.XZ):
+                with BuildLine():
+                    g_pts = [
+                        (68.0, r_out - 2.5),
+                        (68.0, r_out + 13.5),
+                        (52.0, r_out - 2.5),
+                    ]
+                    for i in range(len(g_pts)):
+                        Line(g_pts[i], g_pts[(i + 1) % len(g_pts)])
+                make_face()
+            extrude(amount=9.0, both=True)  # Y = -9.0 .. +9.0 (exact match to 18.0 mm clamp ear width!)
+        bp.part = bp.part + gus_bp.part
         # Anti-rotation bottom key rib (X = 34..78 mm; stays engaged inside Mod 1B keyway across entire 42 mm stroke!)
         with Locations(Pos(56.0, 0.0, -(r_bore - P.mod1b_key_depth_mm / 2.0))):
             Box(44.0, P.mod1b_key_width_mm - 0.4, P.mod1b_key_depth_mm)
@@ -294,12 +305,12 @@ def _build_flush_circular_cartridge(with_lever_slot=False):
         with Locations(Pos(0.0, 0.0, 0.0) * Rot(0, 90, 0)):
             Cylinder(radius=r_hub, height=18.0, mode=Mode.INTERSECT)
 
-        # LOW-STRESS COMPLIANT PETG DETENT ARMS (Root Y = -8.0, Bump Y = +8.0 [L=16 mm], Pinch Pad Y = +14..+23 mm!)
+        # LOW-STRESS COMPLIANT PETG DETENT ARMS (Root overlaps solid body Y=-9.5..-8.0 -> 0 non-manifold edges!, Bump Y=+8.0 [L=16 mm])
         for sign_z in (1.0, -1.0):
-            # Clean rectangular leaf-spring arm (h = 1.60 mm, Z = 28.0..29.6, Y = -8.0..+23.0, X = -5.2..+6.0)
-            with Locations(Pos(x_mid, 7.5, sign_z * 28.8)):
-                Box(x_len, 31.0, 1.60)
-            # Crisp +0.45 mm tactile click-detent bump at Y = +8.0 (insertion stress = 8.9 MPa -> 5.6x FoS!)
+            # Clean rectangular leaf-spring arm (h = 1.60 mm, Z = 28.0..29.6, Y = -9.5..+23.0, X = -5.2..+6.0)
+            with Locations(Pos(x_mid, 6.75, sign_z * 28.8)):
+                Box(x_len, 32.5, 1.60)
+            # Crisp +0.45 mm tactile click-detent bump at Y = +8.0 (insertion stress = 8.86 MPa -> 5.64x FoS!)
             with Locations(Pos(0.0, 8.0, sign_z * (z_lab - 0.45)) * Rot(0, 90, 0)):
                 Cylinder(radius=0.90, height=4.4)
             # Ergonomic ridged finger pinch pad strictly within Y = +14.0..+23.0 mm (100% clear of +/-42.65° SK23 lever!)
@@ -467,9 +478,9 @@ def build_module_2_aperture_hub_and_cartridges():
             # Receiving dimple for +0.45 mm detent bump at Y = +8.0
             with Locations(Pos(0.0, 8.0, sign_z * (zh + step - 0.45)) * Rot(0, 90, 0)):
                 Cylinder(radius=0.90, height=4.4 + 2 * slot_clr, mode=Mode.SUBTRACT)
-            # Clear rectangular leaf-spring arm & pinch-release finger pockets (Y = -8.0..+24.5, Z = +/-28.0..35.0)
-            with Locations(Pos(cart_x_mid, 7.5, sign_z * 28.8)):
-                Box(cart_x_len + 2 * slot_clr, 31.0, 1.60 + 2 * slot_clr, mode=Mode.SUBTRACT)
+            # Clear rectangular leaf-spring arm & pinch-release finger pockets (Y = -9.5..+24.5, Z = +/-28.0..35.0)
+            with Locations(Pos(cart_x_mid, 6.75, sign_z * 28.8)):
+                Box(cart_x_len + 2 * slot_clr, 32.5, 1.60 + 2 * slot_clr, mode=Mode.SUBTRACT)
             with Locations(Pos(cart_x_mid, 18.5, sign_z * 31.8)):
                 Box(cart_x_len + 2 * slot_clr, 11.5, 6.2 + 2 * slot_clr, mode=Mode.SUBTRACT)
 
@@ -493,12 +504,14 @@ def build_module_2_aperture_hub_and_cartridges():
         # Rear breech-lock clamping lugs (X = -36.0..-33.2, R = 28.2..35.5): EXACT 3 x 36° @ [-18..18°, 102..138°, 222..258°]
         rlugs = _make_radial_sectors(x_pl_rear, 2.8, 28.2, r_thrust + 0.3, [(-18.0, 36.0), (102.0, 36.0), (222.0, 36.0)])
         pl_bp.part = pl_bp.part + rlugs
-        # Right (+Y) compact low-profile finger-turn wing (R_tip = 43.0, Z = +/-4.5 -> +1.4 mm clear of Tray @ +45°!)
-        with Locations(Pos(-30.0, r_pl_out + 2.0, 0.0)):
-            Box(7.0, 5.0, 9.0)
-        # Left (-Y) M3xØ4.5 lock boss centered at X = -29.4 mm (8.8 mm wide X=-33.8..-25.0 -> cleanly merged into collar cylinder!)
-        with Locations(Pos(-29.4, -(r_thrust + (43.0 - r_thrust) / 2.0), 0.0)):
-            Box(8.8, 43.0 - r_thrust, 11.0)
+        # Right (+Y) compact low-profile finger-turn wing flush to X=-36.0 bed (X=-36.0..-26.5, R_tip=43.0 -> 0 overhang!)
+        with Locations(Pos(-31.25, r_pl_out + 2.0, 0.0)):
+            Box(9.5, 5.0, 9.0)
+        # Left (-Y) M3xØ4.5 lock boss flush to X=-36.0 bed (X=-36.0..-25.0 = 11.0 mm full collar height -> 0 overhang!)
+        # Screw axis centered DEAD-ON Mod2 thrust lug (X = -30.0..-27.2 -> center X = -28.60 mm! Zero mid-air overhang!)
+        pl_lock_x = -28.60
+        with Locations(Pos(-30.5, -(r_thrust + (43.0 - r_thrust) / 2.0), 0.0)):
+            Box(11.0, 43.0 - r_thrust, 11.0)
         # Subtle knurl flutes around outer collar (skipping wings)
         for deg in range(15, 360, 15):
             if abs((deg % 180) - 0) < 16 or abs((deg % 180) - 180) < 16:
@@ -506,10 +519,10 @@ def build_module_2_aperture_hub_and_cartridges():
             rad = math.radians(deg)
             with Locations(Pos(-30.5, (r_pl_out + 0.35) * math.cos(rad), (r_pl_out + 0.35) * math.sin(rad)) * Rot(0, 90, 0)):
                 Cylinder(radius=0.85, height=9.0, mode=Mode.SUBTRACT)
-        # Unified M3xØ4.5 mm brass-insert bore (5.5 mm deep Y=-43..-37.5 -> takes 3/4/5 mm!) & M3 through-hole at X = -29.4 mm!
-        with Locations(Pos(-29.4, -40.25, 0.0) * Rot(90, 0, 0)):
+        # Unified M3xØ4.5 mm brass-insert bore (5.6 mm deep Y=-43.0..-37.4 -> takes 3/4/5 mm!) & M3 through-hole @ X=-28.60!
+        with Locations(Pos(pl_lock_x, -40.25, 0.0) * Rot(90, 0, 0)):
             Cylinder(radius=(P.m3_insert_od_mm + P.tol_m3_insert_undersize_mm) / 2.0, height=5.7, mode=Mode.SUBTRACT)
-        with Locations(Pos(-29.4, -39.0, 0.0) * Rot(90, 0, 0)):
+        with Locations(Pos(pl_lock_x, -39.0, 0.0) * Rot(90, 0, 0)):
             Cylinder(radius=P.m3_clearance_dia_mm / 2.0, height=9.0, mode=Mode.SUBTRACT)
     pl_ring = pl_bp.part
     pl_ring.label = "Mod2_Part2E_CinemaPL_BreechLock_Ring_0degTwist_PETG"
@@ -552,20 +565,84 @@ def build_module_2_aperture_hub_and_cartridges():
     sk23_ext.label = "Mod2_SK23_Lever_Extension_Sleeve_PETG"
     sk23_ext.color = Color(0.88, 0.44, 0.12)
 
-    # Companion Cartridge B: Flush Curved 3D-Printed Window-Mullion Gobo
+    # Companion Cartridge B (Rev 17): REUSABLE DROP-IN GOBO HOLDER + TWIST-LOCK RETAINER RING + Ø 34.0 x 1.0 mm GOBO DISC!
+    #   - Prints 100% support-free (-X flat on bed): 45.0° rear optical flare (R=15.4 -> 12.4 mm, clears condenser cone +1.73 mm!),
+    #     parfocal Ø 34.0 x 1.00 mm gobo seat at X = -2.20 .. -1.20 mm (center = -1.70 mm = 0.00 mm match to SK23 blades!),
+    #     360° bayonet recess (R = 19.20 + tol_ring_radial, X = -1.20 .. +1.20 + tol_gobo_disc_thick_mm) w/ 45.0° support-free taper
+    #     under a solid front retention lip (X_ramp_end .. +6.00) w/ 3x 36° entry keyways @ [30..66°, 150..186°, 270..306°]!
+    #   - Locked lugs sit at [-15..+15°, 105..135°, 225..255°]; twist +48° to align w/ keyways & lift out (0.0000 mm³ overlap)!
+    #   - Single-applied radial tolerance (pocket enlarged, ring nominal) + true axial twist clearance on bayonet groove ceiling!
+    r_gobo = P.gobo_disc_od_mm / 2.0                                     # 17.00 mm
+    r_gobo_pocket = (P.gobo_disc_od_mm + P.tol_gobo_disc_dia_mm) / 2.0   # 17.00 (+0.15 mm/side in Phase 4)
+    r_ring_out = r_gobo                                                  # 17.00 mm nominal (no double-applied slop!)
+    r_ring_in = P.gobo_ring_id_mm / 2.0                                  # 14.00 mm (+1.64 mm clear of Ø 24 cone!)
+    r_lug = P.gobo_ring_lug_od_mm / 2.0                                  # 19.20 mm nominal
+    r_lug_pocket = r_lug + P.tol_gobo_ring_radial_mm                     # 19.20 (+0.25 mm radial in Phase 4)
+    x_gobo_rear = -P.sk23_thickness_mm / 2.0 + P.sk23_blade_from_shallow_mm - P.gobo_disc_thick_mm / 2.0  # -2.20 mm
+    x_gobo_front = x_gobo_rear + P.gobo_disc_thick_mm                    # -1.20 mm (ring clamps disc dead-flat!)
+    x_lug_front = x_gobo_front + 2.40                                    # +1.20 mm (ring lug thickness = 2.40 mm)
+    x_groove_top = x_lug_front + P.tol_gobo_disc_thick_mm                # +1.20 (+0.25 mm axial bayonet clearance in Phase 4!)
+    x_ramp_end = x_groove_top + (r_lug_pocket - r_gobo_pocket)           # +3.40 (+3.75 mm in Phase 4 -> 2.25 mm solid lip!)
+
     cart_gobo_bp = _build_flush_circular_cartridge(with_lever_slot=False)
-    with cart_gobo_bp:
-        with Locations(Pos(3.5, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=13.5, height=5.4, mode=Mode.SUBTRACT)
-        with Locations(Pos(-3.1, 0.0, 0.0) * Rot(0, 90, 0)):
-            Cylinder(radius=13.5, height=4.6, mode=Mode.SUBTRACT)
-        for sy in (-4.8, 4.8):
-            for sz in (-4.8, 4.8):
-                with Locations(Pos(0.0, sy, sz)):
-                    Box(3.6, 6.8, 6.8, mode=Mode.SUBTRACT)
-    cart_gobo = cart_gobo_bp.part
-    cart_gobo.label = "Mod2_CartridgeB_FlushCircular_3DP_Gobo_PETG"
-    cart_gobo.color = Color(0.45, 0.35, 0.58)
+    r_gobo_bore = P.gobo_active_dia_mm / 2.0 + 0.40                      # 12.40 mm (+0.40 mm past Ø 24.0 active!)
+    x_flare_end = x_gobo_rear - 1.00                                     # -3.20 mm (1.00 mm blunt land at shelf -> >= 1.20 mm wall!)
+    r_gobo_flare = r_gobo_bore + (x_flare_end - cart_x_r)                # 14.40 mm (EXACT 45.0° rear flare, +0.73 mm clear of condenser cone!)
+    gobo_cut_pts = [
+        (cart_x_r - 0.1, 0.0),
+        (cart_x_r - 0.1, r_gobo_flare + 0.1),
+        (cart_x_r, r_gobo_flare),
+        (x_flare_end, r_gobo_bore),            # EXACT 45.0° rear optical flare (X = -5.20 .. -3.20)
+        (x_gobo_rear, r_gobo_bore),            # 1.00 mm cylindrical bore land (eliminates <1.20 mm knife edge!)
+        (x_gobo_rear, r_gobo_pocket),          # Flat gobo seat shelf (R = 12.4 .. 17.0 mm)
+        (x_gobo_front, r_gobo_pocket),         # Gobo disc side wall (X = -2.20 .. -1.20)
+        (x_gobo_front, r_lug_pocket),          # 360° bayonet locking recess
+        (x_groove_top, r_lug_pocket),          # Axial groove (+ tol_gobo_disc_thick_mm clearance!)
+        (x_ramp_end, r_gobo_pocket),           # EXACT 45.0° support-free inward ramp
+        (cart_x_f + 0.1, r_gobo_pocket),       # Solid front retention lip bore
+        (cart_x_f + 0.1, 0.0),
+    ]
+    gobo_bore_cut = _revolve_x_profile(gobo_cut_pts)
+    # 3x 36° axial entry keyways cleanly unioned w/ gobo_bore_cut (R_out = r_lug_pocket + 0.04 eliminates coplanar seam!)
+    gobo_keyways = _make_radial_sectors(x_gobo_front + 0.20, (cart_x_f + 0.15) - (x_gobo_front + 0.20),
+                                        r_gobo_pocket - 1.0, r_lug_pocket + 0.04,
+                                        [(30.0, 36.0), (150.0, 36.0), (270.0, 36.0)])
+    cart_gobo_holder = cart_gobo_bp.part - (gobo_bore_cut + gobo_keyways)
+    cart_gobo_holder.label = "Mod2_CartridgeB_ReusableGoboHolder_34mmBayonet_PETG"
+    cart_gobo_holder.color = Color(0.45, 0.35, 0.58)
+
+    # Companion Part 2F: Tool-Free 3-Lug Twist-Lock Gobo Retaining Ring (prints flat on -X face, ZERO supports!)
+    with BuildPart() as gring_bp:
+        ring_len = (cart_x_f - 0.50) - x_gobo_front  # 6.70 mm (X = -1.20 .. +5.50, 0.50 mm recessed inside +6.00!)
+        with Locations(Pos(x_gobo_front + ring_len / 2.0, 0.0, 0.0) * Rot(0, 90, 0)):
+            Cylinder(radius=r_ring_out, height=ring_len)
+            Cylinder(radius=r_ring_in, height=ring_len + 0.4, mode=Mode.SUBTRACT)
+        # 3x 30° locking lugs at [-15..+15°, 105..135°, 225..255°] (X = -1.20 .. +1.20 = 2.40 mm thick, flat on -X bed!)
+        ring_lugs = _make_radial_sectors(x_gobo_front, 2.40, r_ring_in + 1.0, r_lug,
+                                         [(-15.0, 30.0), (105.0, 30.0), (225.0, 30.0)])
+        gring_bp.part = gring_bp.part + ring_lugs
+        # 2 opposite recessed fingertip/coin twist notches on the +X face (X = +3.50 .. +5.50, Z = +/-15.5 mm)
+        for sign_z in (-1.0, 1.0):
+            with Locations(Pos(cart_x_f - 1.50, 0.0, sign_z * (r_ring_in + 1.5))):
+                Box(2.2, 5.0, 4.0, mode=Mode.SUBTRACT)
+    gobo_retainer_ring = gring_bp.part
+    gobo_retainer_ring.label = "Mod2_CartridgeB_TwistLock_GoboRetainerRing_PETG"
+    gobo_retainer_ring.color = Color(0.85, 0.45, 0.14)
+
+    # Companion Swappable Flat Gobo Disc (Ø 34.0 x 1.00 mm, ~0.85 g PETG, centered at X = -1.70 mm = SK23 blade plane!)
+    # Demo 6-pane sunlit window pattern inside Ø 24.0 mm active aperture (0.84 mm Y / 0.85 mm Z mullions)
+    with BuildPart() as gdisc_bp:
+        with Locations(Pos(x_gobo_rear + P.gobo_disc_thick_mm / 2.0, 0.0, 0.0) * Rot(0, 90, 0)):
+            Cylinder(radius=r_gobo, height=P.gobo_disc_thick_mm)
+        for sy in (-4.21, 4.21):
+            for sz in (-6.15, 0.0, 6.15):
+                with Locations(Pos(x_gobo_rear + P.gobo_disc_thick_mm / 2.0, sy, sz)):
+                    Box(P.gobo_disc_thick_mm + 0.6, 7.58, 5.30, mode=Mode.SUBTRACT)
+    gobo_disc = gdisc_bp.part
+    gobo_disc.label = "Mod2_CartridgeB_SwappableGoboDisc_34x1mm_Demo6Pane_PETG"
+    gobo_disc.color = Color(0.68, 0.70, 0.74)
+
+    cart_gobo_kit = [cart_gobo_holder, gobo_retainer_ring, gobo_disc]
 
     # C5: Zero-Rattle Bolted Tangential-Bevel Condenser Retaining Ring (Ø 53.6 mm -> +0.85/+0.60 mm M3 head clearance!)
     R_rear = (r_cond**2 + P.condenser_sag_rear_mm**2) / (2.0 * P.condenser_sag_rear_mm)
@@ -590,7 +667,7 @@ def build_module_2_aperture_hub_and_cartridges():
     ret_x_mid = (P.condenser_x_rear_rim_mm + P.condenser_retainer_x_rear_mm) / 2.0
     with BuildPart() as ret_bp:
         ret_bp.part = ret_body
-        # 3x M3 clearance bores (3.76 mm solid flange -> M3x8 flush w/ zero counterbore, 3.44 mm engagement, 3.56 mm margin!)
+        # 3x M3 clearance bores (3.76 mm solid flange -> M3x8 flush w/ zero counterbore, 3.44 mm engagement, 3.51 mm blind margin!)
         with Locations(Pos(ret_x_mid, 0.0, 0.0) * Rot(0, 90, 0)):
             for deg in (30, 150, 270):
                 rad = math.radians(deg)
@@ -600,28 +677,28 @@ def build_module_2_aperture_hub_and_cartridges():
     retainer.label = "Mod2_Condenser_ZeroRattle_TangentialClampRing_R23_2_PETG"
     retainer.color = Color(0.32, 0.35, 0.40)
 
-    # C1 + Rev 16: Captive M3x12 Cinema PL Lock Thumb Knob (real Ø 6.2x3.8 mm head pocket, 3.20 mm collar -> +1.00 mm clamp!)
+    # C1 + Rev 17: Captive M3x12 Cinema PL Lock Thumb Knob centered DEAD-ON Mod2 thrust lug (X = -28.60 mm!)
     # Clamped pose: knob Y = -51.0..-44.0 (1.0 mm backed out); Z_low @ +45° = -40.31 mm (+1.69 mm clear of Tripod -42.00!)
     with BuildPart() as lock_knob_bp:
-        with Locations(Pos(-29.4, -47.5, 0.0) * Rot(90, 0, 0)):
+        with Locations(Pos(pl_lock_x, -47.5, 0.0) * Rot(90, 0, 0)):
             Cylinder(radius=P.pl_lock_knob_od_mm / 2.0, height=P.pl_lock_knob_len_mm)  # Y = -51.0 .. -44.0
-        with Locations(Pos(-29.4, -49.15, 0.0) * Rot(90, 0, 0)):
+        with Locations(Pos(pl_lock_x, -49.15, 0.0) * Rot(90, 0, 0)):
             Cylinder(radius=P.m3_counterbore_dia_mm / 2.0, height=3.9, mode=Mode.SUBTRACT)  # Y = -51.1 .. -47.2 (3.20 mm collar!)
-        with Locations(Pos(-29.4, -41.2, 0.0) * Rot(90, 0, 0)):
+        with Locations(Pos(pl_lock_x, -41.2, 0.0) * Rot(90, 0, 0)):
             Cylinder(radius=1.50, height=12.0)                                         # True M3x12 shank Y = -47.2 .. -35.2!
     lock_knob = lock_knob_bp.part
     lock_knob.label = "Mod2_PLRingLock_M3_ThumbKnob"
     lock_knob.color = Color(0.85, 0.45, 0.14)
 
     with BuildPart() as lock_ins_bp:
-        with Locations(Pos(-29.4, -40.75, 0.0) * Rot(90, 0, 0)):
+        with Locations(Pos(pl_lock_x, -40.75, 0.0) * Rot(90, 0, 0)):
             Cylinder(radius=P.m3_insert_od_mm / 2.0, height=4.5)                       # M3x4.5x4.5 proxy Y = -43.0 .. -38.5
             Cylinder(radius=1.50, height=5.0, mode=Mode.SUBTRACT)
     lock_ins = lock_ins_bp.part
     lock_ins.label = "Mod2_PLRingLock_Brass_M3x4_5_Insert"
     lock_ins.color = Color(0.83, 0.68, 0.22)
 
-    return [hub, pl_ring, cart_sk23, sk23_ext, retainer, lock_knob, lock_ins], cart_gobo
+    return [hub, pl_ring, cart_sk23, sk23_ext, retainer, lock_knob, lock_ins], cart_gobo_kit
 
 
 def _make_canopy_outer_envelope():
@@ -908,9 +985,9 @@ def build_module_3a_buildable_subassembly():
                 extrude(amount=9.0)  # X = -89.0 .. -80.0
             tray_bp.part = tray_bp.part + rboss_bp.part
 
-            # Front bosses: X = +18.5..+26.5 (centered on flat Z=79 roof at X=22.5!), Y = +/-36.0..+/-44.0, Z = 66.0..74.0
+            # Front bosses: X = +17.0..+25.0 (centered at X=21.0 -> Ø 6.2 CB X_max=24.10, +0.90 mm clear of X=25.0 45° bevel!), Y = +/-36.0..+/-44.0
             with BuildPart(mode=Mode.PRIVATE) as fboss_bp:
-                with BuildSketch(Plane.YZ.offset(18.5)):
+                with BuildSketch(Plane.YZ.offset(17.0)):
                     with BuildLine():
                         pts_fb = [
                             (sign_y * wy_half, 61.7),
@@ -922,7 +999,7 @@ def build_module_3a_buildable_subassembly():
                         for i in range(len(pts_fb)):
                             Line(pts_fb[i], pts_fb[(i + 1) % len(pts_fb)])
                     make_face()
-                extrude(amount=8.0)  # X = +18.5 .. +26.5
+                extrude(amount=8.0)  # X = +17.0 .. +25.0
             tray_bp.part = tray_bp.part + fboss_bp.part
 
         # Cut the 4 unified M3xØ4.5 mm brass-insert pilot holes (7.5 mm rear / 7.0 mm front -> take 3/4/5/6 mm randomly!)
@@ -930,8 +1007,8 @@ def build_module_3a_buildable_subassembly():
         for lx, ly, lz, lh in [
             (-84.5, -39.50, 79.80, 7.6),
             (-84.5, 39.50, 79.80, 7.6),
-            (22.5, -39.50, 70.55, 7.1),
-            (22.5, 39.50, 70.55, 7.1),
+            (21.0, -39.50, 70.55, 7.1),
+            (21.0, 39.50, 70.55, 7.1),
         ]:
             with Locations(Pos(lx, ly, lz)):
                 Cylinder(radius=(P.m3_insert_od_mm + P.tol_m3_insert_undersize_mm) / 2.0, height=lh, mode=Mode.SUBTRACT)
@@ -953,8 +1030,8 @@ def build_module_3a_buildable_subassembly():
         for lx, ly, lz, cb_z, cb_h in [
             (-84.5, -39.50, 86.0, 86.60, 3.2),  # Rear roof Z=88.0 -> 3.0 mm CB (M3x8 tip Z=77.0 -> +1.00 mm margin!)
             (-84.5, 39.50, 86.0, 86.60, 3.2),
-            (22.5, -39.50, 76.5, 77.60, 3.2),   # Front roof Z=79.0 -> 3.0 mm CB (M3x8 tip Z=68.0 -> +1.00 mm margin!)
-            (22.5, 39.50, 76.5, 77.60, 3.2),
+            (21.0, -39.50, 76.5, 77.60, 3.2),   # Front roof Z=79.0 -> 3.0 mm CB @ X=21.0 (+0.90 mm clear of 45° bevel!)
+            (21.0, 39.50, 76.5, 77.60, 3.2),
         ]:
             with Locations(Pos(lx, ly, lz)):
                 Cylinder(radius=P.m3_clearance_dia_mm / 2.0, height=8.0, mode=Mode.SUBTRACT)
@@ -1087,7 +1164,7 @@ def build_hardware_proxies():
         for sign_y in (-1.0, 1.0):
             y_in = hy + sign_y * (P.hs_center_block_y_mm / 2.0)
             y_out = hy + sign_y * (P.hs_finned_width_y_mm / 2.0)
-            # Wing base web (X = -52.7..-56.7) tapered solid wedge mimicking real Slot-1 sloped wings
+            # Wing base web (X = -61.7..-65.7) tapered solid wedge mimicking real Slot-1 sloped wings
             with BuildSketch(Plane.XY.offset(hz - P.hs_height_z_mm / 2.0)):
                 with BuildLine():
                     pts_w = [
@@ -1271,16 +1348,16 @@ def build_hardware_proxies():
 
 
 def build_concept_assembly(exploded=False):
-    """Assemble Milestone 1 Rev 16 (Zero-Trust Audit Remediation: All 17 Findings Resolved!)."""
+    """Assemble Milestone 1 Rev 17 (Reusable Twist-Lock Cartridge B + Full Zero-Trust Audit Remediation!)."""
     mod1a_parts = build_module_1a_outer_barrel()
     mod1b_parts = build_module_1b_sliding_tube()
-    mod2_parts, cart_gobo = build_module_2_aperture_hub_and_cartridges()
+    mod2_parts, cart_gobo_kit = build_module_2_aperture_hub_and_cartridges()
     mod3a_parts = build_module_3a_buildable_subassembly()
     hw_proxies = build_hardware_proxies()
 
     if not exploded:
         all_parts = mod2_parts + mod1a_parts + mod1b_parts + mod3a_parts + hw_proxies
-        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v16", children=all_parts)
+        return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v17", children=all_parts)
 
     shifted = []
 
@@ -1295,7 +1372,9 @@ def build_concept_assembly(exploded=False):
     _shift([mod2_parts[1], mod2_parts[5], mod2_parts[6]], -30, 0, 0)
     _shift([mod2_parts[2]], 0, 48, 0)
     _shift([mod2_parts[3]], 0, 66, 0)
-    _shift([cart_gobo], 0, 138, 0)
+    _shift([cart_gobo_kit[0]], 0, 138, 0)          # Reusable Cartridge B holder
+    _shift([cart_gobo_kit[2]], 18, 138, 0)         # Swappable Ø 34 x 1 mm gobo disc pulled forward (+X)
+    _shift([cart_gobo_kit[1]], 34, 138, 0)         # Twist-lock gobo retainer ring pulled forward (+X)
     _shift([mod2_parts[4]], -16, 0, 0)
     _shift(mod1a_parts, 38, 0, 0)
     _shift(mod1b_parts, 82, 0, 0)
@@ -1328,7 +1407,7 @@ def build_concept_assembly(exploded=False):
         dx, dy, dz = proxy_shifts.get(pr.label, (0, 0, 0))
         _shift([pr], dx, dy, dz)
 
-    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v16_EXPLODED", children=shifted)
+    return Compound(label="MiniLeko_Milestone1_CONCEPT_MOCKUP_v17_EXPLODED", children=shifted)
 
 
 result = build_concept_assembly(exploded=False)

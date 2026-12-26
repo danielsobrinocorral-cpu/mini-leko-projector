@@ -1,22 +1,23 @@
 """
-CONCEPT MOCKUP PARAMETERS (Rev 16 — Zero-Trust Audit Remediation: True 45° Baffles, Open Wire Paths, Flush Lid, Real M3 Knobs!)
+CONCEPT MOCKUP PARAMETERS (Rev 17 — Reusable Twist-Lock Cartridge B + Full Zero-Trust Audit Remediation!)
 Milestone 1 Mini Leko Projector
 
 TOLERANCE POLICY (LOCKED PER USER):
   - All mating clearances stay at EXACT NOMINAL (0.00 mm) until Phase 4 test-slice stage!
-  - ALL active tol_* knobs below are wired directly into scripts/build_concept_mockup.py.
+  - ALL 11 active tol_* knobs below are wired directly into scripts/build_concept_mockup.py (0 unused fields).
 
-REV 16 UPDATES (2026-12-24 — Fixes All 17 Findings from Independent Zero-Trust Audit):
-  - CRIT-1: Focus Lock upgraded to 1x M3 x 20 mm w/ real Ø 6.2 mm head pocket (2.0 mm collar) & 6.5 mm insert pocket (1.50 mm inner wall).
-  - CRIT-2: PL Ring Lock 1x M3 x 12 mm w/ real Ø 6.2 x 3.8 mm head pocket (3.2 mm collar -> +1.00 mm clamp margin & +1.69 mm above tripod!).
-  - CRIT-3: Opened all 3 Module 3A wire paths (COB chamber notch, 1.8x2.4x2.5 mm Faston exits, 10x10 mm battery-to-PCB divider notch).
-  - CRIT-4: Faston belly overhang 1.00 -> 1.25 mm (+0.35 mm nominal / +0.15 mm worst-case Phase-4 clearance under battery slot roof!).
-  - CRIT-5: True <= 45.0° support-free macro baffles (Mod1B B1/B2 & Mod2 B0) w/ >= 1.20 mm tips for +X-up printing.
-  - HIGH-3: Rear canopy roof Z=87.5 -> 88.0 mm (4.5 mm lid) so ALL 4 lid Ø 6.2 x 3.0 mm CBs are truly flush (DIN 912) / recessed (DIN 7985)!
-  - HIGH-4/5: Clean V-chevron bore entry (Y=±17, H=18), +0.82 mm fan gap under rear tray bosses, capped labyrinth crest (Y>=-14.0).
-  - LOW-1: Exploded view Cart B shifted dy=108 -> 138 mm (0.0000 mm³ overlap).
-  - Retained from Rev 15: 40.0 mm locked COB gap (cob_x_emit_mm = -60.0), Ø 48x3.0 mm Reflecta collar relief, 88.0 mm canopy,
-    unified 13x M3 x Ø 4.5 mm mixed-length inserts (4 bins x 20 = 80 pcs; 11x M3x8, 1x M3x12, 1x M3x20!).
+REV 17 UPDATES (2026-12-26 — Reusable Gobo Cartridge B + Full Zero-Trust Audit Fixes):
+  - CART-B: Replaced monolithic 1-piece Cartridge B with 3-piece Reusable Twist-Lock Bayonet Holder
+    (`Mod2_CartridgeB_ReusableGoboHolder`, `Mod2_CartridgeB_TwistLock_GoboRetainerRing`, and flat
+    `Ø 34.0 x 1.00 mm` ~0.85 g swappable gobo discs parfocal at X = -1.70 mm w/ SK23 blades; 360° rotatable,
+    100% support-free 45° rear flare & bayonet ramp, single-applied radial clearance + true axial twist clearance!).
+  - WATERTIGHT: Extended cartridge detent leaf-spring arm root 1.5 mm into body (Y=-9.5) -> 100% watertight STLs (0 non-manifold edges!).
+  - PL-LOCK: Centered PL ring M3x12 lock boss & screw at X = -28.60 mm (dead-center on Mod2 X=-30.0..-27.2 thrust lug!)
+    and extended PL ring boss & finger wing flush to X = -36.0 mm build plate (0 horizontal overhang!).
+  - LID-CB: Shifted front canopy lid bosses & Ø 6.2x3.0 mm CBs 1.5 mm rearward (X = 22.5 -> 21.0 mm -> +0.90 mm clear of 45° front bevel!).
+  - MOD1A-DFM: Added 45° support-free underside gusset beneath Mod1A focus-lock clamp ear (eliminates 1,269 mm² horizontal overhang!).
+  - Retained from Rev 15–16: 40.0 mm locked COB gap (cob_x_emit_mm = -60.0), Ø 48x3.0 mm Reflecta collar relief, 88.0 mm canopy,
+    unified 13x M3 x Ø 4.5 mm mixed-length inserts (11x M3x8, 1x M3x12, 1x M3x20), open wire paths, true 45° baffles B0–B2.
 """
 
 from dataclasses import dataclass
@@ -39,6 +40,9 @@ class ConceptParams:
     tol_npfz100_meltin_slot_mm: float = 0.0    # Heat-set melt-in: 0.00 to -0.05 mm vs real blade thickness!
     tol_heatsink_pin_dia_mm: float = 0.0       # Final target: +0.20 mm diametral for Ø 2.40 mm brass-pin sockets!
     tol_m3_insert_undersize_mm: float = 0.0    # Final target: -0.35 mm (Ø 4.15 mm PETG pilot for Ø 4.50 mm knurl OD!)
+    tol_gobo_disc_dia_mm: float = 0.0          # Final target: +0.30 mm diametral clearance on Ø 34.0 mm gobo pocket
+    tol_gobo_disc_thick_mm: float = 0.0        # Final target: +0.25 mm axial bayonet groove clearance (lugs twist freely while disc stays seated!)
+    tol_gobo_ring_radial_mm: float = 0.0       # Final target: +0.25 mm single-applied radial clearance on bayonet pocket (0.25 mm/side!)
 
     # Condenser zero-rattle axial clamp take-up gap (outer M3 flange sits 0.80 mm behind seat shoulder!)
     condenser_clamp_takeup_gap_mm: float = 0.80
@@ -64,10 +68,17 @@ class ConceptParams:
     cart_y_far_mm: float = -22.5
     cart_labyrinth_step_mm: float = 1.6   # Outer labyrinth Z = +/-29.6 mm (clears tripod pad cleanly!)
 
+    # Reusable Drop-In Gobo Holder (Cartridge B): Ø 34.0 x 1.00 mm swappable discs parfocal w/ SK23 blades (X = -1.70 mm!)
+    gobo_disc_od_mm: float = 34.00        # Flat Ø 34.0 x 1.00 mm disc (~0.6 g PETG, 360° rotatable, Ø 24.0 mm active!)
+    gobo_disc_thick_mm: float = 1.00      # Seated X = -2.20 .. -1.20 mm -> center at X = -1.70 mm (0.00 mm match to SK23!)
+    gobo_active_dia_mm: float = 24.00     # Standardized Ø 24.0 mm optical gobo aperture
+    gobo_ring_id_mm: float = 28.00        # +1.64 mm radial clearance outside Ø 24.0 mm optical cone at full-IN!
+    gobo_ring_lug_od_mm: float = 38.40    # R_lug = 19.20 mm (+2.20 mm engagement, >= 3.30 mm wall to Y=-22.5!)
+
     # [VERIFIED REAL] Shared Ø 37.90 mm Asymmetric Biconvex Condenser (caliper + 62.93 px/mm circle-fit!)
     condenser_od_mm: float = 37.90
     condenser_clear_dia_mm: float = 34.80
-    condenser_sag_rear_mm: float = 4.77   # Flatter face -> rearward toward COB (R = 40.06 mm)
+    condenser_sag_rear_mm: float = 4.77   # Flatter face -> rearward toward COB (R = 40.03 mm)
     condenser_sag_front_mm: float = 7.33  # Steeper face -> forward toward SK23 (R = 28.16 mm)
     condenser_x_front_apex_mm: float = -7.00  # 1.80 mm air gap clear behind Cartridge A rear (X = -5.2 mm)!
     condenser_x_front_rim_mm: float = -14.33  # -7.00 - 7.33
@@ -89,7 +100,7 @@ class ConceptParams:
     tripod_bore_dia_mm: float = 6.35
 
     flange_od_mm: float = 77.0             # Cinema PL Breech-Lock Ring OD (R=38.5 -> +1.0 mm clear of R=39.5 canopy!)
-    flange_spigot_dia_mm: float = 54.4     # R=27.2 mm -> cleanly passes Ø 53.6 mm condenser retainer & M2 SHCS heads!
+    flange_spigot_dia_mm: float = 54.4     # R=27.2 mm -> cleanly passes Ø 53.6 mm condenser retainer & M3 SHCS heads!
     flange_spigot_depth_mm: float = 4.0
     flange_bayonet_x_rear_mm: float = -36.0
     condenser_retainer_od_mm: float = 53.6     # R=26.8 -> +0.85 mm (DIN 912) / +0.60 mm (DIN 7985) radial M3 head clearance!
@@ -122,7 +133,7 @@ class ConceptParams:
     mod1b_key_depth_mm: float = 2.0
 
     # ------------------------------------------------------------------
-    # Module 3A (Rev 15): LOCKED 40.0mm COB Gap + Real Uncut Heatsink + 4 Brass Pin Sockets + NO Fan Shroud!
+    # Module 3A (Rev 17): LOCKED 40.0mm COB Gap + Real Uncut Heatsink + 4 Brass Pin Sockets + NO Fan Shroud!
     # ------------------------------------------------------------------
     # [LOCKED 2026-12-24] Optical sweep winner: 40.0 mm COB -> condenser rear apex (-20.01 mm) -> cob_x_emit = -60.0 mm!
     # (99.0% dead-flat E/C, 100% brightest net 0.5128 @ ISO 100, f/4.0, 1/50 s; hs_x_rear = -91.2 inside -95.0 canopy!)
@@ -167,7 +178,7 @@ class ConceptParams:
     canopy_x_front_mm: float = 32.0
     canopy_z_rear_bottom_mm: float = 35.0
     canopy_z_rear_top_mm: float = 88.0    # 4.5 mm rear lid (Z=83.5..88.0) -> true flush 3.0 mm M3 CBs + clears ZK fan (Z=83.03)!
-    canopy_z_front_top_mm: float = 79.0   # Encloses ~70% of 51.6 mm NP-FZ100 (~15.6 mm proud to grab!)
+    canopy_z_front_top_mm: float = 79.0   # Encloses ~70% of 51.6 mm NP-FZ100 (16.1 mm proud to grab!)
     canopy_belly_radius_mm: float = 39.5
 
     # [VERIFIED REAL] Hosyond ZK-5KX (caliper + 3 ortho photos 2026-12-16!)

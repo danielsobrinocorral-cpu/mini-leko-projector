@@ -1,7 +1,7 @@
 # Bench Measurement & Optical Test Guide — Mini Leko Projector (Milestone 1)
 
-> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 16 CAD (Unified `13× M3 × Ø 4.5 mm`, Locked `40.0 mm` COB Gap, Switchless, Uncut Heatsink, No Fan Shroud)** into Bambu Lab A1-printable test slices & final parts.  
-> **Progress (2026-12-24):** **Batch 1 + Batch 2 ALL COMPLETE & LOCKED!** Optics, `NP-FZ100`, `SK23` (`1.8/5.2`), `ZK-5KX`, uncut heatsink + 4 pins + COB offset (`Ø 9.3 mm` LES), **`40.0 mm` locked COB gap**, `LM2577` (`43×21×13`, `15.3 V`), bakelite perfboard (`30×27×20`), no-trim Fastons (`0.40×6.0×4.4`), `37 min / 45 °C` endurance & `LVP = 6.2 V`, and Reflecta `Ø 48×3` collar relief are ALL integrated in **Rev 16**. **Only remaining:** buy ferretería **`M3` screws (`11× M3×8`, `1× M3×12`, `1× M3×20`) + `1/4"-20` tripod hardware** & report head type / dimensions!  
+> **Purpose:** Step-by-step checklist of every caliper reading and optical bench test needed to convert our audit-verified **Rev 17 CAD (Reusable Twist-Lock `Cartridge B` for `Ø 34 × 1 mm` Gobos, Unified `13× M3 × Ø 4.5 mm`, Locked `40.0 mm` COB Gap, Switchless, Uncut Heatsink, No Fan Shroud)** into Bambu Lab A1-printable test slices & final parts.  
+> **Progress (2026-12-26):** **Batch 1 + Batch 2 ALL COMPLETE & LOCKED!** Optics, `NP-FZ100`, `SK23` (`1.8/5.2`), reusable `Cartridge B` (`Ø 34 × 1 mm` gobos), `ZK-5KX`, uncut heatsink + 4 pins + COB offset (`Ø 9.3 mm` LES), **`40.0 mm` locked COB gap**, `LM2577` (`43×21×13`, `15.3 V`), bakelite perfboard (`30×27×20`), no-trim Fastons (`0.40×6.0×4.4`), `37 min / 45 °C` endurance & `LVP = 6.2 V`, and Reflecta `Ø 48×3` collar relief are ALL integrated in **Rev 17**. **Only remaining:** buy ferretería **`M3` screws (`11× M3×8`, `1× M3×12`, `1× M3×20`) + `1/4"-20` tripod hardware** & report head type / dimensions!  
 > **Scope:** **Milestone 1 (`Modules 1 + 2 + 3A` COB Projector) ONLY.** *(Skip all Godox iT32 / Module 3B measurements until Milestone 1 is printed and working.)*
 
 ---
@@ -65,7 +65,7 @@ We need the real physical distance from the **rear face of the Reflecta barrel**
 
 ---
 
-### 3. Sony `NP-FZ100` Battery & DIY Metal Spade Contacts *(Module 3A — Vertical Top-Drop-In Chute)* ✅ BATTERY VERIFIED (2026-12-16; DIY Blade Stock Pending)
+### 3. Sony `NP-FZ100` Battery & DIY Metal Spade Contacts *(Module 3A — Vertical Top-Drop-In Chute)* ✅ 100% VERIFIED (Battery 2026-12-16; No-Trim Faston `0.40×6.0×4.40 mm` 2026-12-23)
 > **Visual How-To Diagram:** [`docs/photos/batch1/npfz100_measurement_howto.png`](./photos/batch1/npfz100_measurement_howto.png)
 
 Remember our locked layout: the `NP-FZ100` drops **vertically straight down from the top** (long `51.6 mm` side pointing UP, pins at the bottom, ~1/4 sticking out the top for instant grabbing). **Verified polarity lock** (looking straight DOWN into the vertical chute with the **flat belly wall closest to you** & **beveled wall away**): **LEFT = `(−)`**, **RIGHT = `(+)`** (`5.0 mm` C-to-C, `1.4 mm` from flat belly). Always verify with a multimeter before powering `ZK-5KX`!
@@ -89,7 +89,7 @@ Remember our locked layout: the `NP-FZ100` drops **vertically straight down from
 
 ---
 
-## BATCH 2 — Parts Arriving in Transit *(Measure Upon Delivery)*
+## BATCH 2 — Delivered & Verified Hardware *(100% Complete — 2026-12-24!)*
 
 ### 5. All-Metal `SK23` Mechanical Iris (`Ø 1.52–23.51 mm`) *(Module 2 — 1-Piece Print-Pause Cartridge)* ✅ 100% COMPLETED (2026-12-22 — `1.8 mm` shallow blade side toward condenser; lever pin on deep `5.2 mm` side!)
 > **Visual How-To Diagram:** [`docs/photos/batch2/sk23_measurement_howto.png`](./photos/batch2/sk23_measurement_howto.png) *(Arrived 2026-12-16!)*
